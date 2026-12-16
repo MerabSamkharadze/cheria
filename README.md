@@ -35,6 +35,7 @@ estimates, not the brand's numbers.
 | [docs/DESIGN.md](docs/DESIGN.md) | Palette, typography, Georgian text rules, the knit-texture system |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, file map, data model, conventions, gotchas, verification checklist |
 | [docs/CONTENT.md](docs/CONTENT.md) | The catalogue, the photo pipeline, how to add a product |
+| [docs/research/](docs/research/) | The Instagram dossier and the first visual mock — reference only, not part of the build |
 | [AGENTS.md](AGENTS.md) | Orientation for coding agents (plus Next.js's own managed notes) |
 
 New here — human or agent — start with `AGENTS.md`, then `docs/PROJECT.md`.
