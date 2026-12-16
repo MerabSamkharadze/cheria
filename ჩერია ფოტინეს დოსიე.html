@@ -1,0 +1,1251 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ჩერია ფოტინეს დოსიე</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700;800&display=swap">
+<style>
+  :root{
+    --ground:#F3EFE3;
+    --surface:#FBF8EF;
+    --surface-2:#EDE7D6;
+    --ink:#22280F;
+    --ink-2:#5B6241;
+    --ink-3:#8B9072;
+    --rule:#DDD6C2;
+    --rule-soft:#E7E1D0;
+    --accent:#A8740A;
+    --accent-soft:#F0E2C2;
+    --mono:#6B7D1E;
+    --s1:#A8740A;
+    --s2:#00769C;
+    --s3:#A8365A;
+    --warn:#A8365A;
+    --good:#4E6B22;
+    --shadow:0 1px 0 rgba(34,40,15,.05);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#1B1F14;
+      --surface:#232818;
+      --surface-2:#2C3220;
+      --ink:#EEE7D3;
+      --ink-2:#B4B59B;
+      --ink-3:#85886E;
+      --rule:#353B26;
+      --rule-soft:#2C3220;
+      --accent:#D9A43A;
+      --accent-soft:#3A3620;
+      --mono:#88A02E;
+      --s1:#BC8A14;
+      --s2:#2FA3B5;
+      --s3:#D4607F;
+      --warn:#D4607F;
+      --good:#9CB23A;
+      --shadow:0 1px 0 rgba(0,0,0,.25);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1B1F14;
+    --surface:#232818;
+    --surface-2:#2C3220;
+    --ink:#EEE7D3;
+    --ink-2:#B4B59B;
+    --ink-3:#85886E;
+    --rule:#353B26;
+    --rule-soft:#2C3220;
+    --accent:#D9A43A;
+    --accent-soft:#3A3620;
+    --mono:#88A02E;
+    --s1:#BC8A14;
+    --s2:#2FA3B5;
+    --s3:#D4607F;
+    --warn:#D4607F;
+    --good:#9CB23A;
+    --shadow:0 1px 0 rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:"Noto Sans Georgian","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding-inline:20px;padding-block:0}
+  .measure{max-width:64ch}
+
+  /* ---------- nav ---------- */
+  .topbar{
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:40;
+    background:color-mix(in srgb, var(--ground) 92%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:20px;min-height:52px}
+  .mark{
+    font-family:"Noto Serif Georgian",Georgia,serif;font-weight:700;font-size:15px;
+    letter-spacing:.01em;white-space:nowrap;color:var(--ink);
+  }
+  .mark span{color:var(--accent)}
+  .navlinks{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{
+    color:var(--ink-2);text-decoration:none;font-size:13px;white-space:nowrap;
+    padding-block:16px;border-bottom:2px solid transparent;
+  }
+  .navlinks a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .navlinks a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:52px 40px;border-bottom:1px solid var(--rule)}
+  .eyebrow{
+    font-size:12px;letter-spacing:.14em;color:var(--ink-3);
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::after{content:"";height:1px;flex:1;background:var(--rule)}
+  h1{
+    font-family:"Noto Serif Georgian",Georgia,serif;
+    font-weight:800;font-size:clamp(38px,7.2vw,68px);line-height:1.02;
+    letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance;
+  }
+  .handle{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;color:var(--accent);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px;
+  }
+  .verified{
+    display:inline-flex;align-items:center;gap:5px;font-family:"Noto Sans Georgian",sans-serif;
+    font-size:11px;letter-spacing:.06em;color:var(--ink-2);
+    border:1px solid var(--rule);border-radius:999px;padding:2px 9px;
+  }
+  .dek{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:60ch;margin:0}
+  .dek b{color:var(--ink);font-weight:600}
+
+  .yarnstrip{display:flex;gap:2px;margin-top:34px;border-radius:3px;overflow:hidden}
+  .yarnstrip div{
+    height:14px;flex:1;
+    background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),
+                     repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 2px,transparent 2px 6px);
+  }
+
+  /* ---------- sections ---------- */
+  section{padding-block:56px;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:0}
+  h2{
+    font-family:"Noto Serif Georgian",Georgia,serif;font-weight:700;
+    font-size:clamp(25px,3.6vw,34px);line-height:1.18;letter-spacing:-.01em;
+    margin:0 0 10px;text-wrap:balance;
+  }
+  h3{
+    font-family:"Noto Serif Georgian",Georgia,serif;font-weight:600;
+    font-size:19px;line-height:1.3;margin:0 0 10px;
+  }
+  .lede{font-size:17px;color:var(--ink-2);margin:0 0 30px;max-width:62ch}
+  p{margin:0 0 15px}
+  .sechead{margin-bottom:28px}
+
+  /* ---------- stat tiles ---------- */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+  .tile{background:var(--surface);padding:18px 16px}
+  .tile .k{font-size:12px;color:var(--ink-3);letter-spacing:.03em;margin-bottom:6px}
+  .tile .v{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;
+    font-size:28px;line-height:1.05;color:var(--ink);letter-spacing:-.02em;
+  }
+  .tile .v small{font-size:14px;color:var(--ink-2);font-weight:400}
+  .tile .n{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.45}
+  .tile.flag .v{color:var(--warn)}
+  .tile.lift .v{color:var(--good)}
+
+  /* ---------- findings ---------- */
+  .findings{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+  .finding{background:var(--surface);padding:20px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  .finding .idx{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);
+    padding-top:4px;letter-spacing:.04em;
+  }
+  .finding h3{margin-bottom:4px;font-size:17px}
+  .finding p{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* ---------- generic cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:18px}
+  .card h3{font-size:16px;margin-bottom:8px}
+  .card p{font-size:14.5px;color:var(--ink-2);margin:0}
+  .card .tag{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);
+    letter-spacing:.05em;display:block;margin-bottom:9px;
+  }
+
+  /* ---------- product taxonomy ---------- */
+  .prod{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+  .prow{
+    background:var(--surface);display:grid;
+    grid-template-columns:minmax(130px,.9fr) minmax(0,2fr) auto;
+    gap:16px;padding:14px 16px;align-items:baseline;
+  }
+  .prow .pname{font-weight:600;font-size:15px}
+  .prow .pvar{font-size:14px;color:var(--ink-2)}
+  .prow .pstat{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);
+    white-space:nowrap;letter-spacing:.03em;
+  }
+  .prow.hero-row{background:var(--accent-soft)}
+  .prow.hero-row .pstat{color:var(--accent)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .chip{
+    border:1px solid var(--rule);border-radius:999px;padding:4px 12px;
+    font-size:13px;color:var(--ink-2);background:var(--surface);
+  }
+
+  /* ---------- palette ---------- */
+  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px}
+  .sw{border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--surface)}
+  .sw .chipbox{
+    height:72px;
+    background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 2px,transparent 2px 6px),
+                     repeating-linear-gradient(-45deg,rgba(0,0,0,.11) 0 2px,transparent 2px 6px);
+  }
+  .sw .meta{padding:9px 11px 11px}
+  .sw .nm{font-size:13px;font-weight:500;line-height:1.35}
+  .sw .hx{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);margin-top:3px}
+  .sw .role{font-size:11.5px;color:var(--ink-2);margin-top:5px;line-height:1.4}
+
+  /* ---------- era timeline ---------- */
+  .eras{display:grid;gap:0;border-left:2px solid var(--rule);margin-left:4px}
+  .era{position:relative;padding:0 0 26px 24px}
+  .era::before{
+    content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;
+    background:var(--ground);border:2px solid var(--accent);
+  }
+  .era.now::before{background:var(--accent)}
+  .era .when{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--accent);
+    letter-spacing:.04em;margin-bottom:3px;
+  }
+  .era h3{font-size:16px;margin-bottom:5px}
+  .era p{font-size:14.5px;color:var(--ink-2);margin:0;max-width:58ch}
+
+  /* ---------- charts ---------- */
+  figure{margin:0 0 6px}
+  figcaption{font-size:13px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+  .chartcard{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:20px}
+  .charttitle{font-size:15px;font-weight:600;margin:0 0 3px}
+  .chartsub{font-size:13px;color:var(--ink-3);margin:0 0 20px}
+
+  .hbars{display:grid;gap:9px}
+  .hbar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,2fr) auto;gap:12px;align-items:center}
+  .hbar .lab{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hbar .track{height:14px;position:relative;background:var(--surface-2);border-radius:2px}
+  .hbar .fill{
+    position:absolute;inset-block:0;left:0;background:var(--mono);
+    border-radius:2px 4px 4px 2px;
+  }
+  .hbar .val{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink);
+    font-variant-numeric:tabular-nums;min-width:52px;text-align:right;
+  }
+  .hbar:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+  .cols{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--rule);padding-top:26px}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-width:0}
+  .col .bar{background:var(--mono);border-radius:4px 4px 0 0;width:100%}
+  .col .top{
+    position:absolute;top:-24px;left:0;right:0;text-align:center;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .col:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .colx{display:flex;gap:2px;margin-top:9px}
+  .colx div{flex:1;text-align:center;font-size:11.5px;color:var(--ink-3);min-width:0;line-height:1.3}
+
+  .flow{display:flex;align-items:flex-end;gap:2px;height:160px;border-bottom:1px solid var(--rule);padding-top:26px}
+  .seg{display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-width:0}
+  .seg .bar{background:var(--mono);border-radius:3px 3px 0 0;width:100%}
+  .seg.peak .bar{background:var(--accent)}
+  .seg .top{
+    position:absolute;top:-23px;left:0;right:0;text-align:center;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .seg:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .flowx{display:flex;gap:2px;margin-top:9px}
+  .flowx div{text-align:center;font-size:10.5px;color:var(--ink-3);min-width:0;line-height:1.3;overflow:hidden}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:12.5px;color:var(--ink-2)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+
+  details{margin-top:16px;border-top:1px solid var(--rule-soft);padding-top:12px}
+  summary{cursor:pointer;font-size:12.5px;color:var(--ink-3);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--accent)}
+  details[open] summary::before{content:"▾ "}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .tablewrap{overflow-x:auto;margin-top:12px}
+  table{border-collapse:collapse;font-size:13px;width:100%;min-width:320px}
+  th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+  th{color:var(--ink-3);font-weight:500;font-size:12px;letter-spacing:.03em}
+  td.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;padding-right:0}
+  th.num{text-align:right;padding-right:0}
+
+  #tip{
+    position:fixed;z-index:80;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:var(--ink);color:var(--ground);font-size:12.5px;line-height:1.45;
+    padding:7px 10px;border-radius:4px;max-width:250px;box-shadow:0 4px 16px rgba(0,0,0,.2);
+  }
+  #tip b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+
+  /* ---------- quotes ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+  .q{
+    background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--accent);
+    border-radius:0 4px 4px 0;padding:14px 16px;
+  }
+  .q p{margin:0 0 7px;font-size:14.5px;line-height:1.55}
+  .q .who{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3)}
+  .q.red{border-left-color:var(--warn)}
+
+  /* ---------- swot ---------- */
+  .swot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+  .quad{background:var(--surface);padding:20px}
+  .quad h3{font-size:14px;letter-spacing:.04em;margin-bottom:12px;font-family:"Noto Sans Georgian",sans-serif;font-weight:600}
+  .quad ul{margin:0;padding-left:17px}
+  .quad li{font-size:14px;color:var(--ink-2);margin-bottom:7px;line-height:1.5}
+  .quad li:last-child{margin-bottom:0}
+  .quad.s h3{color:var(--good)}
+  .quad.w h3{color:var(--warn)}
+  .quad.o h3{color:var(--s2)}
+  .quad.t h3{color:var(--ink-3)}
+
+  /* ---------- recommendations ---------- */
+  .recs{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+  .rec{background:var(--surface);padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start}
+  .rec .pri{
+    font-size:10.5px;letter-spacing:.07em;border-radius:3px;padding:3px 8px;white-space:nowrap;
+    font-weight:600;align-self:start;margin-top:3px;
+  }
+  .pri.p1{background:var(--warn);color:var(--ground)}
+  .pri.p2{background:var(--accent);color:var(--ground)}
+  .pri.p3{background:var(--surface-2);color:var(--ink-2)}
+  .rec h3{font-size:16px;margin-bottom:5px}
+  .rec p{font-size:14.5px;color:var(--ink-2);margin:0}
+  .rec .eff{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);white-space:nowrap;margin-top:4px}
+
+  footer{padding-block:40px 60px;color:var(--ink-3);font-size:13.5px}
+  footer p{max-width:70ch}
+  footer a{color:var(--accent)}
+
+  @media (max-width:640px){
+    .finding{grid-template-columns:1fr;gap:6px}
+    .finding .idx{padding-top:0}
+    .rec{grid-template-columns:1fr;gap:8px}
+    .rec .eff{margin-top:0}
+    .prow{grid-template-columns:1fr;gap:4px}
+    .hbar{grid-template-columns:1fr;gap:4px}
+    .hbar .lab{white-space:normal}
+    .hbar .val{text-align:left;min-width:0}
+    .colx div,.flowx div{font-size:9.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="mark">ჩერია<span>·</span>დოსიე</div>
+    <nav class="navlinks">
+      <a href="#daskvna">დასკვნა</a>
+      <a href="#profili">პროფილი</a>
+      <a href="#produqti">პროდუქტი</a>
+      <a href="#nisha">ნიშა</a>
+      <a href="#vizuali">ვიზუალი</a>
+      <a href="#kontenti">კონტენტი</a>
+      <a href="#chartuloba">ჩართულობა</a>
+      <a href="#auditoria">აუდიტორია</a>
+      <a href="#khvrelebi">ხვრელები</a>
+      <a href="#swot">SWOT</a>
+      <a href="#rekomendaciebi">რეკომენდაციები</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">ბრენდის კვლევა · Instagram · 16 დეკემბერი 2026</div>
+    <h1>ჩერია ფოტინე</h1>
+    <div class="handle">
+      @cheria_fotine
+      <span class="verified">ვერიფიცირებული</span>
+      <span class="verified">Clothing (Brand)</span>
+    </div>
+    <p class="dek">
+      ქართული ხელნაკეთი <b>კროშეს</b> (ხელით ნაქსოვი) ბრენდი, რომელიც ზამთრის
+      აქსესუარებს — უპირველესად <b>ბალაკლავებს</b> — ყიდის მხოლოდ Instagram-ით და
+      მხოლოდ პირადი შეტყობინებით. 94 პოსტი, 6 292 გამომწერი,
+      <b>1,67 მილიონი</b> ნანახი Reels. ფასი არსად წერია.
+    </p>
+    <div class="yarnstrip" aria-hidden="true">
+      <div style="background:#566324"></div>
+      <div style="background:#E3A11C"></div>
+      <div style="background:#A6412A"></div>
+      <div style="background:#7C2A3C"></div>
+      <div style="background:#2C6B74"></div>
+      <div style="background:#8FC4CE"></div>
+      <div style="background:#E3D9C4"></div>
+      <div style="background:#C9316E"></div>
+      <div style="background:#E88AAE"></div>
+      <div style="background:#6B3C8C"></div>
+      <div style="background:#C62828"></div>
+      <div style="background:#141414"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ დასკვნა ============ -->
+<section id="daskvna">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>მოკლე დასკვნა</h2>
+      <p class="lede">ექვსი რამ, რაც 94 პოსტის, 100 Reels-ისა და ასობით კომენტარის გარჩევის შემდეგ ყველაზე მკაფიოდ ჩანს.</p>
+    </div>
+    <div class="findings">
+      <div class="finding">
+        <div class="idx">01</div>
+        <div>
+          <h3>კონტენტი მუშაობს, გაყიდვის არხი — არა</h3>
+          <p>გვერდმა სიცოცხლის განმავლობაში 1 674 838 ნახვა დააგროვა, მაგრამ მხოლოდ 6 292 გამომწერი. ეს 0,38%-იანი კონვერსიაა ნახვიდან გამოწერამდე. პრობლემა ხილვადობაში არაა — პრობლემა ისაა, რომ ნანახის შემდეგ ადამიანს წასასვლელი ადგილი არ აქვს.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="idx">02</div>
+        <div>
+          <h3>„ვერ გწერთ“ — ყველაზე ხშირი კომენტარი</h3>
+          <p>კომენტარებში სისტემატურად მეორდება ორი ფრაზა: „ფასი?“ და „ვერ გწერთ“. ანუ ადამიანები ცდილობენ ყიდვას და DM-ში ვერ აღწევენ. ბრენდის სტანდარტული პასუხი კი არის „მოგვწერეთ პირად შეტყობინებაში“ — მათ შორის მაშინაც, როცა კომენტარში პირდაპირ წერია, რომ ვერ წერენ.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="idx">03</div>
+        <div>
+          <h3>ბალაკლავა არის ჰირო-პროდუქტი</h3>
+          <p>ტოპ-10 პოსტიდან 7 ბალაკლავა ან ბალაკლავა + ხელთათმნის კომპლექტია. მზესუმზირისა და ვარსკვლავის მოტივები კი ყველაზე სტაბილურად დამახსოვრებადი ვიზუალური ხელმოწერაა.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="idx">04</div>
+        <div>
+          <h3>ფერი ბრენდის აქტივია, ლოგო — არა</h3>
+          <p>ფიდის ფერადოვნება (ზეთისხილისფერი ფონი + მზესუმზირის ყვითელი + ღვინისფერი) ძლიერი და ამოცნობადია. ლოგო კი კრემისფერ-ნახშირისფერი ვინტაჟური ბეჭედია, რომელიც ფიდში არსად ჩანს — იდენტობა ორად არის გახლეჩილი.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="idx">05</div>
+        <div>
+          <h3>სეზონურობა ძალიან მკვეთრია</h3>
+          <p>დეკემბერში პოსტინგი კვირაში 4 პოსტამდე ადის, ზაფხულში კვირაში 0,9-მდე ეცემა. ჩართულობაც იმავე რიტმს მისდევს. ზაფხულის კოლექცია (კროშე ბიკინი, ბადისებრი ჩანთები) არსებობს, მაგრამ ზამთრის მასშტაბს ვერ აღწევს.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="idx">06</div>
+        <div>
+          <h3>ექსპორტზე მოთხოვნა უკვე მოდის</h3>
+          <p>კომენტარებში პირდაპირ ეკითხებიან გერმანიაში გაგზავნაზე, ერთი ჯემპრი ამერიკაში გაიგზავნა, გვხვდება არაქართულენოვანი კომენტარებიც. დიასპორა მზა, მაგრამ აუთვისებელი სეგმენტია.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ პროფილი ============ -->
+<section id="profili">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>პროფილის ანატომია</h2>
+      <p class="lede">ყველა ციფრი აღებულია უშუალოდ გვერდიდან 2026 წლის 16 დეკემბერს.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">პოსტი</div><div class="v">94</div><div class="n">85 Reels · 8 კარუსელი · 1 ფოტო</div></div>
+      <div class="tile"><div class="k">გამომწერი</div><div class="v">6 292</div><div class="n">ვერიფიცირებული ბლუ-ჩეკით</div></div>
+      <div class="tile"><div class="k">მიჰყვება</div><div class="v">1</div><div class="n">მხოლოდ @fotinechilachava</div></div>
+      <div class="tile"><div class="k">Reels-ის ნახვა</div><div class="v">1,67<small> მლნ</small></div><div class="n">100 Reels, ჯამში</div></div>
+      <div class="tile"><div class="k">ჯამური მოწონება</div><div class="v">46 696</div><div class="n">საშუალო 497, მედიანა 359</div></div>
+      <div class="tile"><div class="k">ჯამური კომენტარი</div><div class="v">1 476</div><div class="n">მედიანა 9,5 პოსტზე</div></div>
+      <div class="tile lift"><div class="k">მედიანური ER</div><div class="v">5,7<small>%</small></div><div class="n">მოწონება ÷ გამომწერი</div></div>
+      <div class="tile flag"><div class="k">ნახვა → გამოწერა</div><div class="v">0,38<small>%</small></div><div class="n">სუსტი რგოლი</div></div>
+    </div>
+
+    <div class="cards" style="margin-top:22px">
+      <div class="card">
+        <span class="tag">BIO</span>
+        <h3>სამსტრიქონიანი და სრულად ქართული</h3>
+        <p>🧶 ხელნაკეთი ნაქსოვი ჩანთები, ტანსაცმელი და აქსესუარები · 📦 შეკვეთები DM-ში · 🇬🇪 დამზადებულია საქართველოში. <b style="color:var(--warn)">ბმული არ აქვს.</b> კატეგორია — Clothing (Brand).</p>
+      </div>
+      <div class="card">
+        <span class="tag">HIGHLIGHTS</span>
+        <h3>მხოლოდ ერთი: „მომხმარებლები“</h3>
+        <p>5 კადრი — შეფუთვა (კრაფტი, ჯუთის თოკი, QR-სტიკერი, ბრენდირებული ეტიკეტი) და მადლობის DM-ები. ყველა კადრი 83–105 კვირის წინანდელია, ანუ ჯერ კიდევ ამიგურუმის ეპოქიდან.</p>
+      </div>
+      <div class="card">
+        <span class="tag">TAGGED</span>
+        <h3>11 მონიშვნა სულ</h3>
+        <p>რეალური მომხმარებლები ნივთებით ლავანდის ველზე, ქალაქში, თაიგულით. ხარისხიანი UGC არსებობს — უბრალოდ ძალიან ცოტაა 1,67 მლნ ნახვასთან შედარებით.</p>
+      </div>
+      <div class="card">
+        <span class="tag">PINNED</span>
+        <h3>ორი მიმაგრებული პოსტი</h3>
+        <p>„ჩვენი სილამაზეები“ (10 იან 2026) და „რა ეტაპებს გადის შეკვეთა თქვენამდე“ (9 თებ 2026). მეორე სწორი არჩევანია — პროცესს ხსნის; მაგრამ არც ერთში ფასი ან შეკვეთის ზუსტი ინსტრუქცია არაა.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ვინ ============ -->
+<section id="vin">
+  <div class="wrap">
+    <div class="sechead measure">
+      <h2>ვინ დგას გვერდის უკან</h2>
+    </div>
+    <div class="measure">
+      <p>ბრენდი მხოლოდ ერთ ანგარიშს მიჰყვება — <b>@fotinechilachava</b> (ფოტინე ჩილაჩავა), ასევე ვერიფიცირებული, კატეგორიით „Artist“, 2 352 გამომწერით. მისი ფიდი თეატრისა და კინოს სამყაროა: შავ-თეთრი პორტრეტები, სცენა, highlight „კინო“.</p>
+      <p>ეს ერთი დეტალი ბევრს ხსნის. Reels-ში კამერასთან მიმართვა, ინტონაცია, ტაიმინგი და სახის თამაში არაა შემთხვევითი — ეს მსახიობის უნარია, გადატანილი პროდუქტის ჩვენებაზე. სწორედ ეს აკეთებს ვიდეოებს სანახავად და არა მხოლოდ „ნივთის ჩვენებად“.</p>
+      <p>ბრენდის სახელიც ორმაგია: <b>CHERIA</b> + <b>FOTINE</b>. ფიდში კი რეგულარულად ჩანს სულ მცირე სამი სხვადასხვა მოდელი — ანუ ეს უკვე არა მხოლოდ ერთი ადამიანის გვერდი, არამედ პატარა საწარმოა თავისი „სახეებით“.</p>
+      <p>ცალკე ხაზი: თანამშრომლობა <b>@feradistore</b>-თან — ეს არის ქსოვის ძაფებისა და მძივების მაღაზიათა ქსელი თბილისში (გლდანი, ვარკეთილი; 18,3 ათასი გამომწერი, feradi.ge). ჩერია მათთვის ტუტორიალებს აკეთებს. ეს ორმხრივი აქტივია — მასალის მომწოდებელთან კავშირი და 18 ათასიან აუდიტორიასთან წვდომა.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ პროდუქტი ============ -->
+<section id="produqti">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>რას ყიდის</h2>
+      <p class="lede">ცხრა პროდუქტ-ჯგუფი, ყველა ხელით ნაქსოვი (ძირითადად კროშე, ნაწილი — ჩხირით). კომპლექტებად გაყიდვა — „ორეული“, „სამეული“, „ოთხეული“ — ბრენდის მკაფიო კომერციული ჩვევაა.</p>
+    </div>
+
+    <div class="prod">
+      <div class="prow hero-row">
+        <div class="pname">ბალაკლავა</div>
+        <div class="pvar">ვარსკვლავიანი, მზესუმზირიანი, გულიანი, ზოლებიანი, კლასიკური, „რაპუნცელებისთვის“ (გრძელი), იუვენტუსის; ბავშვის და დიდების ზომები</div>
+        <div class="pstat">ჰირო-პროდუქტი</div>
+      </div>
+      <div class="prow">
+        <div class="pname">ქუდები</div>
+        <div class="pvar">ბერეტი, ბაკეტ-ჰეტი, კეპი („პრინცესული კეპი“), პომპონიანი, ყურებიანი, საახალწლო ნაძვისხე, მელიის ქუდი</div>
+        <div class="pstat">ყველაზე ფართო ხაზი</div>
+      </div>
+      <div class="prow">
+        <div class="pname">ხელთათმანები</div>
+        <div class="pvar">უთითო ხელთათმანები, სამაჯურ-მანჟეტები, დახურული თათმანები; თითქმის ყოველთვის ქუდთან ან შარფთან კომპლექტში</div>
+        <div class="pstat">კომპლექტის ძრავი</div>
+      </div>
+      <div class="prow">
+        <div class="pname">შარფები და თავშლები</div>
+        <div class="pvar">granny-square მზესუმზირის შარფი, სამკუთხა თავშალი, საყელო-ხვევია; ზამთრისა და ზაფხულის ვერსიები</div>
+        <div class="pstat">მაღალი ვიზუალი</div>
+      </div>
+      <div class="prow">
+        <div class="pname">ჩანთები</div>
+        <div class="pvar">„ლილიის ჩანთა“ (ყვავილის ფორმის), ბადისებრი საზღვაო/ბაზრის ჩანთა ზღვის ვარსკვლავით, პატარა ხელჩანთები</div>
+        <div class="pstat">bio-ში პირველი</div>
+      </div>
+      <div class="prow">
+        <div class="pname">ჯემპრები და ჟაკეტები</div>
+        <div class="pvar">granny-square ჯემპრები და კარდიგანები, ორნამენტიანი ჟაკეტი, ბოლეროები</div>
+        <div class="pstat">ყველაზე ძვირი რგოლი</div>
+      </div>
+      <div class="prow">
+        <div class="pname">ზაფხულის ხაზი</div>
+        <div class="pvar">კროშე ბიკინი, ტოპები, ბადის ჟილეტი, კომპლექტები</div>
+        <div class="pstat">აპრ–ივნ 2026</div>
+      </div>
+      <div class="prow">
+        <div class="pname">ამიგურუმი</div>
+        <div class="pvar">თედი (Mr Bean), ჟირაფი, პატარა უფლისწული, ძაღლი</div>
+        <div class="pstat">ბრენდის საწყისი, მიტოვებული</div>
+      </div>
+      <div class="prow">
+        <div class="pname">ბავშვის აქსესუარები</div>
+        <div class="pvar">იგივე მოდელები პატარა ზომებში; ცალკე ჰეშთეგი #ბავშვისაქსესუარები</div>
+        <div class="pstat">არასრულად განვითარებული</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">განმეორებადი მოტივები</h3>
+    <div class="chips">
+      <span class="chip">⭐ ვარსკვლავი</span>
+      <span class="chip">🌻 მზესუმზირა</span>
+      <span class="chip">🌼 გვირილა</span>
+      <span class="chip">◧ granny square</span>
+      <span class="chip">❄️ ფიფქი</span>
+      <span class="chip">❤️ გული</span>
+      <span class="chip">🍁 ფოთოლი</span>
+      <span class="chip">✦ ზღვის ვარსკვლავი</span>
+      <span class="chip">🦊 მელია</span>
+      <span class="chip">🌸 ლილია</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ნიშა ============ -->
+<section id="nisha">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>ნიშა და პოზიციონირება</h2>
+    </div>
+    <div class="measure">
+      <p>ეს არ არის „ნაქსოვი ტანსაცმლის მაღაზია“. ეს არის <b>ავტორული კროშე-აქსესუარების ბრენდი ქართული ბაზრისთვის, დაფუძნებული სახალისო და ბავშვურ მოტივებზე</b> — ვარსკვლავი, მზესუმზირა, გვირილა — რომელსაც აქვს სამი ერთმანეთზე დადებული ფენა:</p>
+    </div>
+
+    <div class="cards" style="margin-top:22px">
+      <div class="card">
+        <span class="tag">ფენა 1</span>
+        <h3>ტრენდი</h3>
+        <p>ბალაკლავა, ხელთათმანი, ბაკეტ-ჰეტი — Pinterest-ის და TikTok-ის ესთეტიკა. თავად კაპშენშიც წერია: „ნახეთ რა <b>პინტერესტული</b> ნივთები გვაქვს“.</p>
+      </div>
+      <div class="card">
+        <span class="tag">ფენა 2</span>
+        <h3>საჩუქარი</h3>
+        <p>#საჩუქრები და #საჩუქარიმეგობარს ბაზისური ჰეშთეგებია. პიკი ნოემბერ–იანვარია. შეფუთვა (კრაფტი + ჯუთი + ეტიკეტი) საჩუქრისთვისაა გათვლილი, არა ტანსაცმლის ყიდვისთვის.</p>
+      </div>
+      <div class="card">
+        <span class="tag">ფენა 3</span>
+        <h3>ხელნაკეთობა და „ქართული“</h3>
+        <p>„დამზადებულია საქართველოში“ bio-ში, ხელის ჩვენება ვიდეოებში, პროცესის ჩვენება. მყიდველი ყიდულობს არა ნივთს — არამედ იმას, რომ ვიღაცამ ეს ხელით მოქსოვა.</p>
+      </div>
+    </div>
+
+    <div class="measure" style="margin-top:30px">
+      <h3>ბაზრის კონტექსტი</h3>
+      <p>ქართულ ბაზარზე ფაბრიკული ბალაკლავა 20–45 ლარია (Zara — 45/39 ₾, extra.ge — 38 ₾-დან). ხელნაკეთი კროშე ჩანთები soulart.ge-ზე 30–80 ₾. ჩერიას პროდუქტი რთულობით და ავტორულობით ამ ზღვარს მკაფიოდ სცდება — მაგრამ <b>ფასი არსად არ არის გამოცხადებული</b>, ამიტომ მყიდველის თავში შედარების საწყისი წერტილი რჩება ფაბრიკული 38 ლარი. ეს პირდაპირ აზიანებს აღქმულ ღირებულებას.</p>
+      <p>კონკურენციაში ბრენდი ფაქტობრივად მარტოა თავისი „პერსონაჟული“ მიდგომით: ქართულ ხელნაკეთ სეგმენტში სხვები პროდუქტს აჩვენებენ, ჩერია კი პროდუქტს <b>თამაშობს</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ვიზუალი ============ -->
+<section id="vizuali">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>ვიზუალური იდენტობა</h2>
+      <p class="lede">ფერები წაკითხულია უშუალოდ ფიდის კადრებიდან. ეს არ არის დეკლარირებული ბრენდბუქი — ეს არის ის, რაც რეალურად ეკრანზეა.</p>
+    </div>
+
+    <h3>ფაქტობრივი პალიტრა</h3>
+    <div class="palette" style="margin-top:14px">
+      <div class="sw"><div class="chipbox" style="background:#566324"></div><div class="meta"><div class="nm">ზეთისხილისფერი ხავსი</div><div class="hx">#566324</div><div class="role">სტუდიური ფონი და ძაფი. ბრენდის ყველაზე ამოცნობადი ფერი.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#E3A11C"></div><div class="meta"><div class="nm">მზესუმზირის ყვითელი</div><div class="hx">#E3A11C</div><div class="role">მთავარი აქცენტი — ყვავილის გულები, ვარსკვლავები.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#A6412A"></div><div class="meta"><div class="nm">ჟანგისფერი</div><div class="hx">#A6412A</div><div class="role">შემოსაზღვრა და შემოდგომის მოტივები.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#7C2A3C"></div><div class="meta"><div class="nm">ღვინისფერი</div><div class="hx">#7C2A3C</div><div class="role">ბალაკლავები, ბიკინი. ყველაზე „მოზრდილი“ ტონი.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#2C6B74"></div><div class="meta"><div class="nm">ნავთისფერი ლურჯ-მწვანე</div><div class="hx">#2C6B74</div><div class="role">ზამთრის კომპლექტების ბაზისი.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#8FC4CE"></div><div class="meta"><div class="nm">ფაფუკი ცისფერი</div><div class="hx">#8FC4CE</div><div class="role">გვირილის კომპლექტები, ფიფქები.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#E3D9C4"></div><div class="meta"><div class="nm">ეკრიუ / შვრიისფერი</div><div class="hx">#E3D9C4</div><div class="role">ზაფხულის ხაზი — ბადის ჩანთები, ბერეტები.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#C9316E"></div><div class="meta"><div class="nm">ფუქსია</div><div class="hx">#C9316E</div><div class="role">ახალგაზრდულ სეგმენტზე გათვლილი მოდელები.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#E88AAE"></div><div class="meta"><div class="nm">ბამბის ვარდისფერი</div><div class="hx">#E88AAE</div><div class="role">„პრინცესული“ კეპები და ქუდები.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#6B3C8C"></div><div class="meta"><div class="nm">იისფერი</div><div class="hx">#6B3C8C</div><div class="role">ცალკეული სეზონური მოდელები.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#C62828"></div><div class="meta"><div class="nm">წითელი</div><div class="hx">#C62828</div><div class="role">კონტური და ტექსტის ოვერლეები.</div></div></div>
+      <div class="sw"><div class="chipbox" style="background:#141414"></div><div class="meta"><div class="nm">შავი</div><div class="hx">#141414</div><div class="role">მოდელის ჩაცმულობა — ყოველთვის.</div></div></div>
+    </div>
+
+    <div class="cards" style="margin-top:30px">
+      <div class="card">
+        <span class="tag">სტაილინგის წესი</span>
+        <h3>შავი, როგორც ტილო</h3>
+        <p>მოდელი თითქმის ყოველთვის სრულად შავშია — შავი გოლფი, შავი პერანგი ჰალსტუხით, შავი ჯინსი. შედეგად ფერადი ნაქსოვი ერთადერთი ფოკუსია კადრში. ეს ყველაზე დისციპლინირებული ვიზუალური გადაწყვეტაა მთელ გვერდზე.</p>
+      </div>
+      <div class="card">
+        <span class="tag">ფონი</span>
+        <h3>დაჭმუჭნილი ზეთისხილისფერი ქაღალდი</h3>
+        <p>იაფი, გამეორებადი, ფაქტურიანი სტუდიური ფონი, რომელმაც 2025 წლის ბოლოდან 2026-ის შემოდგომამდე ფიდს ერთიანი სახე მისცა. ეს გადაწყვეტილება ფასდაუდებელია ბადის ესთეტიკისთვის.</p>
+      </div>
+      <div class="card">
+        <span class="tag">კადრი</span>
+        <h3>ვერტიკალი, ბუნებრივი შუქი</h3>
+        <p>9:16, ხელით ნაჭერი, უმეტესად ერთი გაუჭრელი დუბლი. ზედ დადებული ქართული ტექსტი — მსხვილი, კონტურიანი, წითელ-ყვითელ-თეთრი. ესთეტიკა შეგნებულად „არაპროფესიულია“ და ეს ნდობას მატებს.</p>
+      </div>
+      <div class="card">
+        <span class="tag">ლოგო</span>
+        <h3>წრიული ბეჭედი — ფიდისგან მოწყვეტილი</h3>
+        <p>კრემისფერი ველი, ორმაგი მუქი რგოლი, სერიფული CHERIA FOTINE, ძაფის გორგალი კაუჭით, ქვემოთ „HANDMADE“. ლამაზი და პროფესიონალური, მაგრამ მისი ფერები (კრემი + ნახშირი) ფიდში არსად მეორდება.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px">ვიზუალური ეპოქები</h3>
+    <div class="eras" style="margin-top:16px">
+      <div class="era">
+        <div class="when">იან 2025</div>
+        <h3>ამიგურუმის დასაწყისი</h3>
+        <p>პირველი პოსტი — თედი დათუნია Mr Bean-ის სტილში, თბილისის ქუჩებში გადაღებული. სათამაშოები, არა ტანსაცმელი. შემდეგ 8-თვიანი სიჩუმე.</p>
+      </div>
+      <div class="era">
+        <div class="when">სექ–ოქტ 2025</div>
+        <h3>ტყის granny-square</h3>
+        <p>დაბრუნება სრულიად სხვა პროდუქტით: მრავალფეროვანი granny-square ჯემპრები და კარდიგანები, გადაღებული მზიან ტყეში. ბოჰო და 70-იანები. ჩართულობა ჯერ კიდევ დაბალი — 68-დან 479 მოწონებამდე.</p>
+      </div>
+      <div class="era">
+        <div class="when">დეკ 2025</div>
+        <h3>გარღვევა</h3>
+        <p>ბალაკლავა + მზესუმზირის კომპლექტები. 19 დეკემბერს — 2 376 მოწონება, 10 დღეში კიდევ 2 124. აქედან ბრენდმა თავისი ხმა იპოვა.</p>
+      </div>
+      <div class="era">
+        <div class="when">დეკ 2025 – ოქტ 2026</div>
+        <h3>ზეთისხილისფერი სტუდია</h3>
+        <p>ყველაზე დისციპლინირებული პერიოდი: ერთი ფონი, ერთი სტაილინგი, სუფთა პროდუქტის კადრები. ამ ეტაპზე გაჩნდა ზაფხულის ხაზიც — ბიკინი, ბადის ჩანთები, ეკრიუ ბერეტები.</p>
+      </div>
+      <div class="era now">
+        <div class="when">ნოე–დეკ 2026 · მიმდინარე</div>
+        <h3>გარე, ზამთრის ლოკაცია</h3>
+        <p>სტუდიური ფონი მიატოვა. ახლა გადაღება ეზოშია — თოვლი, ქვის კედლები, წითელი ბარბარისი. უფრო თბილი და „ნამდვილი“, მაგრამ ბადის ერთიანობა შესამჩნევად დაიშალა.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ კონტენტი ============ -->
+<section id="kontenti">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>კონტენტის სისტემა</h2>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">Reels-ის წილი</div><div class="v">90<small>%</small></div><div class="n">85 / 94 პოსტი</div></div>
+      <div class="tile"><div class="k">ორიგინალი აუდიო</div><div class="v">100<small>%</small></div><div class="n">შემოწმებული 10 Reels-დან 10</div></div>
+      <div class="tile"><div class="k">პოსტინგის დრო</div><div class="v">19–24<small>სთ</small></div><div class="n">თბილისის დრო, 10 ნიმუშიდან</div></div>
+      <div class="tile"><div class="k">ჰეშთეგი პოსტზე</div><div class="v">3–5</div><div class="n">თითქმის სრულად ქართული</div></div>
+    </div>
+
+    <div class="cards" style="margin-top:22px">
+      <div class="card">
+        <span class="tag">ფორმატი</span>
+        <h3>ტოკინგ-ჰედი, არა პროდუქტის ვიტრინა</h3>
+        <p>ძირითადი ფორმატი: კამერას პირდაპირ ელაპარაკება, ხელში ნივთი, ქართული სუბტიტრი ზედ. ტრენდული აუდიოები <b>საერთოდ არ გამოიყენება</b> — ყველა Reels „Original audio“-ზეა. ეს ერთდროულად ძალაა (საკუთარი ხმა) და გამოტოვებული შანსია (ტრენდულ ხმაზე დამატებითი დისტრიბუცია).</p>
+      </div>
+      <div class="card">
+        <span class="tag">კაპშენი</span>
+        <h3>1–8 სიტყვა და ემოჯი</h3>
+        <p>„ულამაზესობა💚“, „ახალი მზესუმზირები🌻“, „შესაძენად მოგვწერეთ პირად შეტყობინებაში🤩“. CTA ყოველთვის ერთი და იგივეა. არასოდეს: ფასი, ზომა, მასალა, მიწოდების ვადა, მოდელის სახელი.</p>
+      </div>
+      <div class="card">
+        <span class="tag">ჰეშთეგები</span>
+        <h3>ბირთვი: ხუთი</h3>
+        <p>#ხელნაკეთი · #საჩუქრები · #ქსოვა · #handmade · #ზამთრისსტილი. პერიფერია: #ბალაკლავა, #ხელოვნება, #ორიგინალური, #ბავშვისაქსესუარები, #საჩუქარიმეგობარს. ინგლისურენოვანი — მხოლოდ #handmade.</p>
+      </div>
+      <div class="card">
+        <span class="tag">რუბრიკები</span>
+        <h3>სამი განმეორებადი</h3>
+        <p>(1) ახალი მოდელის ჩვენება — დომინანტი; (2) პროცესი და შეფუთვა — „რა ეტაპებს გადის შეკვეთა“; (3) ფასდაკლება და „მხოლოდ დღეს“. მესამე ყველაზე იშვიათია, თუმცა სწორედ მას აქვს ყიდვის პირდაპირი ენა.</p>
+      </div>
+    </div>
+
+    <figure style="margin-top:30px">
+      <div class="chartcard">
+        <p class="charttitle">პოსტინგის სიხშირე დროში</p>
+        <p class="chartsub">პოსტი კვირაში, გაზომილი ცხრა მონაკვეთზე. სვეტის სიგანე მონაკვეთის ხანგრძლივობის პროპორციულია.</p>
+        <div class="flow" id="flow"></div>
+        <div class="flowx" id="flowx"></div>
+        <div class="legend">
+          <span><i style="background:var(--mono)"></i> ჩვეულებრივი რიტმი</span>
+          <span><i style="background:var(--accent)"></i> სეზონური პიკი</span>
+        </div>
+        <details>
+          <summary>ცხრილად</summary>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>მონაკვეთი</th><th class="num">დღე</th><th class="num">პოსტი</th><th class="num">კვირაში</th></tr></thead>
+              <tbody id="flowtable"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <figcaption>მკაფიო სეზონური ტალღა: ზამთარში 2,5–4 პოსტი კვირაში, ზაფხულში 0,9. 2025 წლის ნოემბერი კი თითქმის ცარიელია — ზუსტად მანამ, სანამ დეკემბრის გარღვევა მოხდა.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ჩართულობა ============ -->
+<section id="chartuloba">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>ჩართულობა და მიწვდომა</h2>
+      <p class="lede">6 292 გამომწერი მცირე ციფრია. რეალური მიწვდომა — არა.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">მედიანური ნახვა</div><div class="v">12 900</div><div class="n">Reels-ზე</div></div>
+      <div class="tile lift"><div class="k">ნახვა ÷ გამომწერი</div><div class="v">2,05<small>×</small></div><div class="n">მედიანაზე</div></div>
+      <div class="tile"><div class="k">საუკეთესო Reels</div><div class="v">73 900</div><div class="n">11,7× გამომწერზე მეტი</div></div>
+      <div class="tile"><div class="k">სუსტი Reels</div><div class="v">4 115</div><div class="n">მინიმუმი 100-დან</div></div>
+      <div class="tile"><div class="k">1000+ მოწონება</div><div class="v">10</div><div class="n">94 პოსტიდან, ანუ 11%</div></div>
+      <div class="tile"><div class="k">ტოპ პოსტის ER</div><div class="v">37,8<small>%</small></div><div class="n">2 376 მოწონება</div></div>
+    </div>
+
+    <figure style="margin-top:28px">
+      <div class="chartcard">
+        <p class="charttitle">ტოპ 10 პოსტი მოწონებით</p>
+        <p class="chartsub">მედიანური პოსტი — 359 მოწონება. ეს ათი მას 3–7-ჯერ აღემატება.</p>
+        <div class="hbars" id="top10"></div>
+        <details>
+          <summary>ცხრილად</summary>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>პოსტი</th><th>თარიღი</th><th class="num">მოწონება</th><th class="num">კომენტარი</th></tr></thead>
+              <tbody id="top10table"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <figcaption>ათიდან შვიდი ბალაკლავა ან ბალაკლავა-კომპლექტია, ორი — მზესუმზირის სერია. სწორედ ეს ორი ხაზი იმსახურებს ცალკე პროდუქტ-გვერდს.</figcaption>
+    </figure>
+
+    <figure style="margin-top:22px">
+      <div class="chartcard">
+        <p class="charttitle">100 Reels-ის მიწვდომის განაწილება</p>
+        <p class="chartsub">რამდენი Reels მოხვდა ნახვების თითოეულ დიაპაზონში</p>
+        <div class="cols" id="hist"></div>
+        <div class="colx" id="histx"></div>
+        <details>
+          <summary>ცხრილად</summary>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>ნახვების დიაპაზონი</th><th class="num">Reels</th><th class="num">წილი (n=100)</th></tr></thead>
+              <tbody id="histtable"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <figcaption>განაწილება მკვეთრად ცალმხრივია: 65 Reels 5–15 ათას ნახვას შორისაა, შვიდი კი 35 ათასს სცდება. ბრენდს აქვს სტაბილური „ფსკერი“ 10 ათასი ნახვისა — ეს ძალიან ჯანსაღი ბაზაა 6 ათასიანი გვერდისთვის.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ აუდიტორია ============ -->
+<section id="auditoria">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>აუდიტორია და სეგმენტი</h2>
+      <p class="lede">კომენტარების ენა, ტონი და კითხვები საკმაოდ ზუსტად ხატავს სამ განსხვავებულ ჯგუფს.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="tag">სეგმენტი A · ბირთვი</span>
+        <h3>16–28 წლის გოგოები, ქალაქი</h3>
+        <p>ტრენდზე ორიენტირებულები, Pinterest/TikTok-ის ესთეტიკით. ყიდულობენ ბალაკლავას, ვარსკვლავიან ხელთათმნებს, კეპებს. მათი ენა: „ულამაზესიაააა“, „ისე მომეწონაა“. ფასზე მგრძნობიარენი, მაგრამ ორიგინალურობისთვის იხდიან.</p>
+      </div>
+      <div class="card">
+        <span class="tag">სეგმენტი B · ფული</span>
+        <h3>35–60 წლის ქალები</h3>
+        <p>ყიდულობენ <b>საჩუქრად</b> — შვილისთვის, შვილიშვილისთვის. ტონი შემაქებელია და ემოციური: „რა ლამაზი ხარ“, „წარმატებები“, „გაიხარე“. ეს სეგმენტი ყველაზე ხშირად სვამს კითხვას „რა ღირს?“ — ანუ მზადაა ყიდვისთვის.</p>
+      </div>
+      <div class="card">
+        <span class="tag">სეგმენტი C · აუთვისებელი</span>
+        <h3>დიასპორა</h3>
+        <p>„გერმანიაში თუ აგზავნით?“ · ერთი ჯემპრი ამერიკაში გაიგზავნა · არაქართულენოვანი კომენტარები ტიპის „I don't understand nothing but 😍“. მათთვის ფასი არ არის ბარიერი — ბარიერი ლოგისტიკაა, რომელზეც გვერდი სიტყვასაც არ ამბობს.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">რას წერენ რეალურად</h3>
+    <div class="quotes">
+      <div class="q red"><p>„გამარჯობა, ვერ გწერთ, ინბოქსი არ იხსნება..“</p><div class="who">პოსტზე 660 მოწონებით</div></div>
+      <div class="q red"><p>„ფასი მომწერეთ რა, ვერ გწერთ პირად შეტყობინენაში❤️“</p><div class="who">ტოპ პოსტზე, 2 376 მოწონება</div></div>
+      <div class="q red"><p>„შეძენა მსურს და ვერ გწერთ❤️“</p><div class="who">განმეორებადი პატერნი</div></div>
+      <div class="q"><p>„აუუ რა სიყვარულებია 😍 ფასი მომწერეთ და გერმანიაში თუ აგზავნით?“</p><div class="who">ექსპორტზე მოთხოვნა</div></div>
+      <div class="q"><p>„დახურული ხელთათმანი არ გაქვთ?🔥“</p><div class="who">პროდუქტზე მოთხოვნა პირდაპირ კომენტარში</div></div>
+      <div class="q"><p>„რამდენჯერ უნდა დაგიწერო, ლამაზი რომ ხარ?!“</p><div class="who">სეგმენტი B-ის ტიპური ტონი</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ხვრელები ============ -->
+<section id="khvrelebi">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>სად იკარგება ფული</h2>
+      <p class="lede">ოთხი კონკრეტული ადგილი, სადაც მზა მყიდველი ჩერდება.</p>
+    </div>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="idx">A</div>
+        <div>
+          <h3>DM-ის კედელი</h3>
+          <p>ერთადერთი შეკვეთის არხი პირადი შეტყობინებაა, მაგრამ კომენტარებში დესეტობით ადამიანი წერს, რომ ვერ წერს. მიზეზი სავარაუდოდ ანგარიშის შეტყობინებების პარამეტრებია. ეს ერთი ჩართვა-გამორთვა ყველაზე იაფი გამოსწორებაა მთელ სიაში.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="idx">B</div>
+        <div>
+          <h3>ფასი, როგორც საიდუმლო</h3>
+          <p>94 პოსტიდან არც ერთში ფასი არ წერია. კომენტარში ბრენდი ყოველთვის პასუხობს „მოგვწერეთ პირადში“. შედეგი: ყოველი ყიდვა იწყება მოლაპარაკებით, მყიდველის ნაწილი ამ ეტაპზე ქრება, ხოლო დარჩენილი ფაბრიკულ 38 ლარს ადარებს.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="idx">C</div>
+        <div>
+          <h3>კატალოგი არ არსებობს</h3>
+          <p>არც ვებგვერდი, არც ბმული bio-ში, არც Etsy, არც ქართული მარკეტფლეისი — ვებძიებაში ბრენდი Instagram-ის გარეთ საერთოდ არ იძებნება. ყველა პროდუქტი მხოლოდ ვიდეოს სახით არსებობს, ანუ ასორტიმენტის ნახვა მხოლოდ 94 პოსტის გადახვევით შეიძლება.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="idx">D</div>
+        <div>
+          <h3>სოციალური მტკიცებულება გაყინულია</h3>
+          <p>ერთადერთი highlight „მომხმარებლები“ 83–105 კვირის წინანდელია და ამიგურუმის სათამაშოებს ეხება — ანუ პროდუქტს, რომელსაც ბრენდი აღარ ყიდის. ამავდროულად tagged-ში მხოლოდ 11 პოსტია, თუმცა რეალური მყიდველები არსებობენ.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SWOT ============ -->
+<section id="swot">
+  <div class="wrap">
+    <div class="sechead"><h2>SWOT</h2></div>
+    <div class="swot">
+      <div class="quad s">
+        <h3>ძლიერი მხარეები</h3>
+        <ul>
+          <li>მსახიობური ხარიზმა კამერასთან — კონტენტი სანახავია, არა მხოლოდ საჩვენებელი</li>
+          <li>სტაბილური ორგანული მიწვდომა: მედიანა 12,9 ათასი ნახვა, ფსკერი 4 ათასი</li>
+          <li>მკაფიო ვიზუალური ხელმოწერა: ზეთისხილისფერი + მზესუმზირა + შავი სტაილინგი</li>
+          <li>ვერიფიცირებული ანგარიში და პროფესიონალური ლოგო</li>
+          <li>დახვეწილი შეფუთვა — კრაფტი, ჯუთი, ეტიკეტი, QR</li>
+          <li>კომპლექტებად გაყიდვის ჩვევა (ქუდი + ხელთათმანი + შარფი)</li>
+        </ul>
+      </div>
+      <div class="quad w">
+        <h3>სუსტი მხარეები</h3>
+        <ul>
+          <li>DM მიუწვდომელია ნაწილი მომხმარებლისთვის</li>
+          <li>ფასი არასოდეს ქვეყნდება</li>
+          <li>კატალოგი, ვებგვერდი და bio-ბმული არ არსებობს</li>
+          <li>0,38% კონვერსია ნახვიდან გამოწერამდე</li>
+          <li>ერთადერთი, მოძველებული highlight</li>
+          <li>ლოგოს ფერები ფიდს არ ეხმიანება</li>
+          <li>კაპშენებში პროდუქტის სახელი, ზომა, მასალა არ ფიქსირდება</li>
+        </ul>
+      </div>
+      <div class="quad o">
+        <h3>შესაძლებლობები</h3>
+        <ul>
+          <li>დიასპორა — გერმანია, აშშ: მოთხოვნა უკვე ხმამაღალია</li>
+          <li>ბავშვის ხაზი: იგივე მოდელები, ორმაგი ბაზარი (დედა + შვილი)</li>
+          <li>ტუტორიალები და ნაკრებები @feradistore-თან — მეორე შემოსავლის ნაკადი</li>
+          <li>კორპორატიული საახალწლო საჩუქრები ნოემბერ–დეკემბერში</li>
+          <li>ზაფხულის ხაზის გაძლიერება (ბიკინი, ბადის ჩანთები) — სეზონური ხვრელის ამოვსება</li>
+          <li>ტრენდული აუდიოს გამოყენება დამატებითი დისტრიბუციისთვის</li>
+        </ul>
+      </div>
+      <div class="quad t">
+        <h3>საფრთხეები</h3>
+        <ul>
+          <li>ბალაკლავა მოდის ტრენდია — ციკლი შეიძლება დასრულდეს</li>
+          <li>დაბალი შესვლის ბარიერი: კროშე ნებისმიერს შეუძლია, კოპირება ადვილია</li>
+          <li>ხელით წარმოების ჭერი — მასშტაბირება მხოლოდ ადამიანებით ხდება</li>
+          <li>ფაბრიკული 20–45-ლარიანი ალტერნატივები აღქმულ ფასს ამცირებს</li>
+          <li>დამოკიდებულება ერთ პლატფორმასა და ერთ ადამიანზე</li>
+          <li>მკვეთრი სეზონურობა — წელიწადში ნახევარი დაბალი აქტივობაა</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ რეკომენდაციები ============ -->
+<section id="rekomendaciebi">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>რეკომენდაციები</h2>
+      <p class="lede">დალაგებულია იმის მიხედვით, თუ რამდენი შემოსავალი იკარგება ახლა და რამდენად იაფია გამოსწორება.</p>
+    </div>
+
+    <div class="recs">
+      <div class="rec">
+        <span class="pri p1">პრიორიტეტი 1</span>
+        <div>
+          <h3>გახსენი DM</h3>
+          <p>შეამოწმე Settings → Privacy → Messages: შეტყობინებების მოთხოვნები ყველასგან უნდა იღებოდეს. შემდეგ ჩართე ავტომატური მისალმება და 3–5 სწრაფი პასუხი (ფასები, ზომები, ვადა, მიწოდება). ეს ერთი საათის სამუშაოა და პირდაპირ ხსნის ყველაზე ხშირ კომენტარს გვერდზე.</p>
+        </div>
+        <div class="eff">1 საათი</div>
+      </div>
+      <div class="rec">
+        <span class="pri p1">პრიორიტეტი 1</span>
+        <div>
+          <h3>გამოაქვეყნე ფასები</h3>
+          <p>დაამატე ფასი ან ფასის დიაპაზონი ყოველ კაპშენში („ბალაკლავა ვარსკვლავით — 95 ₾“). ფასი არა მხოლოდ კონვერსიას ზრდის, არამედ პოზიციონირებასაც — ის ამბობს, რომ ეს ფაბრიკული 38-ლარიანი ნივთი არ არის. ასევე გააკეთე highlight „ფასები“.</p>
+        </div>
+        <div class="eff">მუდმივი</div>
+      </div>
+      <div class="rec">
+        <span class="pri p2">პრიორიტეტი 2</span>
+        <div>
+          <h3>დაამატე bio-ბმული კატალოგით</h3>
+          <p>სულაც არაა საჭირო სრული მაღაზია. საკმარისია ერთი მარტივი გვერდი ფოტოებით, ფასებით, ზომებით და WhatsApp/Messenger ღილაკით — ანუ ადგილი, სადაც ის 12 900 ადამიანი წავა, ვინც Reels ნახა. დღეს მათ წასასვლელი არსად აქვთ.</p>
+        </div>
+        <div class="eff">1–2 დღე</div>
+      </div>
+      <div class="rec">
+        <span class="pri p2">პრიორიტეტი 2</span>
+        <div>
+          <h3>განაახლე სოციალური მტკიცებულება</h3>
+          <p>გააკეთე ახალი highlight-ები: „შეფასებები“, „შეფუთვა“, „მიწოდება“, „ზომები“. სთხოვე ყველა მყიდველს ფოტო და მონიშვნა — tagged-ში მხოლოდ 11 პოსტია, რაც 1,67 მლნ ნახვის ფონზე თითქმის არაფერია.</p>
+        </div>
+        <div class="eff">1 კვირა</div>
+      </div>
+      <div class="rec">
+        <span class="pri p2">პრიორიტეტი 2</span>
+        <div>
+          <h3>დაასახელე პროდუქტები</h3>
+          <p>„ლილიის ჩანთა“ უკვე მუშაობს როგორც სახელი — გაავრცელე ეს ყველაფერზე: „ვარსკვლავი“, „მზესუმზირა“, „გვირილა“, „მელია“. სახელი ქმნის კოლექციას, კოლექცია კი — განმეორებით ყიდვას და მოთხოვნის მიკვლევადობას.</p>
+        </div>
+        <div class="eff">1 დღე</div>
+      </div>
+      <div class="rec">
+        <span class="pri p3">პრიორიტეტი 3</span>
+        <div>
+          <h3>დააბრუნე ერთიანი ფონი ნაწილობრივ</h3>
+          <p>გარე ზამთრის კადრები ცოცხალია, მაგრამ ბადემ ერთიანობა დაკარგა. გამოსავალი — ჰიბრიდი: ყოველი ახალი მოდელისთვის ერთი სუფთა კადრი ზეთისხილისფერ ფონზე (ბადისთვის) + ერთი ცოცხალი გარე Reels (ალგორითმისთვის).</p>
+        </div>
+        <div class="eff">მუდმივი</div>
+      </div>
+      <div class="rec">
+        <span class="pri p3">პრიორიტეტი 3</span>
+        <div>
+          <h3>გახსენი ექსპორტის ხაზი</h3>
+          <p>ერთი highlight და ერთი დამაგრებული პოსტი: სად აგზავნით, რა ღირს, რამდენ ხანში. დიასპორა უფრო მაღალ ფასს იხდის და სეზონურობასაც ანეიტრალებს, რადგან საჩუქრების ციკლი განსხვავებულია.</p>
+        </div>
+        <div class="eff">2 დღე</div>
+      </div>
+      <div class="rec">
+        <span class="pri p3">პრიორიტეტი 3</span>
+        <div>
+          <h3>შეავსე ზაფხულის ხვრელი</h3>
+          <p>ივნის–სექტემბერში სიხშირე კვირაში 0,9-მდე ეცემა. ზაფხულის ხაზი უკვე არსებობს (ბადის ჩანთები, ბიკინი, ეკრიუ ბერეტები) — მას სჭირდება იგივე კამპანიური მოპყრობა, რაც ბალაკლავას აქვს ზამთარში.</p>
+        </div>
+        <div class="eff">სეზონური</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ მეთოდოლოგია ============ -->
+<section id="metodologia">
+  <div class="wrap">
+    <div class="sechead"><h2>მეთოდოლოგია და შეზღუდვები</h2></div>
+    <div class="measure">
+      <p>მონაცემები შეგროვდა <b>2026 წლის 16 დეკემბერს</b> უშუალოდ გვერდის საჯარო დათვალიერებით: 94-ვე პოსტის მოწონება და კომენტარი, 100 Reels-ის ნახვა, 12 პოსტის ზუსტი თარიღი, 10 პოსტის სრული კომენტარების ძაფი, highlight-ის ყველა კადრი, tagged და reposts ჩანართები.</p>
+      <p>რაც <b>ვერ</b> გაიზომა: ზუსტი ფასები (არსად არ ქვეყნდება), გამომწერების დემოგრაფია და გეოგრაფია (მხოლოდ ანგარიშის მფლობელს უჩანს), კონვერსია DM-დან გაყიდვამდე, გამომწერთა ზრდის დინამიკა დროში. აუდიტორიის სეგმენტაცია დაფუძნებულია კომენტარების ენაზე, ტონსა და პროფილებზე — ეს ინდიკატორია, არა გაზომვა.</p>
+      <p>ფერების HEX-მნიშვნელობები წაკითხულია ფიდის კადრებიდან ვიზუალურად; ისინი ზუსტად აღწერს აღქმულ პალიტრას, მაგრამ არ არის ბრენდის ოფიციალური ფერთა კოდები.</p>
+      <p>ბაზრის შედარებითი ფასები: <a href="https://www.soulart.ge/@crochetlabel" target="_blank" rel="noopener">soulart.ge</a> (ხელნაკეთი კროშე ჩანთები 30–80 ₾), <a href="https://extra.ge/catalog/bafi-da-balaklava/1626" target="_blank" rel="noopener">extra.ge</a> და <a href="https://www.zara.com/ge/" target="_blank" rel="noopener">Zara Georgia</a> (ფაბრიკული ბალაკლავა 20–45 ₾).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>ბრენდის კვლევა · @cheria_fotine · მონაცემები 2026 წლის 16 დეკემბრის მდგომარეობით. ყველა ციფრი აღებულია გვერდის საჯარო გვერდებიდან.</p>
+  </div>
+</footer>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  var flow = [
+    {label:"25 სექ – 27 ოქტ", year:"2025", days:32, posts:7,  rate:1.53},
+    {label:"27 ოქტ – 19 დეკ", year:"2025", days:53, posts:3,  rate:0.40},
+    {label:"19 დეკ – 8 თებ",  year:"25/26",days:51, posts:18, rate:2.47},
+    {label:"8 – 21 თებ",      year:"2026", days:13, posts:7,  rate:3.77, peak:true},
+    {label:"21 თებ – 8 აპრ",  year:"2026", days:46, posts:8,  rate:1.22},
+    {label:"8 აპრ – 31 მაი",  year:"2026", days:53, posts:9,  rate:1.19},
+    {label:"31 მაი – 4 ნოე",  year:"2026", days:157,posts:20, rate:0.89},
+    {label:"4 ნოე – 2 დეკ",   year:"2026", days:28, posts:9,  rate:2.25},
+    {label:"2 – 16 დეკ",      year:"2026", days:14, posts:8,  rate:4.00, peak:true}
+  ];
+
+  var top10 = [
+    {t:"ყვავილების დედოფლებისთვის 🌻", d:"19 დეკ 2025", l:2376, c:109},
+    {t:"ახალი მზესუმზირები 🌻",        d:"29 დეკ 2025", l:2124, c:84},
+    {t:"ვარსკვლავთ ბალაკლავა პლიუსი",  d:"თებ 2026",    l:1806, c:45},
+    {t:"ბალაკლავა + ხელთათმანი",       d:"5 დეკ 2026",  l:1805, c:57},
+    {t:"მზესუმზირები 🌻",              d:"2 დეკ 2026",  l:1769, c:64},
+    {t:"ჩვენი ვარსკვლავთ ბალაკლავა",   d:"ნოე 2025",    l:1653, c:62},
+    {t:"სილამაზეები თოვლში",           d:"იან 2026",    l:1218, c:28},
+    {t:"ბალაკლავა · #ორიგინალური",     d:"ოქტ 2025",    l:1214, c:33},
+    {t:"ჩვენი საოცრება მოდელები",      d:"თებ 2026",    l:1056, c:59},
+    {t:"ჩვენი ყურებიანი ქუდი 🧸",      d:"იან 2026",    l:1044, c:43}
+  ];
+
+  var hist = [
+    {b:"< 5 ათ.",   n:4},
+    {b:"5–10 ათ.",  n:22},
+    {b:"10–15 ათ.", n:39},
+    {b:"15–20 ათ.", n:15},
+    {b:"20–25 ათ.", n:3},
+    {b:"25–35 ათ.", n:10},
+    {b:"35 ათ. +",  n:7}
+  ];
+
+  /* ---------------- tooltip ---------------- */
+  var tip = document.getElementById("tip");
+  function showTip(html, x, y){
+    tip.innerHTML = html;
+    tip.style.opacity = "1";
+    var r = tip.getBoundingClientRect();
+    var left = Math.min(Math.max(8, x - r.width/2), window.innerWidth - r.width - 8);
+    var top  = y - r.height - 12;
+    if (top < 8) top = y + 18;
+    tip.style.left = left + "px";
+    tip.style.top  = top + "px";
+  }
+  function hideTip(){ tip.style.opacity = "0"; }
+  function bindTip(el, html){
+    el.addEventListener("mousemove", function(e){ showTip(html, e.clientX, e.clientY); });
+    el.addEventListener("mouseleave", hideTip);
+    el.addEventListener("focus", function(){
+      var r = el.getBoundingClientRect();
+      showTip(html, r.left + r.width/2, r.top);
+    });
+    el.addEventListener("blur", hideTip);
+  }
+  window.addEventListener("scroll", hideTip, {passive:true});
+
+  function nf(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+
+  /* ---------------- cadence ---------------- */
+  (function(){
+    var host = document.getElementById("flow");
+    var xs   = document.getElementById("flowx");
+    var tb   = document.getElementById("flowtable");
+    if (!host) return;
+    var max = 4.0;
+    flow.forEach(function(d){
+      var seg = document.createElement("div");
+      seg.className = "seg" + (d.peak ? " peak" : "");
+      seg.style.flexGrow = String(d.days);
+      seg.style.flexBasis = "0";
+      seg.tabIndex = 0;
+      seg.setAttribute("role","img");
+      seg.setAttribute("aria-label", d.label + " " + d.year + ": " + d.posts + " პოსტი, " + d.rate.toFixed(1) + " კვირაში");
+      var top = document.createElement("div");
+      top.className = "top";
+      top.textContent = d.rate.toFixed(1);
+      var bar = document.createElement("div");
+      bar.className = "bar";
+      bar.style.height = Math.max(4, (d.rate / max) * 128) + "px";
+      seg.appendChild(top); seg.appendChild(bar);
+      bindTip(seg, d.label + " " + d.year + "<br><b>" + d.posts + "</b> პოსტი / <b>" + d.days + "</b> დღე<br><b>" + d.rate.toFixed(1) + "</b> პოსტი კვირაში");
+      host.appendChild(seg);
+
+      var x = document.createElement("div");
+      x.style.flexGrow = String(d.days);
+      x.style.flexBasis = "0";
+      x.textContent = d.label;
+      xs.appendChild(x);
+
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + d.label + " " + d.year + "</td><td class='num'>" + d.days +
+                     "</td><td class='num'>" + d.posts + "</td><td class='num'>" + d.rate.toFixed(1) + "</td>";
+      tb.appendChild(tr);
+    });
+  })();
+
+  /* ---------------- top 10 ---------------- */
+  (function(){
+    var host = document.getElementById("top10");
+    var tb   = document.getElementById("top10table");
+    if (!host) return;
+    var max = top10[0].l;
+    top10.forEach(function(d){
+      var row = document.createElement("div");
+      row.className = "hbar";
+      row.tabIndex = 0;
+      row.setAttribute("role","img");
+      row.setAttribute("aria-label", d.t + ", " + d.d + ": " + d.l + " მოწონება, " + d.c + " კომენტარი");
+      var lab = document.createElement("div");
+      lab.className = "lab"; lab.textContent = d.t;
+      var track = document.createElement("div");
+      track.className = "track";
+      var fill = document.createElement("div");
+      fill.className = "fill";
+      fill.style.width = ((d.l / max) * 100) + "%";
+      track.appendChild(fill);
+      var val = document.createElement("div");
+      val.className = "val"; val.textContent = nf(d.l);
+      row.appendChild(lab); row.appendChild(track); row.appendChild(val);
+      bindTip(row, d.t + "<br>" + d.d + "<br><b>" + nf(d.l) + "</b> მოწონება · <b>" + d.c + "</b> კომენტარი");
+      host.appendChild(row);
+
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + d.t + "</td><td>" + d.d + "</td><td class='num'>" + nf(d.l) +
+                     "</td><td class='num'>" + d.c + "</td>";
+      tb.appendChild(tr);
+    });
+  })();
+
+  /* ---------------- histogram ---------------- */
+  (function(){
+    var host = document.getElementById("hist");
+    var xs   = document.getElementById("histx");
+    var tb   = document.getElementById("histtable");
+    if (!host) return;
+    var max = 39;
+    hist.forEach(function(d){
+      var col = document.createElement("div");
+      col.className = "col";
+      col.tabIndex = 0;
+      col.setAttribute("role","img");
+      col.setAttribute("aria-label", d.b + ": " + d.n + " Reels");
+      var top = document.createElement("div");
+      top.className = "top"; top.textContent = d.n;
+      var bar = document.createElement("div");
+      bar.className = "bar";
+      bar.style.height = Math.max(4, (d.n / max) * 136) + "px";
+      col.appendChild(top); col.appendChild(bar);
+      bindTip(col, d.b + " ნახვა<br><b>" + d.n + "</b> Reels — 100-დან");
+      host.appendChild(col);
+
+      var x = document.createElement("div");
+      x.textContent = d.b;
+      xs.appendChild(x);
+
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + d.b + "</td><td class='num'>" + d.n + "</td><td class='num'>" + d.n + "%</td>";
+      tb.appendChild(tr);
+    });
+  })();
+
+  /* ---------------- nav active state ---------------- */
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll(".navlinks a"));
+    var secs  = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var i = secs.indexOf(en.target);
+        if (i < 0) return;
+        links.forEach(function(a){ a.style.color = ""; a.style.borderBottomColor = ""; });
+        links[i].style.color = "var(--accent)";
+        links[i].style.borderBottomColor = "var(--accent)";
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    secs.forEach(function(s){ if (s) io.observe(s); });
+  })();
+})();
+</script>
+
+</body></html>

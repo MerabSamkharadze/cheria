@@ -1,0 +1,203 @@
+# Design system
+
+Everything here lives in `src/app/globals.css`. There is no `tailwind.config.js` —
+Tailwind v4 reads tokens from `@theme`.
+
+## Palette
+
+One theme. No dark mode: all five references are single-theme, and the warm
+paper palette collapses when inverted. `color-scheme: light` is declared and
+`<meta name="theme-color">` is set in `layout.tsx`.
+
+```
+ground      --color-sand       #F4F1E6   page background
+            --color-linen      #EAE4D4   product photo panel, image placeholder
+            --color-paper      #FBF9F3   raised surface: dropdown, modal, sticky bar
+
+ink         --color-bark       #2B2419   body text — warm brown, never black
+            --color-bark-70    #5C5240
+            --color-bark-45    #938970   supporting text, placeholder
+            --color-rule       #DDD5C2   hairlines
+            --color-rule-soft  #E8E1CF   softer hairlines inside a card
+
+accents     --color-moss       #566324   primary: button, active state, in-stock dot
+            --color-moss-deep  #3C4718   hover
+            --color-marigold   #E3A11C   secondary: badge, made-to-order dot, focus ring
+            --color-wine       #7C2A3C   markdown price, error
+```
+
+### Interface colour vs. product colour — keep these apart
+
+`--color-yarn-*` (12 values) is **product data** that happens to live in
+`@theme` so Tailwind can emit swatch utilities. `src/lib/yarn.ts` is the
+authoritative list; it carries the Georgian name and a `needsBorder` flag for
+pale yarns that would otherwise vanish on sand.
+
+Yarn colour never paints the interface, and interface accents are never used
+to represent a product's colour. If you add a yarn, add it in **both** places.
+
+## Typography
+
+| Role | Face | Setting |
+|---|---|---|
+| Display | Noto Sans Georgian Variable | `font-stretch: 62.5%`, `font-weight: 800`, **Mtavruli** |
+| Eyebrow / label | same | `87.5%`, `600`, `letter-spacing: .15em`, Mtavruli |
+| UI / body | FiraGO 400/500/700 | Mkhedruli |
+| Numerals | FiraGO | `font-variant-numeric: tabular-nums` |
+
+Tokens: `--font-display`, `--font-body`. They live in a **separate `@theme inline`
+block** — this is required, not stylistic. next/font injects its variables on
+`<html>`; a non-inline `@theme` would emit `var(--font-body)` for the browser to
+resolve against `:root`, where it does not exist.
+
+### Georgian typography — the rules that actually matter
+
+These were established by inspecting the font binaries directly. Do not
+re-derive them from memory; they contradict common assumptions.
+
+| Font | Mkhedruli | Mtavruli | `wght` | `wdth` |
+|---|---|---|---|---|
+| Noto Sans Georgian Variable | 48 | **46** | 100–900 | **62.5–100** |
+| Noto Serif Georgian Variable | 48 | **46** | 100–900 | **62.5–100** |
+| FiraGO (upstream) | 48 | **0** | static | — |
+
+1. **The `wdth` axis is the whole point.** It is what gives a heavy *condensed*
+   Georgian display voice — the Simply Chocolate register the user asked for —
+   in Georgian and Latin from one file. Google Fonts serves it:
+   `css2?family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..900`.
+
+2. **`axes: ["wdth"]` requires NO `weight` property** in the `next/font/google`
+   call. next/font only accepts `axes` on a fully variable face. Adding
+   `weight: [...]` fails the build with *"Axes can only be defined for variable
+   fonts when the weight property is nonexistent or set to `variable`"*.
+   Without `axes: ["wdth"]`, the browser clamps to width 100 and every
+   `font-stretch` declaration silently does nothing.
+
+3. **Mtavruli (U+1C90–1CBA) is authored literally in the content.** Mkhedruli is
+   unicameral and Unicode defines **no uppercase mapping**, so
+   `text-transform: uppercase` is unreliable — Blink and Gecko deliberately
+   disable it for Georgian, WebKit applies it. Write `ᲛᲗᲐᲕᲐᲠᲘ`, never
+   `text-transform` on `მთავარი`. The Mkhedruli→Mtavruli offset is `+0x0BC0`
+   if you need to convert a string. `text-transform: uppercase` is for
+   `:lang(en)` only; `globals.css` neutralises `.u-caps` under `:lang(ka)`.
+
+4. **`@fontsource/firago` ships the Latin subset only** — its `package.json`
+   declares `"subsets": ["latin"]`. The files in `public/fonts/` were built from
+   the upstream OFL source (`bBoxType/FiraGO`) and subset with
+   `python3 -m fontTools.subset` to Georgian + Latin + `₾`, 32–33 KB per weight.
+   Do not swap them for the npm package.
+
+5. Because FiraGO has zero Mtavruli glyphs, display copy set in Mtavruli must
+   use `--font-display`. Its `fallback` chain lists Noto Sans Georgian so a
+   stray Mtavruli character in body copy still renders.
+
+### Type scale
+
+```
+display-xl  clamp(44px, 7vw, 92px)   / 1.02 / -0.02em    hero
+display-l   clamp(32px, 4.5vw, 56px) / 1.08 / -0.015em   section heading
+display-m   clamp(24px, 3vw, 34px)   / 1.15 / -0.01em    PDP h1
+body-l      18px / 1.6
+body        16px / 1.65
+body-s      14px / 1.55                                   card meta
+label       12px / 1.4 / +0.08em
+```
+
+## Layout and form
+
+- 12 columns, `gap: 24px`, page gutter `clamp(16px, 4vw, 64px)`, content
+  `max-width: 1440px`, text measure 65ch.
+- Full-bleed sections (hero, story bands) escape the grid container.
+- **`border-radius: 0`** on buttons and cards. The only round things are colour
+  swatches and pill filters.
+- **No `box-shadow`.** Separation comes from background tone (`--color-linen`
+  panels) and hairlines (`--color-rule`).
+- Product images are `--aspect-product: 4 / 5`.
+- Sticky header, 60px tall, `border-b border-rule bg-sand`.
+
+## The knit texture system
+
+The tactile layer. Nine utilities, zero JavaScript, zero image requests.
+
+**The core trick:** the stitch geometry is an inline SVG used as a
+**`mask-image`**, never as a coloured `background-image`. A mask carries alpha
+only, so the colour comes from `background-color: var(--yarn)` at runtime —
+**one cached tile serves all twelve colourways**, and a swatch click can repaint
+a surface with no new network request.
+
+Each surface paints exactly three composited layers:
+
+| Layer | Role |
+|---|---|
+| `background-color` | flat yarn colour, from `--yarn` |
+| `::before` | stitch shadow — the mask, dark, `--knit-shadow` |
+| `::after` | stitch highlight — same mask, light, translated `-1.5px` so the stitch reads round |
+
+Content inside gets `position: relative; z-index: 3` so it sits above both.
+
+### Utilities
+
+```
+knit-surface       the base: isolation, --yarn, the two mask layers
+knit-stockinette   the classic knit V — the workhorse (11×9 tile)
+knit-rib           vertical columns — cuffs, brims, narrow bands (14×10)
+knit-seed          alternating knit/purl, granular and quieter (12×12)
+
+knit-fine          --knit-scale: 0.6    stitch size, not element size
+knit-chunky        --knit-scale: 1.7
+knit-quiet         --knit-shadow .14 / --knit-light .1 — large surfaces want less
+
+stitch-rule        running-stitch divider: one 105° repeating gradient, no element
+stitch-edge        blanket-stitch border via border-image, follows any box size
+knit-drift         on hover the two layers drift 4px / 2px — transform only
+```
+
+**Why the stockinette tile looks the way it does.** It took three iterations:
+a half-stitch row offset read as a diamond lattice; joined V's with aligned rows
+read as a horizontal zigzag. The shipped version uses **separated, narrow, deep
+V's** so the legs stay near-vertical and the columns (wales) dominate — which is
+what stockinette actually looks like. If you edit the tile, check it at
+`--knit-scale: 1.7` on a large surface; errors are invisible when small.
+
+### Rules
+
+- Only `background-color`, `opacity` and `transform` are animated, so hover and
+  scroll never trigger layout or paint.
+- `@media (prefers-reduced-motion: reduce)` kills the transitions and the drift.
+  This is not an add-on; it is the default branch of every motion utility.
+- The texture is a **section ground**, not a stand-in for photography. One knit
+  band on the home page is the right dose. Product imagery stays photographic.
+
+## Motion (planned, not built)
+
+Three effects the user singled out on oakame:
+
+1. Word-by-word reveal on the hero heading — `opacity` per `<span>`, driven by scroll progress.
+2. Line-by-line highlight on a multi-line statement — read line dark, rest light.
+3. Fade + rise on section entry — 16px, 600ms, `cubic-bezier(.16,1,.3,1)` (that curve is `--ease-knit`).
+
+Intended implementation: `motion` (~18 KB, tree-shakeable) with `useScroll` +
+`useTransform`. CSS `animation-timeline: view()` is cheaper but support is still
+uneven; `motion` gives one behaviour everywhere. **Not installed yet** — do not
+add it until the scroll work actually starts.
+
+## Rejected approaches, and why
+
+- **WebGL / Three.js fabric simulation.** ~150 KB gzip, ~16 ms a frame, invisible
+  to SEO, and it still has to be disabled under reduced motion. The soft movement
+  of cloth is a photography problem here, not a shader problem. Composited
+  transform/opacity gets the same impression for free.
+- **Third-party SVG pattern generators** (texturize.app, toolshubkit,
+  smartfordesign). They emit **static** SVG/PNG with the colour baked in — that
+  means 12 files for 12 yarn colours and a regeneration every time a colour is
+  added. Their motifs are also generic (crosshatch, triangles); none of them
+  weave a loop. Fine for a prototype, wrong for this project.
+- **shadcn/ui.** The design is deliberately specific (0 radius, no shadow, corner
+  dots, celled header). Overriding shadcn's defaults is more work than writing
+  ~15 primitives directly. Radix is still the right answer where accessibility is
+  genuinely hard: `Dialog` (cart, mobile filters), `Accordion`, `Select`, `Popover`.
+
+---
+
+See also: [PROJECT.md](./PROJECT.md) for the decisions behind these choices,
+[ARCHITECTURE.md](./ARCHITECTURE.md) for where the code lives.

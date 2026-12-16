@@ -1,0 +1,92 @@
+# Cheria Fotine — project brief
+
+A catalogue e-commerce site for **ჩერია ფოტინე** ([@cheria_fotine](https://www.instagram.com/cheria_fotine/)),
+a Georgian handmade-crochet brand. Georgian-first, built with Next.js.
+
+## Why this site exists
+
+The brand's problem is a conversion leak, not a reach problem. Research on the
+account (94 posts, ~100 reels, 1.67M reel views, 6,293 followers) found:
+
+- **0.38%** view-to-follower conversion — the content works, the sales channel doesn't.
+- **No price is published anywhere.** Not in a single post or caption.
+- Orders happen **only in DMs**, and the most frequent comments are literally
+  *"ფასი?"* ("price?") and *"ვერ გწერთ"* ("I can't message you").
+- No catalogue, no size chart, no shipping information — yet commenters ask
+  "do you ship to Germany?" directly in the feed.
+
+So the site's single job: **be the place a person lands after a reel** — sees the
+product, the price, the colourways, and can order without a DM.
+
+That framing drives several decisions you should not quietly reverse:
+
+- Prices are visible everywhere, including on cards.
+- `leadTime` ("მზადდება შეკვეთით — 7–10 სამუშაო დღე") is treated as a
+  first-class availability state, not an error state. Everything is handmade;
+  "in stock" is the exception.
+- There is a dedicated shipping story, because international shipping is a
+  real unanswered question in the comments.
+
+## Locked decisions
+
+| Topic | Decision |
+|---|---|
+| Ordering | **Order request**, not instant payment. Cart → form → stored order + notification to Cheria. Payment stays offline for now, but the data model leaves a seam for it (`Order.paymentRef`). |
+| Content source | **Files in the repo** (TypeScript), behind a content-source seam so a CMS can slot in later without touching components. |
+| Languages | Georgian (default) + English. Not yet implemented — see Roadmap. |
+| Typography | Noto Sans Georgian Variable (display) + FiraGO (body). Both self-hosted. See [DESIGN.md](./DESIGN.md). |
+| Backend | **Shopify was considered and declined** by the user, deliberately, for design control and cost. This means phases 2–4 are real work, not configuration. Do not re-propose it as a default. |
+
+## Design references the user chose
+
+The user supplied these and they are the standard to measure against:
+
+1. [oakame.com](https://www.oakame.com/en/) — structure, simplicity, scroll mechanics
+2. [moooi.com collection](https://www.moooi.com/en/collection?category=accessories) — restraint
+3. **[houseplant.com PDP](https://www.houseplant.com/products/ashtray-set-by-seth-1)** — the strongest signal. The user later said explicitly: *make the header and the visuals resemble this.* The current header and product page are modelled on it.
+4. [simplychocolatecph.com](https://www.simplychocolatecph.com/) — fonts (heavy, condensed)
+5. [cowboy.com](https://cowboy.com/) — home page
+
+## Where the work stands
+
+**Done — a working visual prototype:**
+
+- Design tokens, self-hosted Georgian fonts, the knit-texture CSS system
+- houseplant-style sticky header
+- Home page: photo hero, trust strip, product grid, one knit-texture band
+- PDP at `/product/[slug]`: sticky gallery with thumbnails, colourway swatches
+  wired to the gallery, size picker, quantity stepper, trust row, four accordions
+- 5 products with 4–5 real Instagram photos each (see [CONTENT.md](./CONTENT.md))
+- `pnpm build` passes; 9 pages prerender; `tsc --noEmit` clean
+
+**Not built yet:** `/shop` and category pages, cart, order form, `/about`,
+`/care`, `/shipping`, `/contact`, i18n routing, the scroll-motion system,
+`/api/orders`.
+
+## Roadmap
+
+- **Phase 1 (current)** — design system and fully dressed pages, cart in
+  `localStorage`, bilingual. Out of scope: database, notifications, CMS, payment, auth.
+- **Phase 2** — order plumbing. `POST /api/orders` with real storage and a
+  notification to Cheria, a minimal admin view, an email confirmation to the buyer.
+  Pick the storage/messaging provider at the start of this phase.
+- **Phase 3** — CMS. Replace the body of the content-source module; Cheria adds
+  products, colours, photos and prices herself.
+- **Phase 4** — payment. Georgian acquiring (BOG/TBC) for local, an international
+  provider for the diaspora.
+
+## Open questions — need answers from the brand
+
+These are blocking a real launch, and no agent should invent answers for them:
+
+1. **Real prices.** Nothing in 94 posts carries a price. Everything currently in
+   `src/lib/products.ts` is a market-rate estimate and is explicitly placeholder.
+2. **Real size chart.** Handmade pieces are often one-size; some have child/adult
+   variants. The current numbers are assumptions.
+3. **A proper photoshoot.** See the photography constraint in [CONTENT.md](./CONTENT.md).
+
+## Related documents
+
+- [DESIGN.md](./DESIGN.md) — palette, typography, layout, motion, Georgian text rules
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — stack, file map, conventions, gotchas
+- [CONTENT.md](./CONTENT.md) — products, photo pipeline, how to add a product

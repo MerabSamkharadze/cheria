@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS
+   Palette is read from the brand's own feed; the warm sand/ink pairing
+   comes from the houseplant.com reference.
+   ══════════════════════════════════════════════════════════════════════ */
+@theme {
+  /* ground */
+  --color-sand: #f4f1e6;
+  --color-linen: #eae4d4;
+  --color-paper: #fbf9f3;
+
+  /* ink — warm brown, never black */
+  --color-bark: #2b2419;
+  --color-bark-70: #5c5240;
+  --color-bark-45: #938970;
+  --color-rule: #ddd5c2;
+  --color-rule-soft: #e8e1cf;
+
+  /* interface accents */
+  --color-moss: #566324;
+  --color-moss-deep: #3c4718;
+  --color-marigold: #e3a11c;
+  --color-wine: #7c2a3c;
+
+  /* yarn palette — this is PRODUCT DATA that also happens to live here so
+     Tailwind can generate swatch utilities. colorways.ts stays authoritative. */
+  --color-yarn-moss: #566324;
+  --color-yarn-marigold: #e3a11c;
+  --color-yarn-rust: #a6412a;
+  --color-yarn-wine: #7c2a3c;
+  --color-yarn-petrol: #2c6b74;
+  --color-yarn-powder: #8fc4ce;
+  --color-yarn-ecru: #e3d9c4;
+  --color-yarn-fuchsia: #c9316e;
+  --color-yarn-bubblegum: #e88aae;
+  --color-yarn-violet: #6b3c8c;
+  --color-yarn-red: #c62828;
+  --color-yarn-black: #141414;
+
+  --text-eyebrow: 0.719rem;
+  --tracking-eyebrow: 0.15em;
+
+  --radius-none: 0px;
+
+  --aspect-product: 4 / 5;
+
+  --ease-knit: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Font tokens reference the variables next/font injects on <html>, so they
+   must be `inline` — otherwise the utility emits var(--font-body) and the
+   browser resolves it against :root, where it does not exist. */
+@theme inline {
+  --font-body: var(--font-firago), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-noto-geo), "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-sand);
+    color: var(--color-bark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Georgian Mkhedruli is unicameral and Unicode defines no uppercase
+     mapping, so text-transform is unreliable across engines. Mtavruli is
+     authored literally in the content; uppercase is for Latin only. */
+  :lang(ka) .u-caps {
+    text-transform: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   KNIT TEXTURE SYSTEM
+
+   Geometry is an inline SVG used as a MASK, never as a coloured
+   background-image. A mask carries alpha only, so the yarn colour comes
+   from `--yarn` at runtime — one tile serves all twelve colourways, and
+   a colour swatch can repaint the surface with no new network request.
+
+   Each surface paints three composited layers and nothing else:
+     background-color   flat yarn
+     ::before           stitch shadow   (the mask, dark)
+     ::after            stitch highlight (same mask, light, offset 1px up)
+
+   Only background-color / opacity / transform are touched, so hover and
+   scroll never trigger layout or paint.
+   ══════════════════════════════════════════════════════════════════════ */
+
+@utility knit-surface {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--yarn, var(--color-linen));
+  --knit-scale: 1;
+  --knit-shadow: 0.26;
+  --knit-light: 0.2;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    -webkit-mask-image: var(--knit-tile);
+    mask-image: var(--knit-tile);
+    -webkit-mask-size: var(--knit-size);
+    mask-size: var(--knit-size);
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    transition: transform 0.6s var(--ease-knit);
+  }
+  /* shadow trough between stitches */
+  &::before {
+    background-color: rgb(0 0 0 / var(--knit-shadow));
+    z-index: 1;
+  }
+  /* highlight on the yarn crown, nudged up so the stitch reads as round */
+  &::after {
+    background-color: rgb(255 255 255 / var(--knit-light));
+    translate: 0 -1.5px;
+    z-index: 2;
+  }
+  /* keep content above the texture */
+  & > * {
+    position: relative;
+    z-index: 3;
+  }
+}
+
+/* ── Stockinette: the classic knit "V". The workhorse surface. ───────── */
+@utility knit-stockinette {
+  /* Each V is a discrete stroke with a gap either side: joined V's read as a
+     horizontal zigzag, separated ones read as stacked wales — which is what
+     stockinette actually looks like. Narrow and deep keeps the legs near
+     vertical so the columns dominate. */
+  --knit-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 0.4 5.5 7.6 9.4 0.4'/%3E%3Cpath d='M-3.9 0.4 0 7.6 3.9 0.4'/%3E%3Cpath d='M7.1 0.4 11 7.6 14.9 0.4'/%3E%3C/g%3E%3C/svg%3E");
+  --knit-size: calc(11px * var(--knit-scale)) calc(9px * var(--knit-scale));
+}
+
+/* ── Rib: vertical columns. Cuffs, brims, narrow bands. ─────────────── */
+@utility knit-rib {
+  --knit-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M3.5 0 3.5 10' stroke-width='4'/%3E%3Cpath d='M10.5 0 10.5 10' stroke-width='1.4' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --knit-size: calc(14px * var(--knit-scale)) calc(10px * var(--knit-scale));
+}
+
+/* ── Seed / moss stitch: alternating knit and purl. Quieter, granular. ─ */
+@utility knit-seed {
+  --knit-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg fill='%23000'%3E%3Cellipse cx='3' cy='3' rx='2.6' ry='1.9'/%3E%3Cellipse cx='9' cy='9' rx='2.6' ry='1.9'/%3E%3C/g%3E%3C/svg%3E");
+  --knit-size: calc(12px * var(--knit-scale)) calc(12px * var(--knit-scale));
+}
+
+/* Scale presets — stitch size, not element size. */
+@utility knit-fine {
+  --knit-scale: 0.6;
+}
+@utility knit-chunky {
+  --knit-scale: 1.7;
+}
+
+/* Texture strength — large surfaces want less, small chips want more. */
+@utility knit-quiet {
+  --knit-shadow: 0.14;
+  --knit-light: 0.1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   STITCHED DETAILS — dividers, borders, labels
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Running stitch rule. Slanted dashes read as hand-sewn, not as a
+   `border: dashed`, and it is a single gradient — no element, no image. */
+@utility stitch-rule {
+  height: 2px;
+  border: 0;
+  background-image: repeating-linear-gradient(
+    105deg,
+    var(--color-bark-45) 0 9px,
+    transparent 9px 16px
+  );
+}
+
+/* Blanket-stitch edge: the ticks you get round the hem of a crocheted
+   piece. Drawn as a border-image so it follows any box size. */
+@utility stitch-edge {
+  border: 2px solid transparent;
+  border-image-slice: 4;
+  border-image-width: 4px;
+  border-image-repeat: round;
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cg stroke='%23938970' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 0 2 16'/%3E%3Cpath d='M8 0 8 16'/%3E%3Cpath d='M14 0 14 16'/%3E%3Cpath d='M0 2 16 2'/%3E%3Cpath d='M0 8 16 8'/%3E%3Cpath d='M0 14 16 14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   CARD INTERACTION
+   The texture drifts half a stitch on hover — the surface reads as cloth
+   that shifts under your hand. Transform only, so it composites.
+   ══════════════════════════════════════════════════════════════════════ */
+@utility knit-drift {
+  &:hover .knit-surface::before,
+  &:focus-visible .knit-surface::before {
+    transform: translate3d(0, 4px, 0);
+  }
+  &:hover .knit-surface::after,
+  &:focus-visible .knit-surface::after {
+    transform: translate3d(0, 2px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knit-surface::before,
+  .knit-surface::after {
+    transition: none;
+  }
+  .knit-drift:hover .knit-surface::before,
+  .knit-drift:hover .knit-surface::after {
+    transform: none;
+  }
+}
