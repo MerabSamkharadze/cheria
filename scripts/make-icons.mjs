@@ -36,9 +36,11 @@
  *    border-radius: 0 on everything but swatches.
  * 3. favicon.ico and icon.svg share TAB on purpose. A browser may pick either
  *    one, and a tab should not change shape depending on which it picked.
- * 4. The hook-and-yarn-ball mark from the header was tried first and does not
- *    survive 16px: the hook degrades into a 1px tick and the ball reads as a
- *    plain disc. Don't re-litigate it without looking at a 16px render.
+ * 4. A hook-and-yarn-ball mark was tried first and does not survive 16px: the
+ *    hook degrades into a 1px tick and the ball reads as a plain disc. Don't
+ *    re-litigate it without looking at a 16px render. The header used to carry
+ *    that mark; it now shares this daisy via layout/BrandMark.tsx, drawn moss
+ *    on sand rather than sand on moss.
  *
  * The .ico frames are BMP (the original ICO payload, which every consumer
  * reads) rather than PNG — it keeps the writer trivial and the whole file is

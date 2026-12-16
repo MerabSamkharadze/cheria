@@ -73,6 +73,7 @@ src/
     data/{products,categories,collections}.ts
   components/
     layout/Header.tsx           server shell; MegaMenu + MobileNav + ActiveMark are client leaves
+    layout/BrandMark.tsx        the daisy, shared with the app icons
     layout/Footer.tsx           dark band, full taxonomy, oversized wordmark
     layout/Breadcrumb.tsx       shared by PDP, category, collection, help pages
     layout/ProsePage.tsx        the /shipping and /care layout
@@ -246,6 +247,22 @@ generic e-commerce model:
     render.** `filter.rootRef` is an error (*"Cannot access refs during
     render"*) even though only the ref object is being passed on. Destructure
     the hook's return value instead — `const { rootRef } = useDisclosure()`.
+
+13. **Nav active state needs scoring, not a boolean.** The nav contains
+    overlapping hrefs: `/collections` is a prefix of `/collections/gifts`, and
+    `/shop?sort=new` shares a path with `/shop`. A `pathname === href ||
+    pathname.startsWith(href + "/")` test lit up *two* items at once on every
+    child route. `ActiveMark` scores every nav href against the current URL and
+    renders only the highest — which is also what lets a query href win over
+    the bare path it sits on. Add a nav item and it is scored automatically;
+    just make sure `Header` passes it in `hrefs`.
+
+14. **One underline offset, shared.** `ActiveMark` and `MegaMenu`'s open-state
+    rule are the same 2px line and must import `NAV_RULE` rather than each
+    writing its own classes. They drifted 9px apart once (`bottom-0` against
+    `-bottom-[9px]`, both on `pb-[9px]` items), which drew two rules at two
+    heights and left the lower one 8px off the header's bottom hairline,
+    reading as a doubled border.
 
 ## Commands
 

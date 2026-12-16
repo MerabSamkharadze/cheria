@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getFullTaxonomy, getMenuColumns, PRIMARY_NAV } from "@/content/navigation";
 import { getProduct } from "@/content/source";
 import { ActiveMark } from "./ActiveMark";
+import { BrandMark } from "./BrandMark";
 import { MegaMenu } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
 
@@ -17,6 +18,9 @@ import { MobileNav } from "./MobileNav";
  * what keeps the nav links themselves in the prerendered shell.
  */
 export function Header() {
+  // Every nav destination, so each ActiveMark can tell whether it is the most
+  // specific match rather than just *a* match.
+  const navHrefs = PRIMARY_NAV.map((item) => item.href);
   const columns = getMenuColumns();
   const { categories, collections } = getFullTaxonomy();
   const promoProduct = getProduct("star-hat");
@@ -25,18 +29,7 @@ export function Header() {
     <header className="border-rule bg-sand sticky top-0 z-50 border-b">
       <div className="page-shell flex h-[60px] items-center gap-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <svg
-            viewBox="0 0 100 100"
-            className="size-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="7"
-            aria-hidden="true"
-          >
-            <circle cx="42" cy="58" r="33" />
-            <path d="M20 40c14 10 30 14 48 12M28 24c10 16 26 26 46 28" />
-            <path d="M72 46l22-22M88 18l8 8" />
-          </svg>
+          <BrandMark className="size-[26px]" />
           <span className="text-[17px] leading-none font-bold tracking-[-0.01em]">
             ჩერია ფოტინე
           </span>
@@ -48,6 +41,8 @@ export function Header() {
               <MegaMenu
                 key={item.href}
                 label={item.label}
+                href={item.href}
+                hrefs={navHrefs}
                 columns={columns}
                 promo={
                   promoProduct
@@ -72,7 +67,7 @@ export function Header() {
                 {/* The static shell cannot know the active route, so the only
                     URL-dependent node is isolated here behind a null fallback. */}
                 <Suspense fallback={null}>
-                  <ActiveMark href={item.href} />
+                  <ActiveMark href={item.href} hrefs={navHrefs} />
                 </Suspense>
               </Link>
             ),

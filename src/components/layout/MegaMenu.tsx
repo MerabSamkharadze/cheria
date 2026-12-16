@@ -1,11 +1,14 @@
 "use client";
 
+import { Suspense } from "react";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Motif } from "@/components/texture/Motif";
 import { useDisclosure } from "@/components/ui/Disclosure";
 import { cn } from "@/lib/cn";
+import { ActiveMark, NAV_RULE } from "./ActiveMark";
 import type { MenuColumn } from "@/content/navigation";
 
 export type MegaPromo = { href: string; src: string; alt: string; eyebrow: string; title: string; cta: string };
@@ -15,10 +18,14 @@ export type MegaPromo = { href: string; src: string; alt: string; eyebrow: strin
  *  without a hover trap. */
 export function MegaMenu({
   label,
+  href,
+  hrefs,
   columns,
   promo,
 }: {
   label: string;
+  href: string;
+  hrefs: string[];
   columns: MenuColumn[];
   promo?: MegaPromo;
 }) {
@@ -44,7 +51,17 @@ export function MegaMenu({
           strokeWidth={2}
           className={cn("transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")}
         />
-        {open ? <span className="bg-moss absolute inset-x-0 bottom-0 h-[2px]" /> : null}
+        {open ? (
+          <span className={NAV_RULE} />
+        ) : (
+          // The trigger carries the section's active state as well, so a route
+          // like /shop/hats — inside the section but not itself a nav item —
+          // is not left with nothing marked. Suppressed while open so the two
+          // rules never stack.
+          <Suspense fallback={null}>
+            <ActiveMark href={href} hrefs={hrefs} />
+          </Suspense>
+        )}
       </button>
 
       {/* Dim sits BELOW the header's z-50 on purpose: the page darkens while

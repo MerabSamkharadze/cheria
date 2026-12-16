@@ -146,10 +146,16 @@ the `<link>` tags.
   should not change shape depending on which it picked.
 - **No inset, no corner radius.** iOS applies its own mask, and everything
   else here is square anyway.
-- **The header's yarn-ball-and-hook mark was tried first and fails at 16px**:
-  the hook collapses into a 1px tick and the ball reads as a plain disc. A
-  Mtavruli `Ჩ` in the display face is legible but says less than the motif.
-  Don't re-open either without looking at a real 16px render.
+- **A yarn-ball-and-hook mark was tried first and fails at 16px**: the hook
+  collapses into a 1px tick and the ball reads as a plain disc. A Mtavruli `Ჩ`
+  in the display face is legible but says less than the motif. Don't re-open
+  either without looking at a real 16px render.
+- **The header now carries the same daisy** (`layout/BrandMark.tsx`), so the
+  tab, the home screen and the header are one mark rather than three symbols —
+  the header kept the rejected yarn-ball until the icons had already moved on.
+  It is the only one of the three drawn the right way up: moss petals and a
+  marigold eye straight on the sand header, no tile, because a 26px dark chip
+  next to the wordmark reads as a missing image.
 
 ## The knit texture system
 
