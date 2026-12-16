@@ -105,8 +105,13 @@ label       12px / 1.4 / +0.08em
 
 ## Layout and form
 
-- 12 columns, `gap: 24px`, page gutter `clamp(16px, 4vw, 64px)`, content
-  `max-width: 1440px`, text measure 65ch.
+- 12 columns, `gap: 24px`, page gutter `clamp(16px, 4vw, 48px)`, content
+  `max-width: 1440px`, text measure 65ch. The gutter and max-width live in one
+  place — `@utility page-shell` in `globals.css` — and every full-bleed
+  section's inner wrapper uses it. Do not hand-write the values again: the
+  mega-menu columns have to line up with the nav above them, and they only do
+  if both sides read the same utility. (This doc said 64px until 2026-12-17;
+  the code had always said 48px, and the code won.)
 - Full-bleed sections (hero, story bands) escape the grid container.
 - **`border-radius: 0`** on buttons and cards. The only round things are colour
   swatches and pill filters.
@@ -114,6 +119,37 @@ label       12px / 1.4 / +0.08em
   panels) and hairlines (`--color-rule`).
 - Product images are `--aspect-product: 4 / 5`.
 - Sticky header, 60px tall, `border-b border-rule bg-sand`.
+
+## The app icons
+
+Three files in `src/app`, all drawn from the **daisy in `Motif.tsx`** — sand
+petals, marigold centre, full-bleed moss tile. `scripts/make-icons.mjs` redraws
+all of them (`pnpm icons`); the geometry and the reasoning sit at the top of
+that file. Nothing imports them: Next's file conventions find them and write
+the `<link>` tags.
+
+| File | Size | Where it shows |
+|---|---|---|
+| `favicon.ico` | 16, 32, 48px frames | tab strip, bookmarks, older clients |
+| `icon.svg` | vector | modern browsers, any size |
+| `apple-icon.png` | 180×180 | iOS home screen |
+
+- **Moss ground, not sand.** A sand tile dissolves into a light browser tab
+  strip. The dark olive chip holds on light and dark Chrome alike; inverting
+  the site's ink-on-paper into paper-on-ink is what buys legibility at 16px.
+  On iOS it matters twice over — transparency renders there as black.
+- **Two geometries, not one.** The tab files push the motif out to the edges
+  (petal tips at 49 of 50) because at 16px a margin is dead canvas.
+  `apple-icon.png` uses `Motif.tsx`'s own proportions at 0.88, because a
+  home-screen icon is read large and wants air. `favicon.ico` and `icon.svg`
+  deliberately share the tight one — a browser may pick either, and a tab
+  should not change shape depending on which it picked.
+- **No inset, no corner radius.** iOS applies its own mask, and everything
+  else here is square anyway.
+- **The header's yarn-ball-and-hook mark was tried first and fails at 16px**:
+  the hook collapses into a 1px tick and the ball reads as a plain disc. A
+  Mtavruli `Ჩ` in the display face is legible but says less than the motif.
+  Don't re-open either without looking at a real 16px render.
 
 ## The knit texture system
 
@@ -180,6 +216,43 @@ Intended implementation: `motion` (~18 KB, tree-shakeable) with `useScroll` +
 `useTransform`. CSS `animation-timeline: view()` is cheaper but support is still
 uneven; `motion` gives one behaviour everywhere. **Not installed yet** — do not
 add it until the scroll work actually starts.
+
+## Translating houseplant.com into this system
+
+The reference leans on rounded cards and drop shadows, both of which this
+design forbids. Every borrowing was re-expressed rather than copied:
+
+| houseplant device | here |
+|---|---|
+| rounded tinted hero card | full-bleed `bg-linen` band, 0 radius, closed by `border-y border-rule` |
+| drop-shadowed dropdown panel | `bg-paper` + `border border-rule` — `--color-paper` is *defined* as the raised-surface tone |
+| page dims behind the open menu | `bg-bark/35`, no blur, **z-index below the header** so the header stays bright |
+| muted pill badge | rectangular `bg-sand/90` chip — pills stay reserved for filters and swatches |
+| "See why →" pill button | 0-radius `bg-moss text-sand` + `ArrowRight` |
+| star rating + superscript cents | nothing: there are no prices, and ratings are placeholders |
+| dark footer + oversized wordmark | see below |
+| availability counts on filters | kept — server-computed, genuinely useful |
+
+### The dark footer is a section, not a theme
+
+`--color-bark` used as a *field* rather than as ink. `color-scheme: light` and
+the `theme-color` meta are untouched, and there is still no dark mode — the
+single-theme decision is about *themes*, not about whether a band may be dark.
+The home hero already paints the same value at 72%. **Do not "fix" this into a
+theme toggle.**
+
+The wordmark is `--color-bark-70` on `--color-bark`: tone-on-tone, which is
+this system's substitute for a shadow. It is `aria-hidden`, `select-none`, and
+translated down ~16% because Georgian Mtavruli has no descenders — without
+that, `overflow: clip` barely reads as a crop. It must carry `--font-display`
+with `font-stretch: 62.5%`: **FiraGO has zero Mtavruli glyphs**, so the
+failure mode is a silent fallback or tofu.
+
+### Motif shadows are opt-in
+
+`Motif.tsx` used to apply `drop-shadow-[0_1px_0_...]` unconditionally. That
+reads as an embossed stitch on a knit ground and as a rendering defect at 13px
+on sand in the mega-menu, so it is now `shadow={false}` by default.
 
 ## Rejected approaches, and why
 

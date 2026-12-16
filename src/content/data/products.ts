@@ -1,35 +1,4 @@
-import type { YarnId } from "./yarn";
-
-export type Availability = "ready" | "made-to-order" | "sold-out";
-
-export type ProductImage = {
-  src: string;
-  alt: string;
-};
-
-export type Product = {
-  slug: string;
-  name: string;
-  category: string;
-  /** Short line under the price, houseplant-style. */
-  blurb: string;
-  price: number;
-  compareAt?: number;
-  colorways: YarnId[];
-  /**
-   * Which gallery image shows each colourway, by index into `images`.
-   * Only a few pieces were photographed in more than one yarn, so most
-   * entries point back at the hero rather than pretend a shot exists.
-   */
-  colorShots?: number[];
-  sizes: { id: string; label: string; note: string }[];
-  images: ProductImage[];
-  availability: Availability;
-  leadTime?: string;
-  badge?: string;
-  rating?: { score: number; count: number };
-  details: { materials: string; care: string[]; sizing: string; shipping: string };
-};
+import type { Product } from "../types";
 
 /**
  * Photography note: every image below is a real frame from @cheria_fotine,
@@ -40,13 +9,82 @@ export type Product = {
  */
 export const PRODUCTS: Product[] = [
   {
+    slug: "star-balaclava",
+    name: "ვარსკვლავიანი ბალაკლავა",
+    categoryId: "balaclavas",
+    motifIds: ["star"],
+    collectionIds: ["winter-2026"],
+    blurb:
+      "ბრენდის ყველაზე ცნობადი ნივთი. ვარსკვლავი ცალკე იქსოვება და ზემოდან ეკერება — ყოველი ერთმანეთისგან ოდნავ განსხვავდება.",
+    colorways: ["moss", "petrol", "wine"],
+    colorShots: [0, 1, 2],
+    sizes: [
+      { id: "adult", label: "ზრდასრულის", note: "55–59 სმ" },
+      { id: "kid", label: "ბავშვის", note: "48–52 სმ" },
+    ],
+    images: [
+      { src: "/products/star-balaclava/1.jpg", alt: "ზეთისხილისფერი ბალაკლავა ნარინჯისფერი ვარსკვლავით, უკნიდან" },
+      { src: "/products/star-balaclava/2.jpg", alt: "ნავთისფერი ბალაკლავა დიდი წითელ-ყვითელი ვარსკვლავით" },
+      { src: "/products/star-balaclava/3.jpg", alt: "ღვინისფერ-ზეთისხილისფერი ვარიანტი ვარსკვლავით" },
+      { src: "/products/star-balaclava/4.jpg", alt: "ბალაკლავა და ვარსკვლავიანი ხელთათმნები ერთად" },
+    ],
+    availability: "made-to-order",
+    leadTime: "7–10 სამუშაო დღე",
+    badge: "ბესტსელერი",
+    addedAt: "2026-12-10",
+    details: {
+      materials: "100% აკრილი, სქელი ძაფი. ვარსკვლავი ცალკე იქსოვება და ხელით ეკერება.",
+      care: [
+        "ხელით რეცხვა ცივ წყალში",
+        "არ დაწნეხოთ — წყალი ხელით გამოწურეთ",
+        "გაშალეთ ბრტყლად და ასე გააშრეთ",
+        "არ გააუთოთ ვარსკვლავზე",
+      ],
+      sizing: "ზრდასრულის ერთი ზომა, 55–59 სმ. ბავშვის ზომა — 48–52 სმ. სახის ღიობი იწელება.",
+      shipping:
+        "მზადდება შეკვეთით, 7–10 სამუშაო დღე. ვაგზავნით საქართველოში, ევროპასა და აშშ-ში.",
+    },
+  },
+  {
+    slug: "classic-balaclava",
+    name: "კლასიკური ბალაკლავა",
+    categoryId: "balaclavas",
+    motifIds: [],
+    collectionIds: ["winter-2026"],
+    blurb:
+      "უმოტივო, სუფთა ფორმა — ყელი და თავი ერთად. ყელის ნაწილი ორმაგი ძაფითაა ნაქსოვი, ქარს არ ატარებს.",
+    colorways: ["wine", "violet", "powder", "bubblegum"],
+    colorShots: [0, 1, 2, 3],
+    sizes: [{ id: "one", label: "ერთი ზომა", note: "55–59 სმ" }],
+    images: [
+      { src: "/products/classic-balaclava/1.jpg", alt: "ღვინისფერი ბალაკლავა, წინიდან" },
+      { src: "/products/classic-balaclava/2.jpg", alt: "იისფერი ბალაკლავა, ყელი აწეული" },
+      { src: "/products/classic-balaclava/3.jpg", alt: "ცისფერ-თეთრი მელანჟი ბალაკლავა" },
+      { src: "/products/classic-balaclava/4.jpg", alt: "ვარდისფერ-ღვინისფერი ზოლებიანი ბალაკლავა" },
+    ],
+    availability: "made-to-order",
+    leadTime: "7–10 სამუშაო დღე",
+    addedAt: "2026-11-28",
+    details: {
+      materials: "100% აკრილი. ყელის ნაწილი ორმაგი ძაფით.",
+      care: [
+        "ხელით რეცხვა ცივ წყალში",
+        "ფორმის შესანარჩუნებლად გააშრეთ ბრტყლად",
+        "არ გააშროთ რადიატორზე",
+      ],
+      sizing: "ერთი ზომა, 55–59 სმ. სახის ღიობი იწელება.",
+      shipping: "მზადდება შეკვეთით, 7–10 სამუშაო დღე. მიწოდება მთელ მსოფლიოში.",
+    },
+  },
+  {
     slug: "sunflower-set",
     name: "მზესუმზირის ნაკრები",
-    category: "კომპლექტები",
+    categoryId: "sets",
+    motifIds: ["sunflower", "granny-square"],
+    collectionIds: ["winter-2026", "gifts"],
+    addedAt: "2025-12-29",
     blurb:
       "ქუდი, გრანი-კვადრატების შარფი და უთითო ხელთათმნები — ერთ ხელნაკერში. მზესუმზირა ცალკე იქსოვება და ზემოდან ეკერება.",
-    price: 215,
-    compareAt: 265,
     colorways: ["moss", "marigold"],
     colorShots: [0, 0],
     sizes: [{ id: "one", label: "ერთი ზომა", note: "56–59 სმ" }],
@@ -77,10 +115,12 @@ export const PRODUCTS: Product[] = [
   {
     slug: "star-hat",
     name: "ვარსკვლავიანი ქუდი",
-    category: "ქუდები",
+    categoryId: "hats",
+    motifIds: ["star", "sunflower", "granny-square"],
+    collectionIds: ["winter-2026"],
+    addedAt: "2025-11-15",
     blurb:
       "გრანი-კვადრატებისგან აწყობილი ქუდი, ყურებამდე ჩამოსული. თითოეულ გვერდზე სხვა მოტივია — ვარსკვლავი, მზესუმზირა, სუფთა ბლოკი.",
-    price: 140,
     colorways: ["moss", "marigold", "wine", "petrol"],
     colorShots: [0, 0, 2, 1],
     sizes: [{ id: "one", label: "ერთი ზომა", note: "55–58 სმ" }],
@@ -109,10 +149,12 @@ export const PRODUCTS: Product[] = [
   {
     slug: "starfish-set",
     name: "ზღვის ვარსკვლავის ნაკრები",
-    category: "კომპლექტები",
+    categoryId: "summer",
+    motifIds: ["starfish"],
+    collectionIds: [],
+    addedAt: "2026-05-20",
     blurb:
       "ბერეტი, ბადისებრი ჩანთა და ტოპი — ერთი ძაფიდან, ზღვის ვარსკვლავის აპლიკაციებით. ზაფხულის ბამბა, არა აკრილი.",
-    price: 245,
     colorways: ["ecru", "rust"],
     colorShots: [0, 0],
     sizes: [
@@ -144,10 +186,12 @@ export const PRODUCTS: Product[] = [
   {
     slug: "flower-bag",
     name: "ყვავილის ჩანთა",
-    category: "ჩანთები",
+    categoryId: "bags",
+    motifIds: ["lily"],
+    collectionIds: ["gifts"],
+    addedAt: "2026-03-10",
     blurb:
       "ხუთფურცლიანი ყვავილი, რომელიც ჩანთაა. გრძელი სახელური მხარზე გადასაგდებად, შიგნით ასტარი და ჯიბე.",
-    price: 165,
     colorways: ["bubblegum", "violet"],
     colorShots: [0, 1],
     sizes: [{ id: "one", label: "ერთი ზომა", note: "32 × 30 სმ" }],
@@ -175,10 +219,12 @@ export const PRODUCTS: Product[] = [
   {
     slug: "star-gloves",
     name: "ვარსკვლავის ხელთათმნები",
-    category: "ხელთათმნები",
+    categoryId: "gloves",
+    motifIds: ["star"],
+    collectionIds: ["winter-2026"],
+    addedAt: "2026-12-05",
     blurb:
       "უთითო ხელთათმნები ხელით ნაქსოვი ვარსკვლავის აპლიკაციით. სქელი აკრილი — თითები თავისუფალია, მტევანი თბილი.",
-    price: 55,
     colorways: ["moss", "petrol", "wine", "rust"],
     colorShots: [0, 3, 0, 0],
     sizes: [
@@ -206,8 +252,32 @@ export const PRODUCTS: Product[] = [
       shipping: "მზადდება შეკვეთით, 5–7 სამუშაო დღე. მიწოდება მთელ მსოფლიოში.",
     },
   },
+  {
+    slug: "granny-cardigan",
+    name: "გრანი-კვადრატების ჟაკეტი",
+    categoryId: "knitwear",
+    motifIds: ["granny-square"],
+    collectionIds: [],
+    blurb:
+      "თითოეული კვადრატი ცალკე იქსოვება ცენტრიდან და ხელით იკერება მეზობელში. ყველაზე დიდი ნამუშევარი მთელ კატალოგში.",
+    colorways: ["rust", "moss", "ecru"],
+    colorShots: [0, 1, 2],
+    sizes: [{ id: "free", label: "თავისუფალი ჭრა", note: "S–L · გულმკერდი 96–112 სმ" }],
+    images: [
+      { src: "/products/granny-cardigan/1.jpg", alt: "მრავალფერი გრანი-კვადრატების ჟაკეტი, ტყეში" },
+      { src: "/products/granny-cardigan/2.jpg", alt: "მწვანე-ზეთისხილისფერი ჟაკეტი მოდელზე" },
+      { src: "/products/granny-cardigan/3.jpg", alt: "ყავისფერ-ეკრიუ ჯემპრი, წინიდან" },
+      { src: "/products/granny-cardigan/4.jpg", alt: "ზეთისხილისფერი ჟაკეტი სრულ ტანზე" },
+    ],
+    availability: "made-to-order",
+    leadTime: "18–25 სამუშაო დღე",
+    addedAt: "2026-10-04",
+    details: {
+      materials: "აკრილის ნაზავი. თითოეული კვადრატი ცალკე იქსოვება და ხელით იკერება.",
+      care: ["ხელით რეცხვა ცივ წყალში", "არ დაწნეხოთ", "გაშალეთ ბრტყლად, ჩრდილში"],
+      sizing: "თავისუფალი ჭრა, S–L. გულმკერდის გარშემოწერილობა 96–112 სმ.",
+      shipping:
+        "ასობით კვადრატისგან იკრიბება, ამიტომ 18–25 სამუშაო დღეა საჭირო.",
+    },
+  },
 ];
-
-export function getProduct(slug: string) {
-  return PRODUCTS.find((p) => p.slug === slug);
-}

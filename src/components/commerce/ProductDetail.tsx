@@ -4,8 +4,11 @@ import { useState } from "react";
 import Image from "next/image";
 import { Check, Minus, Plus, Share2, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { AvailabilityDot } from "./AvailabilityDot";
+import { Badge } from "./Badge";
+import { Price } from "./Price";
 import { YARNS } from "@/lib/yarn";
-import type { Product } from "@/lib/products";
+import type { Product } from "@/content/types";
 
 export function ProductDetail({ product }: { product: Product }) {
   const [shot, setShot] = useState(0);
@@ -28,7 +31,8 @@ export function ProductDetail({ product }: { product: Product }) {
             src={product.images[shot].src}
             alt={product.images[shot].alt}
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 1024px) 100vw, 55vw"
             className="object-cover"
           />
@@ -59,23 +63,16 @@ export function ProductDetail({ product }: { product: Product }) {
       {/* ── buy column ──────────────────────────────────────────────── */}
       <div>
         {product.badge ? (
-          <span className="bg-linen text-bark-70 mb-3.5 inline-block px-2.5 py-1 text-[11.5px] font-medium">
+          <Badge tone="linen" className="mb-3.5 inline-block">
             {product.badge}
-          </span>
+          </Badge>
         ) : null}
 
         <h1 className="text-[clamp(28px,3.4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.015em]">
           {product.name}
         </h1>
 
-        <p className="mt-3 flex items-baseline gap-3">
-          <span className="text-[26px] font-medium tabular-nums">{product.price} ₾</span>
-          {product.compareAt ? (
-            <span className="text-bark-45 text-lg line-through tabular-nums">
-              {product.compareAt} ₾
-            </span>
-          ) : null}
-        </p>
+        <Price price={product.price} compareAt={product.compareAt} size="lg" className="mt-3" />
 
         {product.rating ? (
           <p className="text-bark-70 mt-2.5 flex items-center gap-2 text-[13.5px]">
@@ -160,17 +157,12 @@ export function ProductDetail({ product }: { product: Product }) {
 
         {/* buy */}
         <div className="border-rule-soft mt-5 border-t pt-5">
-          <p className="text-bark-45 mb-4 flex items-center gap-2 text-[13px]">
-            <span
-              className={cn(
-                "size-1.5 rounded-full",
-                product.availability === "ready" ? "bg-moss" : "bg-marigold",
-              )}
-            />
-            {product.availability === "ready"
-              ? "მარაგშია — იგზავნება მეორე დღესვე"
-              : `მზადდება შეკვეთით — ${product.leadTime}`}
-          </p>
+          <AvailabilityDot
+            availability={product.availability}
+            leadTime={product.leadTime}
+            variant="detail"
+            className="mb-4"
+          />
 
           <div className="flex items-stretch gap-2.5">
             <div className="border-bark flex items-center border">
@@ -215,13 +207,15 @@ export function ProductDetail({ product }: { product: Product }) {
                   ? "დაემატა ✓"
                   : !size
                     ? "აირჩიეთ ზომა"
-                    : `კალათაში დამატება · ${product.price * qty} ₾`}
+                    : product.price !== undefined
+                      ? `კალათაში დამატება · ${product.price * qty} ₾`
+                      : "კალათაში დამატება"}
             </button>
           </div>
 
           <ul className="text-bark-45 mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px]">
             <li className="flex items-center gap-1.5">
-              <Check size={13} /> უფასო მიწოდება 200 ₾-დან
+              <Check size={13} /> ვაგზავნით მსოფლიოში
             </li>
             <li className="flex items-center gap-1.5">
               <Check size={13} /> გაცვლა 14 დღეში

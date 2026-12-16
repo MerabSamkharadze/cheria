@@ -76,6 +76,22 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════
+   LAYOUT
+
+   One container, used by every full-bleed section's inner wrapper so the
+   nav, the mega-menu columns, the heroes and the grids all share a single
+   left edge. Before this existed the value was hand-written in six places,
+   which is how a mega-menu ends up a few pixels out of line with the nav
+   above it.
+   ══════════════════════════════════════════════════════════════════════ */
+@utility page-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
    KNIT TEXTURE SYSTEM
 
    Geometry is an inline SVG used as a MASK, never as a coloured

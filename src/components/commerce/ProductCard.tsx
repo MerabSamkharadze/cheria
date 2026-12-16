@@ -5,24 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { AvailabilityDot } from "./AvailabilityDot";
+import { Badge } from "./Badge";
+import { Price } from "./Price";
 import { YARNS } from "@/lib/yarn";
-import type { Product } from "@/lib/products";
-
-const AVAILABILITY = {
-  ready: { label: "მარაგშია", dot: "bg-moss" },
-  "made-to-order": { label: "მზადდება შეკვეთით", dot: "bg-marigold" },
-  "sold-out": { label: "დროებით არ არის", dot: "bg-bark-45" },
-} as const;
+import type { Product } from "@/content/types";
 
 export function ProductCard({ product }: { product: Product }) {
   const [active, setActive] = useState(0);
   const [saved, setSaved] = useState(false);
-  const avail = AVAILABILITY[product.availability];
   const shot = product.colorShots?.[active] ?? 0;
   const hero = product.images[Math.min(shot, product.images.length - 1)];
 
   return (
-    <article className="group flex flex-col">
+    <article className="group flex h-full flex-col">
       <div className="bg-linen relative aspect-product overflow-hidden">
         <Link href={`/product/${product.slug}`} className="relative block size-full">
           <Image
@@ -35,9 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
         </Link>
 
         {product.badge ? (
-          <span className="bg-sand/90 text-bark-70 absolute top-3 left-3 px-2.5 py-1 text-[11px] font-medium">
-            {product.badge}
-          </span>
+          <Badge className="absolute top-3 left-3">{product.badge}</Badge>
         ) : null}
 
         <button
@@ -61,12 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
           <h3 className="text-[14.5px] leading-tight font-medium">{product.name}</h3>
         </Link>
 
-        <p className="text-bark-70 flex items-baseline gap-2 text-sm tabular-nums">
-          {product.price} ₾
-          {product.compareAt ? (
-            <span className="text-bark-45 line-through">{product.compareAt} ₾</span>
-          ) : null}
-        </p>
+        <Price price={product.price} compareAt={product.compareAt} />
 
         {product.colorways.length > 1 ? (
           <div className="mt-0.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="ფერი">
@@ -96,11 +85,11 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         ) : null}
 
-        <p className="text-bark-45 mt-0.5 flex items-center gap-2 text-[12.5px]">
-          <span className={cn("size-1.5 shrink-0 rounded-full", avail.dot)} />
-          {avail.label}
-          {product.leadTime ? ` · ${product.leadTime}` : ""}
-        </p>
+        <AvailabilityDot
+          availability={product.availability}
+          leadTime={product.leadTime}
+          className="mt-auto pt-1.5"
+        />
       </div>
     </article>
   );

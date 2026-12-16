@@ -29,7 +29,7 @@ expensive to rediscover:
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, file map, data model, conventions, **gotchas**, verification checklist |
 | [docs/CONTENT.md](docs/CONTENT.md) | The catalogue, where the photos came from, how to add a product |
 
-Five things that bite newcomers:
+Seven things that bite newcomers:
 
 1. **Georgian Mtavruli capitals are written literally** (`ᲛᲗᲐᲕᲐᲠᲘ`). Unicode
    defines no uppercase mapping for Mkhedruli, so `text-transform: uppercase`
@@ -41,7 +41,16 @@ Five things that bite newcomers:
    lets one tile serve twelve yarn colours. Don't convert them to coloured SVGs.
 4. **After replacing any file in `public/products/`, `rm -rf .next`.** The image
    optimizer caches for 31 days and a browser hard reload will not clear it.
-5. **Prices and size charts are placeholders.** They are estimates, not the
-   brand's numbers. Don't present them as real.
+5. **There are no prices, on purpose.** The brand has never published one, so
+   the `price` field is optional and unset and `Price.tsx` renders nothing.
+   Don't invent numbers to fill the gap — a dev assertion will flag it. Size
+   charts are still placeholder estimates.
+6. **Ask `src/content/source.ts` for data.** Components never import
+   `src/content/data/` directly; that seam is what lets Phase 3 swap in a CMS
+   without touching a component. `src/lib/yarn.ts` is the one documented
+   exception and is re-exported from the seam.
+7. **Two axes, no third level.** A product has exactly one `categoryId` and any
+   number of `motifIds`. "ვარსკვლავიანი ბალაკლავა" is the intersection of the
+   two, not a sub-route.
 
 Commands: `pnpm dev` · `pnpm build` · `pnpm exec tsc --noEmit` · `pnpm lint`.

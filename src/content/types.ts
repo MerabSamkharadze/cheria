@@ -1,0 +1,118 @@
+import type { MotifId } from "@/components/texture/Motif";
+import type { YarnId } from "@/lib/yarn";
+
+export type { MotifId, YarnId };
+
+/**
+ * The eight product types the brand actually sells, from the Instagram
+ * dossier's nine groups. Two of the nine are deliberately absent:
+ *
+ *   ამიგურუმი            — the brand's origin, but abandoned. A shop category
+ *                           for a line nobody can buy is a dead end; it belongs
+ *                           in the /about story.
+ *   ბავშვის აქსესუარები  — the dossier itself calls it "იგივე მოდელები პატარა
+ *                           ზომებში", i.e. a size that cuts across every
+ *                           category. It is the `kids` collection instead.
+ */
+export type CategoryId =
+  | "balaclavas"
+  | "hats"
+  | "gloves"
+  | "scarves"
+  | "bags"
+  | "knitwear"
+  | "summer"
+  | "sets";
+
+/**
+ * The second axis. Every motif is a collection — the dossier's own
+ * recommendation was "სახელი ქმნის კოლექციას, კოლექცია კი — განმეორებით
+ * ყიდვას" — plus a few curated edits that are not motifs.
+ *
+ * Motif membership is DERIVED from Product.motifIds; edit membership is
+ * EXPLICIT via Product.collectionIds. `getCollectionProducts` is the one
+ * place those two mechanisms are reconciled.
+ */
+export type CollectionId = MotifId | "winter-2026" | "gifts" | "kids";
+
+export type Availability = "ready" | "made-to-order" | "sold-out";
+
+/** Georgian today. The i18n phase turns these into { ka, en } — and because
+ *  every one of them is reached through this file, that is a contained edit. */
+type Text = string;
+
+export type ProductImage = { src: string; alt: Text };
+
+type Facet = {
+  slug: string;
+  /** Mkhedruli — breadcrumbs, nav, running sentences. */
+  name: Text;
+  /**
+   * Mtavruli, authored literally (DESIGN.md). Stored rather than derived so
+   * the same capitals are not re-typed across nav, hero, footer and
+   * breadcrumb — and so a typo is a failed dev assertion instead of a glyph
+   * nobody notices. Always render with `font-display`: FiraGO has no
+   * Mtavruli glyphs at all.
+   */
+  nameCaps: Text;
+  /** The 2–3 line paragraph in the collection hero. */
+  intro: Text;
+  /** Knit colour for the tile. */
+  yarn: YarnId;
+  /** Glyph for the tile and the mega-menu row. */
+  motif?: MotifId;
+  /** Slug of the product whose hero shot represents this facet. */
+  heroProduct?: string;
+  order: number;
+};
+
+export type Category = Facet & {
+  id: CategoryId;
+  /**
+   * RESERVED — the ARCHITECTURE.md contract has it, nothing uses it yet.
+   * Sub-category routes (/shop/balaclavas/star) would make ~10 near-empty
+   * pages out of 16 products. The brand's variant words (ვარსკვლავიანი,
+   * მზესუმზირიანი) live on the motif axis instead: "ვარსკვლავიანი ბალაკლავა"
+   * is /shop/balaclavas ∩ /collections/star. Revisit past ~12 per category.
+   */
+  parent?: CategoryId;
+};
+
+export type Collection = Facet & {
+  id: CollectionId;
+  kind: "motif" | "season" | "edit";
+};
+
+export type Product = {
+  slug: string;
+  name: Text;
+  categoryId: CategoryId;
+  motifIds: MotifId[];
+  /** Editorial/seasonal membership only — motif collections derive their own. */
+  collectionIds: CollectionId[];
+  blurb: Text;
+  /**
+   * OPTIONAL and currently absent everywhere. The brand publishes no prices
+   * (PROJECT.md open question #1) and inventing them is worse than silence,
+   * so `<Price>` renders nothing when this is undefined. The slot stays in
+   * the layout so real numbers need no redesign.
+   */
+  price?: number;
+  compareAt?: number;
+  colorways: YarnId[];
+  /**
+   * Which gallery image shows each colourway, by index into `images`.
+   * Most entries point back at the hero because only a few pieces were
+   * photographed in more than one yarn — that is deliberate, not a bug.
+   */
+  colorShots?: number[];
+  sizes: { id: string; label: Text; note: Text }[];
+  images: ProductImage[];
+  availability: Availability;
+  leadTime?: Text;
+  badge?: Text;
+  /** ISO date the piece entered the catalogue — the basis for `sort=new`. */
+  addedAt: string;
+  rating?: { score: number; count: number };
+  details: { materials: Text; care: Text[]; sizing: Text; shipping: Text };
+};

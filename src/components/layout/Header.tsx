@@ -1,24 +1,29 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import { Search, User, ShoppingBag, ChevronDown } from "lucide-react";
-
-const NAV = [
-  { label: "მაღაზია", href: "/", caret: true },
-  { label: "ახალი", href: "/" },
-  { label: "ბალაკლავები", href: "/" },
-  { label: "ქუდები", href: "/" },
-  { label: "კომპლექტები", href: "/" },
-  { label: "საჩუქრები", href: "/" },
-];
+import { ArrowUpRight } from "lucide-react";
+import { getFullTaxonomy, getMenuColumns, PRIMARY_NAV } from "@/content/navigation";
+import { getProduct } from "@/content/source";
+import { ActiveMark } from "./ActiveMark";
+import { MegaMenu } from "./MegaMenu";
+import { MobileNav } from "./MobileNav";
 
 /**
- * Header modelled on houseplant.com: wordmark with a small drawn mark on the
- * left, plain sentence-case nav in the middle, three line icons on the right,
- * one hairline under the whole thing. No shadow, no rounded corners.
+ * Modelled on houseplant.com: wordmark with a small drawn mark on the left,
+ * plain sentence-case nav in the middle, one hairline under the whole thing.
+ * No shadow, no rounded corners.
+ *
+ * Stays a SERVER component. The three client leaves (MegaMenu, MobileNav,
+ * ActiveMark) receive plain serialisable data, never components — which is
+ * what keeps the nav links themselves in the prerendered shell.
  */
 export function Header() {
+  const columns = getMenuColumns();
+  const { categories, collections } = getFullTaxonomy();
+  const promoProduct = getProduct("star-hat");
+
   return (
     <header className="border-rule bg-sand sticky top-0 z-50 border-b">
-      <div className="mx-auto flex h-[60px] max-w-[1440px] items-center gap-8 px-[clamp(16px,4vw,48px)]">
+      <div className="page-shell flex h-[60px] items-center gap-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <svg
             viewBox="0 0 100 100"
@@ -37,44 +42,57 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
-          {NAV.map((n) => (
-            <Link
-              key={n.label}
-              href={n.href}
-              className="hover:text-bark/60 flex items-center gap-1 text-[14.5px] transition-colors"
-            >
-              {n.label}
-              {n.caret ? <ChevronDown size={13} strokeWidth={2} /> : null}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="მთავარი">
+          {PRIMARY_NAV.map((item) =>
+            item.mega ? (
+              <MegaMenu
+                key={item.href}
+                label={item.label}
+                columns={columns}
+                promo={
+                  promoProduct
+                    ? {
+                        href: "/collections/winter-2026",
+                        src: promoProduct.images[0].src,
+                        alt: promoProduct.images[0].alt,
+                        eyebrow: "ᲖᲐᲛᲗᲠᲘᲡ ᲙᲝᲚᲔᲥᲪᲘᲐ 2026",
+                        title: "ვარსკვლავი და მზესუმზირა",
+                        cta: "ნახეთ",
+                      }
+                    : undefined
+                }
+              />
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="hover:text-bark/60 has-data-active:text-bark relative pb-[9px] text-[14.5px] transition-colors has-data-active:font-medium"
+              >
+                {item.label}
+                {/* The static shell cannot know the active route, so the only
+                    URL-dependent node is isolated here behind a null fallback. */}
+                <Suspense fallback={null}>
+                  <ActiveMark href={item.href} />
+                </Suspense>
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
-          <button
-            type="button"
-            aria-label="ძიება"
-            className="hover:bg-linen focus-visible:outline-marigold grid size-9 place-items-center transition-colors focus-visible:outline-2"
+          {/* Search and cart are deliberately absent until they exist. A bag
+              icon with a hardcoded "2" badge and no cart behind it was worse
+              than no icon — and the DM is the brand's actual order channel
+              today, which is the gap this whole site exists to close. */}
+          <a
+            href="https://www.instagram.com/cheria_fotine/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-bark hover:bg-linen focus-visible:outline-marigold hidden items-center gap-1.5 border px-4 py-2 text-[13.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 lg:inline-flex"
           >
-            <Search size={19} strokeWidth={1.6} />
-          </button>
-          <button
-            type="button"
-            aria-label="ანგარიში"
-            className="hover:bg-linen focus-visible:outline-marigold grid size-9 place-items-center transition-colors focus-visible:outline-2"
-          >
-            <User size={19} strokeWidth={1.6} />
-          </button>
-          <button
-            type="button"
-            aria-label="კალათა"
-            className="hover:bg-linen focus-visible:outline-marigold relative grid size-9 place-items-center transition-colors focus-visible:outline-2"
-          >
-            <ShoppingBag size={19} strokeWidth={1.6} />
-            <span className="bg-moss text-sand absolute top-1 right-0.5 grid size-[15px] place-items-center rounded-full text-[10px] tabular-nums">
-              2
-            </span>
-          </button>
+            შეკვეთა DM-ით <ArrowUpRight size={14} />
+          </a>
+          <MobileNav categories={categories} collections={collections} />
         </div>
       </div>
     </header>

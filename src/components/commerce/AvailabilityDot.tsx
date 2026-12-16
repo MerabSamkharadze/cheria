@@ -1,0 +1,62 @@
+import { cn } from "@/lib/cn";
+import type { Availability } from "@/content/types";
+
+/**
+ * One source of truth for availability copy.
+ *
+ * It used to live twice — ProductCard said "მზადდება შეკვეთით" with the lead
+ * time appended separately, ProductDetail said "მზადდება შეკვეთით — {leadTime}"
+ * and rendered a marigold dot for sold-out items with an `undefined` lead
+ * time. Both are fixed here.
+ *
+ * This matters more than it looks: with prices absent, this line is the only
+ * commercial information on a card. PROJECT.md treats made-to-order as a
+ * first-class state, not an error state — hence marigold, not grey.
+ */
+const COPY: Record<Availability, { dot: string; short: string; long: string }> = {
+  ready: {
+    dot: "bg-moss",
+    short: "მარაგშია",
+    long: "მარაგშია — იგზავნება მეორე დღესვე",
+  },
+  "made-to-order": {
+    dot: "bg-marigold",
+    short: "მზადდება შეკვეთით",
+    long: "მზადდება შეკვეთით",
+  },
+  "sold-out": {
+    dot: "bg-bark-45",
+    short: "დროებით არ არის",
+    long: "დროებით არ არის",
+  },
+};
+
+export function AvailabilityDot({
+  availability,
+  leadTime,
+  variant = "card",
+  className,
+}: {
+  availability: Availability;
+  leadTime?: string;
+  variant?: "card" | "detail";
+  className?: string;
+}) {
+  const copy = COPY[availability];
+  const detail = variant === "detail";
+  // A lead time only means something while the piece is still being made.
+  const suffix = availability === "made-to-order" && leadTime ? ` — ${leadTime}` : "";
+
+  return (
+    <p
+      className={cn(
+        "flex items-center gap-2",
+        detail ? "text-bark-70 text-[13.5px]" : "text-bark-45 text-[12.5px]",
+        className,
+      )}
+    >
+      <span className={cn("size-1.5 shrink-0 rounded-full", copy.dot)} />
+      {(detail ? copy.long : copy.short) + suffix}
+    </p>
+  );
+}

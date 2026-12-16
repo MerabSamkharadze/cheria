@@ -59,9 +59,24 @@ The user supplied these and they are the standard to measure against:
 - 5 products with 4–5 real Instagram photos each (see [CONTENT.md](./CONTENT.md))
 - `pnpm build` passes; 9 pages prerender; `tsc --noEmit` clean
 
-**Not built yet:** `/shop` and category pages, cart, order form, `/about`,
-`/care`, `/shipping`, `/contact`, i18n routing, the scroll-motion system,
-`/api/orders`.
+- Two-axis classification: 8 categories at `/shop/[category]` and 13 motif /
+  season collections at `/collections/[slug]`, both prerendered
+- A functional header: working links, a houseplant-style mega-menu with live
+  counts, a mobile drawer (there was no mobile navigation at all before), and
+  active-route marking
+- A footer carrying the whole taxonomy, plus `/shipping` and `/care`
+- URL-driven filtering and sorting, read on the server
+- `src/content/source.ts` — the content seam the CMS phase swaps out
+- 39 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
+
+**Not built yet:** cart, order form, `/about`, `/contact`, `/sets/[slug]`,
+i18n routing, the scroll-motion system, `/api/orders`.
+
+**Prices are deliberately absent from the UI.** Open question #1 below was
+never answered, so rather than keep invented numbers on the cards the `price`
+field is optional and unset, and the price slot renders nothing. The layout
+keeps the slot so real numbers need no redesign — see CONTENT.md for the
+one-file path back.
 
 ## Roadmap
 

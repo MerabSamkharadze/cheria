@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PRODUCTS } from "@/lib/products";
-import { ProductCard } from "@/components/commerce/ProductCard";
+import { getProducts } from "@/content/source";
+import { ProductGrid } from "@/components/commerce/ProductGrid";
 import { KnitSurface } from "@/components/texture/KnitSurface";
 
 export default function Home() {
@@ -24,7 +24,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#2b2419]/72 via-[#2b2419]/18 to-transparent" />
 
           <div className="absolute inset-x-0 bottom-0">
-            <div className="mx-auto max-w-[1440px] px-[clamp(16px,4vw,48px)] pb-11">
+            <div className="page-shell pb-11">
               <p className="text-paper/70 font-display mb-3 text-[11.5px] tracking-[0.15em]">
                 ᲖᲐᲛᲗᲠᲘᲡ ᲙᲝᲚᲔᲥᲪᲘᲐ 2026
               </p>
@@ -36,7 +36,7 @@ export default function Home() {
                 თქვენს ფერში.
               </p>
               <Link
-                href="/product/sunflower-set"
+                href="/shop"
                 className="bg-sand text-bark hover:bg-paper mt-7 inline-flex items-center gap-2 px-7 py-3.5 text-[14.5px] font-medium transition-colors"
               >
                 კოლექციის ნახვა <ArrowRight size={16} />
@@ -48,7 +48,7 @@ export default function Home() {
 
       {/* ── trust strip ─────────────────────────────────────────────── */}
       <div className="border-rule bg-paper border-b">
-        <ul className="text-bark-70 mx-auto grid max-w-[1440px] gap-y-3 px-[clamp(16px,4vw,48px)] py-5 text-[13.5px] sm:grid-cols-3">
+        <ul className="page-shell text-bark-70 grid gap-y-3 py-5 text-[13.5px] sm:grid-cols-3">
           <li>
             <b className="text-bark font-medium">100% ხელნაკეთი</b> · ერთ ნივთზე 8–14 საათი
           </li>
@@ -61,29 +61,25 @@ export default function Home() {
         </ul>
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-[clamp(16px,4vw,48px)]">
+      <div className="page-shell">
         <section className="py-[clamp(48px,7vw,96px)]">
           <div className="mb-8 flex items-end justify-between gap-6">
             <h2 className="text-[clamp(26px,3.4vw,42px)] leading-tight font-extrabold tracking-[-0.015em]">
               ყველაზე მოთხოვნადი
             </h2>
-            <Link href="/product/star-gloves" className="text-[14px] underline underline-offset-4">
+            <Link href="/shop" className="text-[14px] underline underline-offset-4">
               ყველას ნახვა
             </Link>
           </div>
 
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-[clamp(14px,2vw,26px)]">
-            {PRODUCTS.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
+          <ProductGrid products={getProducts()} />
         </section>
       </div>
 
       {/* ── one knit band: the texture system earning its keep as a
              section ground rather than as a stand-in for photography ── */}
       <KnitSurface yarn="moss" gauge="chunky" quiet as="section" className="py-[clamp(48px,7vw,88px)]">
-        <div className="mx-auto max-w-[1440px] px-[clamp(16px,4vw,48px)]">
+        <div className="page-shell">
           <p className="text-paper/70 font-display mb-3 text-[11.5px] tracking-[0.15em]">
             ᲩᲕᲔᲜ ᲨᲔᲡᲐᲮᲔᲑ
           </p>

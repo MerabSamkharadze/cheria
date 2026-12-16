@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProduct, PRODUCTS } from "@/lib/products";
+import { getCategoryById, getProduct, getProducts, getRelatedProducts } from "@/content/source";
 import { ProductDetail } from "@/components/commerce/ProductDetail";
-import { ProductCard } from "@/components/commerce/ProductCard";
+import { ProductGrid } from "@/components/commerce/ProductGrid";
+import { Breadcrumb } from "@/components/layout/Breadcrumb";
 
 // Every slug is prerendered by generateStaticParams, so there is no shell to
 // stream ahead of the params read — opt out of the instant shell instead of
@@ -10,7 +10,7 @@ import { ProductCard } from "@/components/commerce/ProductCard";
 export const instant = false;
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return getProducts().map((p) => ({ slug: p.slug }));
 }
 
 export default async function ProductPage({ params }: PageProps<"/product/[slug]">) {
@@ -18,19 +18,20 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 4);
+  const category = getCategoryById(product.categoryId);
+  const related = getRelatedProducts(product.slug);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-[clamp(16px,4vw,48px)] py-8">
-      <nav className="text-bark-45 font-display mb-7 text-[11.5px] tracking-[0.12em]">
-        <Link href="/" className="hover:text-bark">
-          ᲛᲗᲐᲕᲐᲠᲘ
-        </Link>
-        {" / "}
-        <span>{product.category}</span>
-        {" / "}
-        <span className="text-bark-70">{product.name}</span>
-      </nav>
+    <main className="page-shell py-8">
+      <Breadcrumb
+        className="mb-7"
+        items={[
+          { label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" },
+          { label: "ᲛᲐᲦᲐᲖᲘᲐ", href: "/shop" },
+          { label: category.nameCaps, href: `/shop/${category.slug}` },
+          { label: product.name },
+        ]}
+      />
 
       <ProductDetail product={product} />
 
@@ -38,12 +39,8 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         <h2 className="mb-7 text-[clamp(22px,2.6vw,30px)] font-extrabold tracking-[-0.01em]">
           შეიძლება მოგეწონოთ
         </h2>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-[clamp(14px,2vw,26px)]">
-          {related.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-        </div>
+        <ProductGrid products={related} />
       </section>
-    </div>
+    </main>
   );
 }

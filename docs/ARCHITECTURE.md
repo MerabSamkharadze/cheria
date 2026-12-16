@@ -11,11 +11,18 @@ eslint        10.17.0       + eslint-config-next 16.5.2
 lucide-react  1.92.0        icons
 clsx          2.1.1   \     cn() helper
 tailwind-merge 3.7.3  /
+@radix-ui/react-dialog 1.3.4  mobile nav drawer + mobile filter sheet
 
 node 24.21.0 · pnpm 12.4.2
 ```
 
-Nothing else is installed. No animation library, no UI kit, no state manager.
+No animation library, no UI kit, no state manager, no validation library.
+
+Radix Dialog is the one runtime dependency added since init, and only for the
+case DESIGN.md explicitly carved out: a drawer needs a focus trap, `inert`
+background, scroll lock, Escape and focus restore, and every bug there is an
+accessibility regression on the primary mobile navigation. One install covers
+both the nav drawer and the filter sheet.
 
 > **Read `node_modules/next/dist/docs/` before writing Next.js code.** This
 > version has breaking changes relative to most training data — see [AGENTS.md](../AGENTS.md).
@@ -47,34 +54,73 @@ src/
     layout.tsx              lang="ka", font variables on <html>, <Header/>, themeColor
     fonts.ts                next/font loaders — read the comments before editing
     globals.css             @theme tokens + the knit utility system — see DESIGN.md
+    favicon.ico             16/32/48 tab icon  \
+    icon.svg                vector tab icon     } generated — `pnpm icons`
+    apple-icon.png          180×180 iOS icon   /
     page.tsx                home: photo hero, trust strip, product grid, knit band
+    not-found.tsx           branded 404
+    shop/page.tsx           category tiles + the whole catalogue, filtered
+    shop/[category]/        the collection page + loading.tsx
+    collections/page.tsx    motif + season directory
+    collections/[slug]/     same shape as a category + loading.tsx
+    shipping/, care/        thin help pages the footer links to
     product/[slug]/page.tsx generateStaticParams + breadcrumb + ProductDetail + related
+  content/                  THE CONTENT LAYER — see "The seam" below
+    types.ts                Category, Collection, Product + the id unions
+    source.ts               the seam; also holds the dev integrity assertions
+    query.ts                pure filter/sort/count functions (no React, no Next)
+    navigation.ts           nav/mega-menu/footer model, derived from the catalogue
+    data/{products,categories,collections}.ts
   components/
-    layout/Header.tsx       sticky houseplant-style header
-    commerce/ProductCard.tsx    grid card: photo, badge, save, price, swatches, availability
+    layout/Header.tsx           server shell; MegaMenu + MobileNav + ActiveMark are client leaves
+    layout/Footer.tsx           dark band, full taxonomy, oversized wordmark
+    layout/Breadcrumb.tsx       shared by PDP, category, collection, help pages
+    layout/ProsePage.tsx        the /shipping and /care layout
+    collection/CollectionHero.tsx + CategoryTile + EmptyCategory
+    collection/FilteredResults.tsx  server: reads searchParams, builds facets
+    collection/FilterControls.tsx   client: WRITES the URL only — never reads it
+    commerce/ProductCard.tsx    grid card: photo, badge, save, price slot, swatches, availability
+    commerce/ProductGrid.tsx    the grid + its skeleton
+    commerce/Price.tsx          the single place prices render — see CONTENT.md
+    commerce/{Badge,AvailabilityDot}.tsx
     commerce/ProductDetail.tsx  the PDP buy column + sticky gallery
     texture/KnitSurface.tsx     polymorphic knit surface; takes yarn | stitch | gauge | quiet | as
-    texture/Motif.tsx           inline SVG: star, sunflower, daisy, heart, snowflake
+    texture/Motif.tsx           inline SVG, 10 motifs — these ARE the collection axis
+    ui/Disclosure.tsx           shared trigger+panel primitive (mega-menu, filter, sort)
   lib/
-    products.ts             the catalogue — see CONTENT.md
     yarn.ts                 the 12 yarn colours — authoritative
+    georgian.ts             toMtavruli(), for dev assertions only — never to render
     cn.ts                   clsx + tailwind-merge
 public/
   fonts/firago-{400,500,700}.woff2    self-built Georgian subset — do not replace
   products/<slug>/{1..5}.jpg          1200×1500, 4:5
+scripts/
+  make-icons.mjs                      redraws the three app icons — no deps
 ```
 
-### Planned structure (from the approved plan, not yet built)
+### The seam — `src/content/source.ts`
 
-Routes go under `[locale]` (`ka` | `en`) when i18n lands. The intended map is
-`/`, `/shop`, `/shop/[category]`, `/product/[slug]`, `/sets/[slug]`, `/cart`,
-`/order`, `/order/confirmed/[id]`, and static `/about`, `/care`, `/shipping`,
-`/contact`.
+**Components ask `source.ts` for data and never import `src/content/data/`
+directly.** Phase 3 swaps that module's body for CMS calls without touching a
+single component. This is now built; `src/lib/products.ts` is gone.
 
-**The key seam: `src/content/source.ts`.** Components should ask it for data and
-never import data files directly. Phase 3 swaps that module's body for CMS calls
-without touching a single component. Today `src/lib/products.ts` plays both
-roles; when the catalogue grows, split it into `source.ts` + `data/`.
+The one documented exception is `src/lib/yarn.ts`, which stays put because
+`globals.css` mirrors it as `--color-yarn-*` and DESIGN.md references it by
+path. `source.ts` re-exports it so new code still imports only from the seam.
+
+`source.ts` also runs integrity assertions under `NODE_ENV !== "production"`:
+every `categoryId`/`motifId`/`collectionId` resolves, every colourway exists in
+`YARNS`, `colorShots` matches `colorways` in length with in-range indices,
+slugs are unique, no product carries a price, and `nameCaps === toMtavruli(name)`.
+That last one is the only cheap way to keep Mtavruli authored literally without
+typos. **Zod is still deliberately absent** — `tsc` proves what it would, and
+`schema.ts` is a Phase-3 concern for when data arrives untyped over a wire.
+
+### Still not built
+
+`/sets/[slug]` (needs `setPrice`; prices are unknown), `/cart`, `/order`,
+`/order/confirmed/[id]`, `/about`, `/contact`, i18n routing under `[locale]`
+(`ka` | `en`), the scroll-motion system, `/api/orders`.
 
 ## Data model
 
@@ -134,11 +180,17 @@ generic e-commerce model:
    escaped its box until the link got `relative`. The dev log says
    *"has 'fill' and parent element with invalid 'position'"*; believe it.
 
-2. **`cacheComponents: true` + reading `params` outside Suspense** throws
-   *"Next.js encountered URL data during prerendering"*. `/product/[slug]`
-   declares `export const instant = false`, which is the right answer here
-   because `generateStaticParams` prerenders every slug — there is no shell to
-   stream ahead of the params read.
+2. **`export const instant = false` on `/product/[slug]` is there for the
+   wrong stated reason, and new routes must not copy it.**
+   `node_modules/next/dist/docs/messages/blocking-route.md` says plainly that
+   `generateStaticParams` *"allows you to await params directly without
+   Suspense"* — so prerendering never needed the opt-out. What `instant = false`
+   actually silences is **client-navigation** validation (PDP → PDP re-renders
+   below the root layout, where nothing catches the `await params`), and it
+   also disables static-shell validation for everything beneath it.
+   The right fix, used by `/shop/[category]` and `/collections/[slug]`, is a
+   `loading.tsx` at the segment. Because every path is prerendered and
+   prefetched, that fallback never paints on a direct visit.
 
 3. **The image optimizer cache survives a file swap.** `minimumCacheTTL` is
    31 days, so replacing `public/products/x/1.jpg` while keeping the path makes
@@ -159,17 +211,55 @@ generic e-commerce model:
    conflicting file — including a stray `README.md` or a dotfile backup. Move
    them fully outside the project, not just rename them.
 
+7. **`tsc --noEmit` fails on new route literals until typegen runs.**
+   `PageProps<"/shop/[category]">` does not exist until `next typegen` (or
+   `next dev` / `next build`) regenerates `.next/types/routes.d.ts`. Always
+   `pnpm exec next typegen && pnpm exec tsc --noEmit`.
+
+8. **`new Date()` during render fails the build under `cacheComponents`.**
+   *"Next.js encountered the unstable value `new Date()` while prerendering"*
+   — and because the footer is in the root layout, it failed **every** page.
+   A copyright year is a build-time constant (`COPYRIGHT_YEAR` in
+   `Footer.tsx`); `await io()` inside Suspense or `"use cache"` are the
+   documented fixes when the value genuinely has to be live.
+
+9. **A panel inside the sticky header must outrank its own overlay.** The
+   mega-menu dim is `z-40` and the header is `z-50`; the panel is a *child* of
+   the header, so with no z-index of its own it painted *beneath* the overlay
+   and the menu came out dimmed. The panel carries `z-50` within that context.
+   Keeping the dim below the header is the point — the page darkens while the
+   header stays bright.
+
+10. **Menus in the root layout must close via `onNavigate`, not an effect.**
+    With `cacheComponents`, Activity keeps the layout mounted across
+    navigations, so the usual `useLayoutEffect` cleanup never fires. The
+    symptom — a menu still open after navigating — looks like a CSS bug.
+
+11. **`notFound()` returns 200, not 404, and that is expected.** With Cache
+    Components the prerendered shell is sent first, which fixes the status
+    before the slug check runs; Next injects `<meta name="robots"
+    content="noindex">` instead, which is what keeps the URL out of search
+    results. `loading.md` → "Status codes" documents this, and says a real 404
+    needs a slug check in `proxy.ts`. We accept the 200 + noindex.
+
+12. **`eslint-plugin-react-hooks` v7 flags any `*Ref` member access during
+    render.** `filter.rootRef` is an error (*"Cannot access refs during
+    render"*) even though only the ref object is being passed on. Destructure
+    the hook's return value instead — `const { rootRef } = useDisclosure()`.
+
 ## Commands
 
 ```bash
 pnpm dev          # http://localhost:3000
 pnpm build        # must pass before you call anything done
-pnpm exec tsc --noEmit
+pnpm exec next typegen && pnpm exec tsc --noEmit   # typegen FIRST — gotcha 7
 pnpm lint
+pnpm icons        # redraw favicon.ico, icon.svg, apple-icon.png
 ```
 
-Build currently emits 9 static pages: `/`, `/_not-found`, and the 5 product
-pages plus the `[slug]` shell.
+Build currently emits 39 static pages: `/`, `/_not-found`, `/shop`,
+`/collections`, `/shipping`, `/care`, 8 categories, 13 collections, the 5
+product pages and the three `[param]` shells.
 
 ## Verification checklist
 
