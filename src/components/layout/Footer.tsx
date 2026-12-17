@@ -34,7 +34,7 @@ export function Footer() {
       <div className="page-shell pt-[clamp(40px,5vw,72px)]">
         <div className="border-bark-70/40 flex flex-wrap items-center justify-between gap-5 border-b pb-8">
           <p className="text-sand max-w-[34ch] text-[clamp(18px,2.2vw,26px)] leading-snug font-extrabold tracking-[-0.01em]">
-            შეკვეთა ინსტაგრამის პირად შეტყობინებაში
+            შესაძენად მოგვწერეთ პირად შეტყობინებაში
           </p>
           <a
             href="https://www.instagram.com/cheria_fotine/"
@@ -42,7 +42,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="bg-moss text-sand hover:bg-moss-deep inline-flex items-center gap-2 px-6 py-3.5 text-[14.5px] font-medium transition-colors"
           >
-            @cheria_fotine <ArrowUpRight size={16} />
+            <span lang="en">@cheria_fotine</span> <ArrowUpRight size={16} />
           </a>
         </div>
 
@@ -76,7 +76,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-sand inline-flex items-center gap-1 text-[14px] transition-colors"
               >
-                Instagram <ArrowUpRight size={13} />
+                <span lang="en">Instagram</span> <ArrowUpRight size={13} />
               </a>
             </li>
             <li className="text-sand/60 text-[14px]">თბილისი, საქართველო</li>
@@ -85,8 +85,9 @@ export function Footer() {
 
         <div className="border-bark-70/40 text-sand/55 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t py-6 text-[12.5px]">
           <p>© {COPYRIGHT_YEAR} ჩერია ფოტინე · დამზადებულია საქართველოში</p>
-          {/* PROJECT.md forbids presenting prototype content as the brand's own. */}
-          <p>ფოტოები ინსტაგრამიდანაა · ზომები დასაზუსტებელია</p>
+          {/* PROJECT.md forbids presenting prototype content as the brand's own.
+            The sizes half of this line went with the sizes themselves. */}
+          <p>ფოტოები ინსტაგრამიდანაა</p>
         </div>
       </div>
 

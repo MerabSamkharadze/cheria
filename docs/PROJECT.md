@@ -55,7 +55,9 @@ The user supplied these and they are the standard to measure against:
 - houseplant-style sticky header
 - Home page: photo hero, trust strip, product grid, one knit-texture band
 - PDP at `/product/[slug]`: sticky gallery with thumbnails, colourway swatches
-  wired to the gallery, size picker, quantity stepper, trust row, four accordions
+  wired to the gallery, quantity stepper and three accordions. The size picker
+  and the ratings line are gone with the data behind them; the trust row is one
+  line, because one shipping claim is all the catalogue can back.
 - 5 products with 4–5 real Instagram photos each (see [CONTENT.md](./CONTENT.md))
 - `pnpm build` passes; 9 pages prerender; `tsc --noEmit` clean
 
@@ -112,6 +114,8 @@ These are blocking a real launch, and no agent should invent answers for them:
 
 ## Related documents
 
+- [VOICE.md](./VOICE.md) — how the site is allowed to talk: the brand's own
+  captions, what carries over from Instagram and what does not
 - [DESIGN.md](./DESIGN.md) — palette, typography, layout, motion, Georgian text rules
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — stack, file map, conventions, gotchas
 - [CONTENT.md](./CONTENT.md) — products, photo pipeline, how to add a product

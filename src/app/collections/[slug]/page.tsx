@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/collections/[slug
   const collection = getCollection((await params).slug);
   if (!collection) return {};
   return {
-    title: `${collection.name} — ჩერია ფოტინე`,
+    title: collection.name,
     description: collection.intro,
   };
 }

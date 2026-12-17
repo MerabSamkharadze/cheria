@@ -20,7 +20,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "ვარსკვლავი",
     nameCaps: "ᲕᲐᲠᲡᲙᲕᲚᲐᲕᲘ",
     intro:
-      "ბრენდის ხელმოწერა. ვარსკვლავი ცალკე იქსოვება და ხელით ეკერება — ბალაკლავაზე, ქუდზე, ხელთათმანზე.",
+      "ჩვენი ხელმოწერა. ვარსკვლავს ცალკე ვქსოვთ და ხელით ვაკერებთ — ბალაკლავაზე, ქუდზე, ხელთათმანზე.",
     yarn: "petrol",
     motif: "star",
     heroProduct: "star-hat",
@@ -33,7 +33,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "მზესუმზირა",
     nameCaps: "ᲛᲖᲔᲡᲣᲛᲖᲘᲠᲐ",
     intro:
-      "მზესუმზირის სერია, რომლითაც ჩერიამ თავისი ხმა იპოვა. გული ცალკე ფერის ძაფით იქსოვება და ზემოდან ეკერება.",
+      "მზესუმზირის სერია, რომლითაც ჩერიამ თავისი ხმა იპოვა. გულს ცალკე ფერის ძაფით ვქსოვთ და ზემოდან ვაკერებთ.",
     yarn: "marigold",
     motif: "sunflower",
     heroProduct: "sunflower-set",
@@ -45,7 +45,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     kind: "motif",
     name: "გვირილა",
     nameCaps: "ᲒᲕᲘᲠᲘᲚᲐ",
-    intro: "გვირილის ფურცლები ფაფუკ ცისფერსა და ეკრიუზე — ყველაზე ნაზი სერია.",
+    intro: "გვირილის ფურცლები ფაფუკ ცისფერსა და ეკრიუზე — ჩვენი ყველაზე ნაზი სერია.",
     yarn: "powder",
     motif: "daisy",
     order: 3,
@@ -79,7 +79,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "გრანი-კვადრატი",
     nameCaps: "ᲒᲠᲐᲜᲘ-ᲙᲕᲐᲓᲠᲐᲢᲘ",
     intro:
-      "კროშეს კლასიკა — კვადრატი, რომელიც ცენტრიდან, რიგ-რიგობით იქსოვება. ჯემპრები, შარფები და ქუდები ამ ერთი ფორმისგან აიწყობა.",
+      "კროშეს კლასიკა — კვადრატი, რომელსაც ცენტრიდან, რიგ-რიგობით ვქსოვთ. ჯემპრები, შარფები და ქუდები ამ ერთი ფორმისგან აიწყობა.",
     yarn: "rust",
     motif: "granny-square",
     heroProduct: "star-hat",
@@ -92,7 +92,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "ზღვის ვარსკვლავი",
     nameCaps: "ᲖᲦᲕᲘᲡ ᲕᲐᲠᲡᲙᲕᲚᲐᲕᲘ",
     intro:
-      "ზაფხულის ბამბა — ბერეტი, ბადისებრი ჩანთა და ტოპი ზღვის ვარსკვლავის აპლიკაციით.",
+      "ზაფხულის ბამბა — ბერეტი, ბადისებრი ჩანთა და ტოპი ზღვის ვარსკვლავებით.",
     yarn: "ecru",
     motif: "starfish",
     heroProduct: "starfish-set",
@@ -126,7 +126,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     kind: "motif",
     name: "ლილია",
     nameCaps: "ᲚᲘᲚᲘᲐ",
-    intro: "ყვავილის ფორმის ჩანთები — ხუთფურცლიანი ლილია, რომელიც ჩანთაა.",
+    intro: "ლილიის ჩანთა — ხუთფურცლიანი ყვავილი, რომელიც ჩანთაა.",
     yarn: "bubblegum",
     motif: "lily",
     heroProduct: "flower-bag",
@@ -139,7 +139,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "ზამთრის კოლექცია",
     nameCaps: "ᲖᲐᲛᲗᲠᲘᲡ ᲙᲝᲚᲔᲥᲪᲘᲐ",
     intro:
-      "2026 წლის ზამთრის ნივთები — ბალაკლავები, ყურებიანი ქუდები და სქელი კომპლექტები.",
+      "2026 წლის ზამთრის ნივთები — ბალაკლავები, ყურებიანი ქუდები და სქელი ორეულ-სამეულები.",
     yarn: "petrol",
     motif: "snowflake",
     heroProduct: "sunflower-set",
@@ -165,7 +165,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "ბავშვებს",
     nameCaps: "ᲑᲐᲕᲨᲕᲔᲑᲡ",
     intro:
-      "იგივე მოდელები პატარა ზომებში — ბალაკლავები, ქუდები და ხელთათმნები.",
+      "იგივე მოდელები პატარებისთვის — ბალაკლავები, ქუდები და ხელთათმნები.",
     yarn: "fuchsia",
     motif: "fox",
     order: 13,

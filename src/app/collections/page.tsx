@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { countByCollection, getCollections } from "@/content/source";
 
 export const metadata: Metadata = {
-  title: "კოლექციები — ჩერია ფოტინე",
+  title: "კოლექციები",
   description:
     "მოტივების მიხედვით — ვარსკვლავი, მზესუმზირა, გვირილა, გული, ფიფქი და გრანი-კვადრატი. ერთი მოტივი, ყველა ნივთზე.",
 };

@@ -9,9 +9,9 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 export function EmptyCategory({ name }: { name: string }) {
   return (
     <div className="border-rule bg-linen mt-10 border px-6 py-12 text-center">
-      <p className="text-[17px] font-medium">ამ კატეგორიაში ჯერ ფოტოები არ გვაქვს</p>
+      <p className="text-[17px] font-medium">ჯერ არ გადაგვიღია</p>
       <p className="text-bark-70 mx-auto mt-2.5 max-w-[46ch] text-[14.5px] leading-relaxed">
-        {name} იქსოვება, უბრალოდ ჯერ არ გადაგვიღია. ნახეთ ინსტაგრამზე, ან დაგვიწერეთ —
+        {name} ვქსოვთ — ფოტო ჯერ არ გვაქვს. მოგვწერეთ პირად შეტყობინებაში და
         გაჩვენებთ რა გვაქვს.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -27,7 +27,7 @@ export function EmptyCategory({ name }: { name: string }) {
           rel="noopener noreferrer"
           className="border-bark hover:bg-sand inline-flex items-center gap-2 border px-6 py-3 text-[14px] font-medium transition-colors"
         >
-          ინსტაგრამი <ArrowUpRight size={15} />
+          მოგვწერეთ <ArrowUpRight size={15} />
         </a>
       </div>
     </div>

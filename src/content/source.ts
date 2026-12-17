@@ -164,6 +164,11 @@ if (process.env.NODE_ENV !== "production") {
         `${at}: has sizing. Measurements are unknown (PROJECT.md open question #2) — remove them unless they came from the brand.`,
       );
     }
+    if (p.rating) {
+      problems.push(
+        `${at}: has a rating. No review has ever been collected — remove it unless it came from the brand.`,
+      );
+    }
   }
 
   for (const f of [...Object.values(CATEGORIES), ...Object.values(COLLECTIONS)]) {

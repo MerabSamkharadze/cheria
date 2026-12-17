@@ -28,6 +28,7 @@ expensive to rediscover:
 | [docs/DESIGN.md](docs/DESIGN.md) | Palette, typography, **Georgian text rules**, the knit-texture system, rejected approaches |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, file map, data model, conventions, **gotchas**, verification checklist |
 | [docs/CONTENT.md](docs/CONTENT.md) | The catalogue, where the photos came from, how to add a product |
+| [docs/VOICE.md](docs/VOICE.md) | **How the site is allowed to talk** — the brand's own Instagram captions, what carries over and what does not, and the claims the catalogue may not make |
 
 Seven things that bite newcomers:
 
@@ -41,11 +42,13 @@ Seven things that bite newcomers:
    lets one tile serve twelve yarn colours. Don't convert them to coloured SVGs.
 4. **After replacing any file in `public/products/`, `rm -rf .next`.** The image
    optimizer caches for 31 days and a browser hard reload will not clear it.
-5. **There are no prices and no sizes, on purpose.** The brand has never
-   published either, so `price`, `sizes` and `details.sizing` are optional and
-   unset: `Price.tsx` renders nothing and the size picker does not render at
-   all. Don't invent numbers to fill either gap — a dev assertion flags both.
-   See PROJECT.md open questions #1 and #2.
+5. **There are no prices, sizes or ratings, on purpose.** The brand has never
+   published any of them, so `price`, `sizes`, `details.sizing` and `rating`
+   are optional and unset: `Price.tsx` renders nothing and neither the size
+   picker nor the ratings line renders at all. Don't invent numbers to fill a
+   gap — a dev assertion flags all of them. More generally, don't write a
+   sentence the catalogue cannot back; see docs/VOICE.md. PROJECT.md open
+   questions #1 and #2.
 6. **Ask `src/content/source.ts` for data.** Components never import
    `src/content/data/` directly; that seam is what lets Phase 3 swap in a CMS
    without touching a component. `src/lib/yarn.ts` is the one documented

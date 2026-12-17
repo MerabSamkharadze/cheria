@@ -31,7 +31,7 @@ export type Yarn = {
 
 export const YARNS: Record<YarnId, Yarn> = {
   moss: { id: "moss", name: "ზეთისხილისფერი", hex: "#566324" },
-  marigold: { id: "marigold", name: "მზესუმზირის", hex: "#e3a11c" },
+  marigold: { id: "marigold", name: "მზესუმზირისფერი", hex: "#e3a11c" },
   rust: { id: "rust", name: "ჟანგისფერი", hex: "#a6412a" },
   wine: { id: "wine", name: "ღვინისფერი", hex: "#7c2a3c" },
   petrol: { id: "petrol", name: "ნავთისფერი", hex: "#2c6b74" },

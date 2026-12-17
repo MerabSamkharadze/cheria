@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ProsePage, Section } from "@/components/layout/ProsePage";
 
 export const metadata: Metadata = {
-  title: "მიწოდება და ვადები — ჩერია ფოტინე",
+  title: "მიწოდება და ვადები",
   description:
-    "ყველა ნივთი შეკვეთით იქსოვება. ვაგზავნით საქართველოში, ევროპასა და აშშ-ში.",
+    "ყოველი ნივთი შეკვეთით იქსოვება. ვაგზავნით საქართველოში, ევროპასა და აშშ-ში. შესაძენად მოგვწერეთ პირად შეტყობინებაში.",
 };
 
 /**
@@ -38,18 +38,19 @@ export default function ShippingPage() {
         </p>
       </Section>
 
-      <Section heading="როგორ შევუკვეთო">
+      {/* The brand's own pinned post carries exactly this title. */}
+      <Section heading="რა ეტაპებს გადის შეკვეთა თქვენამდე">
         <p>
-          ამ ეტაპზე შეკვეთა ინსტაგრამის პირად შეტყობინებაში მიიღება — მოგვწერეთ{" "}
+          შესაძენად მოგვწერეთ პირად შეტყობინებაში —{" "}
           <a
             href="https://www.instagram.com/cheria_fotine/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-bark underline underline-offset-4"
           >
-            @cheria_fotine
+            <span lang="en">@cheria_fotine</span>
           </a>
-          , მიუთითეთ ნივთი, ფერი და ზომა.
+          . მიუთითეთ ნივთი და ფერი, დანარჩენს ერთად დავაზუსტებთ.
         </p>
       </Section>
     </ProsePage>

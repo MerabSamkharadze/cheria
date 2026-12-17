@@ -86,7 +86,7 @@ export function MobileNav({
               rel="noopener noreferrer"
               className="bg-bark text-sand hover:bg-moss-deep flex items-center justify-center gap-2 px-5 py-3.5 text-[14.5px] font-medium transition-colors"
             >
-              შეკვეთა ინსტაგრამით <ArrowUpRight size={16} />
+              მოგვწერეთ პირად შეტყობინებაში <ArrowUpRight size={16} />
             </a>
           </div>
         </Dialog.Content>

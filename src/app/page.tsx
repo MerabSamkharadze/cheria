@@ -67,27 +67,30 @@ export default function Home() {
               2026
             </p>
 
+            {/* "ჩვენი სილამაზეები" is the brand's own pinned caption. It is
+                also the only two words on the page that could not have been
+                written for any other shop. */}
             <h1 className="max-w-[11ch] text-[clamp(42px,7.4vw,104px)] leading-[0.94] font-extrabold tracking-[-0.035em]">
-              ყოველი მარყუჟი ხელითაა
+              ჩვენი სილამაზეები
             </h1>
 
             <p className="text-bark-70 mt-6 max-w-[42ch] text-[16.5px] leading-relaxed">
-              ნაქსოვი ბალაკლავები, ქუდები და ხელთათმნები — დამზადებულია თბილისში, შეკვეთით,
-              თქვენს ფერში.
+              ყოველი მარყუჟი ხელითაა — ბალაკლავები, ქუდები და ხელთათმნები, თქვენს ფერში,
+              მოქსოვილი თბილისში.
             </p>
 
             <Link
               href="/shop"
               className="bg-bark text-sand hover:bg-moss-deep mt-8 inline-flex items-center gap-2 px-8 py-4 text-[14.5px] font-medium transition-colors"
             >
-              კოლექციის ნახვა <ArrowRight size={16} />
+              ნახეთ ყველა <ArrowRight size={16} />
             </Link>
           </div>
 
           <div className="relative pb-[72px]">
             <PastedPhoto
               src="/products/sunflower-set/1.jpg"
-              alt="მოდელი ჩერიას მზესუმზირის ნაკრებში — ქუდი, შარფი და ხელთათმნები"
+              alt="მოდელი მზესუმზირის სამეულში — ქუდი, შარფი და ხელთათმნები"
               sizes="(max-width: 1024px) 92vw, 46vw"
               priority
               className="ml-auto w-[74%]"
@@ -149,7 +152,7 @@ export default function Home() {
             href="/collections"
             className="text-bark-45 hover:text-bark text-[13px] transition-colors"
           >
-            კოლექციები →
+            ყველა კოლექცია →
           </Link>
         </div>
 
@@ -213,8 +216,8 @@ export default function Home() {
                 ორი ზუსტად ერთნაირი არ არსებობს
               </h2>
               <p className="text-paper/80 mt-6 max-w-[48ch] text-[15.5px] leading-relaxed">
-                ჩვენ არ გვაქვს საწყობი. ყოველი შეკვეთა ცალკე იქსოვება თქვენთვის არჩეულ ფერში —
-                ამიტომაც გვჭირდება რამდენიმე დღე.
+                ჩვენ არ გვაქვს საწყობი. ყოველი ნივთი თავიდან იქსოვება — იმ ფერში, რომელსაც
+                თქვენ აირჩევთ. სწორედ ამიტომ არ ჰგავს ორი ერთმანეთს.
               </p>
             </div>
 

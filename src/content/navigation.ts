@@ -43,7 +43,8 @@ export function getMenuColumns(): MenuColumn[] {
       links: [
         { label: "ყველა ნივთი", href: "/shop" },
         { label: "ახალი", href: "/shop?sort=new" },
-        { label: "მარაგშია", href: "/shop?avail=ready" },
+        // No "მარაგშია" row: everything is made to order, so /shop?avail=ready
+        // was a link to an empty grid. It comes back with real stock.
         { label: "კოლექციები", href: "/collections" },
         { label: "საჩუქრები", href: "/collections/gifts" },
       ],

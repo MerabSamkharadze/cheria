@@ -52,7 +52,7 @@ export function Header() {
                         alt: promoProduct.images[0].alt,
                         eyebrow: "ᲖᲐᲛᲗᲠᲘᲡ ᲙᲝᲚᲔᲥᲪᲘᲐ 2026",
                         title: "ვარსკვლავი და მზესუმზირა",
-                        cta: "ნახეთ",
+                        cta: "ნახეთ ყველა",
                       }
                     : undefined
                 }
@@ -85,7 +85,7 @@ export function Header() {
             rel="noopener noreferrer"
             className="border-bark hover:bg-linen focus-visible:outline-marigold hidden items-center gap-1.5 border px-4 py-2 text-[13.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 lg:inline-flex"
           >
-            შეკვეთა DM-ით <ArrowUpRight size={14} />
+            მოგვწერეთ <ArrowUpRight size={14} />
           </a>
           <MobileNav categories={categories} collections={collections} />
         </div>

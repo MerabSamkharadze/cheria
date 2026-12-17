@@ -12,8 +12,15 @@ import type { Availability } from "@/content/types";
  * This matters more than it looks: with prices absent, this line is the only
  * commercial information on a card. PROJECT.md treats made-to-order as a
  * first-class state, not an error state — hence marigold, not grey.
+ *
+ * Exported, because the claim above was false until it was: the filter facet
+ * and the disabled buy button each re-typed these same three words, so a
+ * rewrite here changed one of three places. Read them, do not retype them.
  */
-const COPY: Record<Availability, { dot: string; short: string; long: string }> = {
+export const AVAILABILITY_COPY: Record<
+  Availability,
+  { dot: string; short: string; long: string }
+> = {
   ready: {
     dot: "bg-moss",
     short: "მარაგშია",
@@ -42,7 +49,7 @@ export function AvailabilityDot({
   variant?: "card" | "detail";
   className?: string;
 }) {
-  const copy = COPY[availability];
+  const copy = AVAILABILITY_COPY[availability];
   const detail = variant === "detail";
   // A lead time only means something while the piece is still being made.
   const suffix = availability === "made-to-order" && leadTime ? ` — ${leadTime}` : "";

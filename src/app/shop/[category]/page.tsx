@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[category]">
   const category = getCategory((await params).category);
   if (!category) return {};
   return {
-    title: `${category.name} — ჩერია ფოტინე`,
+    title: category.name,
     description: category.intro,
   };
 }

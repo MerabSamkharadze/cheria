@@ -67,12 +67,6 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
   }
-  /* Georgian Mkhedruli is unicameral and Unicode defines no uppercase
-     mapping, so text-transform is unreliable across engines. Mtavruli is
-     authored literally in the content; uppercase is for Latin only. */
-  :lang(ka) .u-caps {
-    text-transform: none;
-  }
 }
 
 /* ══════════════════════════════════════════════════════════════════════

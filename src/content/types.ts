@@ -119,6 +119,14 @@ export type Product = {
   badge?: Text;
   /** ISO date the piece entered the catalogue — the basis for `sort=new`. */
   addedAt: string;
+  /**
+   * OPTIONAL and currently absent everywhere, for the third time and the same
+   * reason as `price` and `sizes`: the five scores that used to sit here were
+   * ours, not the brand's. DESIGN.md already called them placeholders. Star
+   * ratings are the one piece of copy a shopper is entitled to read as
+   * literally true, so an invented one is worse than none. A dev assertion in
+   * source.ts fails if one appears.
+   */
   rating?: { score: number; count: number };
   details: { materials: Text; care: Text[]; sizing?: Text; shipping: Text };
 };

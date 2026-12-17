@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProsePage, Section } from "@/components/layout/ProsePage";
 
 export const metadata: Metadata = {
-  title: "მოვლა და რეცხვა — ჩერია ფოტინე",
+  title: "მოვლა და რეცხვა",
   description:
     "ხელნაკეთი ნაქსოვის მოვლა: ხელით რეცხვა ცივ წყალში, ბრტყლად გაშრობა, აპლიკაციის დაცვა.",
 };

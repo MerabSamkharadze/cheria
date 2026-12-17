@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Check, Minus, Plus, Share2, Star } from "lucide-react";
+import { Check, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { AvailabilityDot } from "./AvailabilityDot";
+import { AVAILABILITY_COPY, AvailabilityDot } from "./AvailabilityDot";
 import { Badge } from "./Badge";
 import { Price } from "./Price";
 import { YARNS } from "@/lib/yarn";
@@ -78,23 +78,6 @@ export function ProductDetail({ product }: { product: Product }) {
         </h1>
 
         <Price price={product.price} compareAt={product.compareAt} size="lg" className="mt-3" />
-
-        {product.rating ? (
-          <p className="text-bark-70 mt-2.5 flex items-center gap-2 text-[13.5px]">
-            <span className="tabular-nums">{product.rating.score}</span>
-            <span className="flex gap-0.5 text-[#C9972B]">
-              {Array.from({ length: 5 }, (_, i) => (
-                <Star
-                  key={i}
-                  size={13}
-                  fill={i < Math.round(product.rating!.score) ? "currentColor" : "none"}
-                  strokeWidth={1.5}
-                />
-              ))}
-            </span>
-            <span className="text-bark-45">{product.rating.count} შეფასება</span>
-          </p>
-        ) : null}
 
         <p className="text-bark-70 mt-4 max-w-[52ch] text-[15.5px] leading-relaxed">
           {product.blurb}
@@ -209,10 +192,10 @@ export function ProductDetail({ product }: { product: Product }) {
               )}
             >
               {soldOut
-                ? "დროებით არ არის"
+                ? AVAILABILITY_COPY["sold-out"].short
                 : added
                   ? "დაემატა ✓"
-                  : !size
+                  : !sizeChosen
                     ? "აირჩიეთ ზომა"
                     : product.price !== undefined
                       ? `კალათაში დამატება · ${product.price * qty} ₾`
@@ -220,15 +203,13 @@ export function ProductDetail({ product }: { product: Product }) {
             </button>
           </div>
 
+          {/* One line, because one claim is all the catalogue can back.
+              "გაცვლა 14 დღეში" was never told to us by the brand, and the
+              share item had no handler — both gone on the same grounds as the
+              prices and the sizes. */}
           <ul className="text-bark-45 mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px]">
             <li className="flex items-center gap-1.5">
-              <Check size={13} /> ვაგზავნით მსოფლიოში
-            </li>
-            <li className="flex items-center gap-1.5">
-              <Check size={13} /> გაცვლა 14 დღეში
-            </li>
-            <li className="flex items-center gap-1.5">
-              <Share2 size={13} /> გაზიარება
+              <Check size={13} /> ვაგზავნით საქართველოში, ევროპასა და აშშ-ში
             </li>
           </ul>
         </div>

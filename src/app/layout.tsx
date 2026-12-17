@@ -4,10 +4,37 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
+/**
+ * The whole point of this site, per PROJECT.md, is to be the place a person
+ * lands after a reel — so the shared link has to carry its own words. Until
+ * this, every page shipped the root title and there was no openGraph at all.
+ *
+ * `metadataBase` reads an env var rather than hardcoding a host: nobody has
+ * told us the production domain, and inventing one would put a wrong absolute
+ * URL into every share card. The localhost fallback keeps dev and `pnpm build`
+ * warning-free; set NEXT_PUBLIC_SITE_URL at deploy and nothing else changes.
+ */
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+const DESCRIPTION =
+  "ხელით ნაქსოვი ბალაკლავები, ქუდები, ხელთათმნები და ჩანთები. ყოველი ნივთი შეკვეთით იქსოვება — თქვენს ფერში. დამზადებულია საქართველოში.";
+
 export const metadata: Metadata = {
-  title: "ჩერია ფოტინე — ხელნაკეთი ნაქსოვი",
-  description:
-    "ხელით ნაქსოვი ბალაკლავები, ქუდები, ხელთათმნები და ჩანთები. დამზადებულია საქართველოში, შეკვეთით, თქვენს ფერში.",
+  metadataBase: new URL(SITE_URL),
+  // Pages set a bare title; the brand name is appended here instead of being
+  // retyped at seven call sites.
+  title: {
+    default: "ჩერია ფოტინე — ხელნაკეთი ნაქსოვი",
+    template: "%s — ჩერია ფოტინე",
+  },
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "ka_GE",
+    siteName: "ჩერია ფოტინე",
+    title: "ჩერია ფოტინე — ხელნაკეთი ნაქსოვი",
+    description: DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {

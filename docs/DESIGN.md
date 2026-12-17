@@ -79,7 +79,9 @@ re-derive them from memory; they contradict common assumptions.
    disable it for Georgian, WebKit applies it. Write `ᲛᲗᲐᲕᲐᲠᲘ`, never
    `text-transform` on `მთავარი`. The Mkhedruli→Mtavruli offset is `+0x0BC0`
    if you need to convert a string. `text-transform: uppercase` is for
-   `:lang(en)` only; `globals.css` neutralises `.u-caps` under `:lang(ka)`.
+   `:lang(en)` only. (`globals.css` used to carry a `:lang(ka) .u-caps` guard;
+   `.u-caps` was never defined anywhere, so the rule neutralised a transform
+   that was never applied and has been deleted.)
 
 4. **`@fontsource/firago` ships the Latin subset only** — its `package.json`
    declares `"subsets": ["latin"]`. The files in `public/fonts/` were built from
@@ -274,7 +276,7 @@ design forbids. Every borrowing was re-expressed rather than copied:
 | page dims behind the open menu | `bg-bark/35`, no blur, **z-index below the header** so the header stays bright |
 | muted pill badge | rectangular `bg-sand/90` chip — pills stay reserved for filters and swatches |
 | "See why →" pill button | 0-radius `bg-moss text-sand` + `ArrowRight` |
-| star rating + superscript cents | nothing: there are no prices, and ratings are placeholders |
+| star rating + superscript cents | nothing: there are no prices, and the placeholder ratings have since been deleted outright — see [VOICE.md](./VOICE.md) |
 | dark footer + oversized wordmark | see below |
 | availability counts on filters | kept — server-computed, genuinely useful |
 

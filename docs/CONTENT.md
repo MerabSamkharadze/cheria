@@ -5,9 +5,12 @@
 `src/content/data/products.ts` holds the products; components reach them
 through `src/content/source.ts` and never import the data file directly.
 Each has `slug`, `name`, `categoryId`, `motifIds[]`, `collectionIds[]`,
-`blurb`, optional `price` / `compareAt`, `colorways`, `colorShots`, `sizes`,
-`images`, `availability`, `leadTime`, `badge`, `addedAt`, `rating` and a
-`details` block (`materials` / `care[]` / `sizing` / `shipping`).
+`blurb`, `colorways`, `colorShots`, `images`, `availability`, `leadTime`,
+`badge`, `addedAt` and a `details` block (`materials` / `care[]` / `shipping`),
+plus the four optional fields that are **unset on every product on purpose** —
+`price`, `compareAt`, `sizes` / `details.sizing`, and `rating`. Each has a dev
+assertion in `source.ts` that fires if one reappears. See
+[VOICE.md](./VOICE.md) on why.
 
 | slug | name | categoryId | motifIds | photos | colourways |
 |---|---|---|---|---|---|
@@ -16,8 +19,8 @@ Each has `slug`, `name`, `categoryId`, `motifIds[]`, `collectionIds[]`,
 | `sunflower-set` | მზესუმზირის ნაკრები | `sets` | sunflower, granny-square | 5 | moss, marigold |
 | `star-hat` | ვარსკვლავიანი ქუდი | `hats` | star, sunflower, granny-square | 5 | moss, marigold, wine, petrol |
 | `starfish-set` | ზღვის ვარსკვლავის ნაკრები | `summer` | starfish | 5 | ecru, rust |
-| `flower-bag` | ყვავილის ჩანთა | `bags` | lily | 5 | bubblegum, violet |
-| `star-gloves` | ვარსკვლავის ხელთათმნები | `gloves` | star | 4 | moss, petrol, wine, rust |
+| `flower-bag` | ლილიის ჩანთა | `bags` | lily | 5 | bubblegum, violet |
+| `star-gloves` | ვარსკვლავიანი ხელთათმნები | `gloves` | star | 4 | moss, petrol, wine, rust |
 | `granny-cardigan` | გრანი-კვადრატების ჟაკეტი | `knitwear` | granny-square | 4 | rust, moss, ecru |
 
 `starfish-set` is a set of summer pieces and a product has exactly one
@@ -28,7 +31,9 @@ and the set still reaches `/collections/starfish` through `motifIds`.
 > market-rate estimate, and the brand has never published a price — see open
 > question #1 in [PROJECT.md](./PROJECT.md). `price` is optional and absent,
 > and `Price.tsx` renders **nothing** when it is missing. Size charts are
-> still assumptions too.
+> still assumptions too, and so were the star ratings that used to sit on five
+> products: a rating cannot arrive as brand data at all, only out of a review
+> system no roadmap phase owns.
 
 ### Re-enabling prices
 

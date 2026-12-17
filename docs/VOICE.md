@@ -1,0 +1,125 @@
+# Voice — how this site is allowed to talk
+
+Every Georgian string on the site is written to sound like one person:
+**ფოტინე ჩილაჩავა**, who writes the captions on
+[@cheria_fotine](https://www.instagram.com/cheria_fotine/).
+
+This document exists because the copy was rewritten once already from a blank
+page, and the next person to add a product should not have to re-derive the
+voice by scrolling Instagram. It is the counterpart to [DESIGN.md](./DESIGN.md):
+that one says what the page may look like, this one says what it may say.
+
+## Where the voice comes from
+
+Two sources, both real. Nothing here was invented to sound good.
+
+1. [`research/ჩერია ფოტინეს დოსიე.html`](./research/) — the Instagram dossier
+   already in the repo. It supplies the product vocabulary, the motif names and
+   the observation that a caption is **1–8 words and an emoji, never more**.
+2. The live feed, read on 2026-12-17. Fourteen captions were transcribed
+   verbatim; they are the table below and they are the whole basis of the
+   rewrite.
+
+## The fourteen captions
+
+Quoted exactly, emoji included, so that later edits can check themselves
+against the source rather than against a paraphrase.
+
+| Caption | Where |
+|---|---|
+| „ჩვენი სილამაზეები🤗💗" | pinned post |
+| „რა ეტაპებს გადის შეკვეთა თქვენამდე🤗🎀💌" | pinned post |
+| „შესაძენად მოგვწერეთ პირად შეტყობინებაში🤩" | the standing CTA |
+| „მოგვწერეთ პირადში🤩" | its short form |
+| „ულამაზესობა💚" | a still |
+| „სიღუნღულავეები🤩" | a coinage, no dictionary entry |
+| „მხოლოდ დღეს!🌟" | the discount rubric |
+| „ესეც მზესუმზირის სამეული🌻" | a set |
+| „ახალი მზესუმზირა🤩🌻" | a new piece |
+| „ახალი ტუტორიალი🤗მაღაზიის გვერდი @feradistore" | the yarn-shop collaboration |
+| „გადმოდი ჩვენს გვერდზე და ნახეთ რა პინტერესტული ნივთები გვაქვს🤩🌻" | an invitation |
+| „ულამაზესიიი ჩანთები ჩერიააზეეე🤩🤩" | note the stretched vowels |
+| „ყველაზე ლრიგინალური საცურაო კოსტუმი მხოლოდ ჩერიაზე🤩⭐️" | typo and all |
+| „🤩🤩" | a caption that is only emoji |
+
+Bio, also verbatim: `🧶 ხელნაკეთი ნაქსოვი ჩანთები, ტანსაცმელი და აქსესუარები ·
+📦 შეკვეთები DM-ში · 🇬🇪 დამზადებულია საქართველოში`. The profile name is
+**ჩერია ✨**, not „ჩერია ფოტინე" — she says **ჩერიაზე**, treating the brand as
+a place you go.
+
+## What carries over, and what does not
+
+The register of a caption is not the register of a product page. A caption is
+read once, scrolling, from someone whose face is on screen; a catalogue page is
+read by someone deciding whether to spend money with a stranger. So the voice
+transfers, the typography of the voice does not.
+
+**Carried over**
+
+| Device | Her | Ours |
+|---|---|---|
+| first person plural | „ჩვენი სილამაზეები", „მოგვწერეთ" | every page. Never „მე", never the impersonal passive where an active verb fits |
+| `უ-…-ესი` superlatives | „ულამაზესობა" | editorial slots only — a hero, a collection intro. Never in materials or care |
+| the brand as a place | „მხოლოდ ჩერიაზე" | kept available; used sparingly |
+| presenting a piece | „ესეც მზესუმზირის სამეული" | „ესეც მოგეწონებათ" on the related-products row |
+| set counting | „ორეული, სამეული, ოთხეული" | the `sets` category, the two set products, their badges |
+| motif as adjective | „ვარსკვლავიანი", „მზესუმზირიანი" | product names: ვარსკვლავიანი ბალაკლავა, ვარსკვლავიანი ხელთათმნები |
+| her own product names | „ლილიის ჩანთა" | the product is named that, not „ყვავილის ჩანთა" |
+| invitation | „გადმოდი … და ნახეთ" | 404, `/shop` intro |
+| the order line | „შესაძენად მოგვწერეთ პირად შეტყობინებაში" | **the only** wording for the order channel, site-wide |
+
+**Not carried over**
+
+- **Emoji.** Decided deliberately. The design system has no shadows, no corner
+  radius and hand-authored Mtavruli capitals; an emoji in a heading reads as a
+  different document. Her warmth has to survive in the words alone, and it does.
+- **Stretched vowels** („ულამაზესიიი", „ჩერიააზეეე") and typos. Caption
+  texture, not page texture.
+- **„მხოლოდ დღეს!"** and other urgency, until there is a real offer behind it.
+- **Latin inside a Georgian sentence.** „შეკვეთა DM-ით" became „მოგვწერეთ".
+  Where a Latin run is genuinely a name — `Instagram`, `@cheria_fotine` — it is
+  wrapped in `lang="en"` so a screen reader does not read it with Georgian
+  phonetics.
+
+## The rule that outranks the voice
+
+**Do not write a sentence the catalogue cannot back.**
+
+This is not a style preference; it is why the rewrite happened. The site had
+accumulated five claims nobody had authorised: invented star ratings on five
+products, a 14-day exchange window, a share button with no handler, a size
+promise left behind after the sizes were deleted, and an in-stock filter that
+no product could ever satisfy. Each was individually small and together they
+made the page a different kind of document.
+
+So: no price, no measurement, no delivery cost, no courier, no exchange
+window, no rating, no testimonial, no hours-per-piece — until the brand says
+so. `src/content/source.ts` enforces the first three with dev assertions that
+print a `[content]` block on `pnpm dev`. The rest is on you.
+
+Where a fact is genuinely known, say it plainly and say it the same way
+everywhere. Shipping is **„ვაგზავნით საქართველოში, ევროპასა და აშშ-ში"** in
+all eight products, on `/shipping` and on the product page — it used to be
+three different sentences, one of which promised the whole world.
+
+## Practical notes
+
+- **Availability copy lives once**, in `AVAILABILITY_COPY` in
+  `src/components/commerce/AvailabilityDot.tsx`, and is read by the filter
+  facet and the buy button. It used to be retyped in three files, so a rewrite
+  changed one of them. Read it, never retype it.
+- **Mtavruli is authored literally** (`ᲛᲐᲦᲐᲖᲘᲐ`) — see DESIGN.md. For
+  categories and collections a dev assertion checks `nameCaps === toMtavruli(name)`,
+  so a renamed `name` must have its `nameCaps` changed in the same edit. The
+  ~30 Mtavruli literals inside components are **not** checked by anything;
+  change them with care.
+- **`alt` text is copy.** It is the only sentence a screen reader and a search
+  engine get in place of the photograph. Describe the piece and its colour, not
+  the composition: „ვარდისფერი ლილიის ჩანთა მხარზე", not „ფოტო 1".
+- **Page titles carry no brand suffix.** `layout.tsx` appends
+  `— ჩერია ფოტინე` through `title.template`; a page sets a bare title.
+
+---
+
+See also: [PROJECT.md](./PROJECT.md) for why the site exists and what the brand
+has never published, [CONTENT.md](./CONTENT.md) for how to add a product.

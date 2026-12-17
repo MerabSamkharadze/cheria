@@ -1,5 +1,6 @@
 import { Motif } from "@/components/texture/Motif";
 import { ProductGrid } from "@/components/commerce/ProductGrid";
+import { AVAILABILITY_COPY } from "@/components/commerce/AvailabilityDot";
 import { YARNS } from "@/lib/yarn";
 import { CATEGORIES } from "@/content/data/categories";
 import { COLLECTIONS } from "@/content/data/collections";
@@ -10,14 +11,8 @@ import {
   parseProductQuery,
   type ProductQuery,
 } from "@/content/query";
-import type { Product } from "@/content/types";
+import type { Availability, Product } from "@/content/types";
 import { FilterControls, type Facet, type FacetKey } from "./FilterControls";
-
-const AVAIL_LABELS = {
-  ready: "მარაგშია",
-  "made-to-order": "მზადდება შეკვეთით",
-  "sold-out": "დროებით არ არის",
-} as const;
 
 /** Filters over three products are theatre, and the bar costs vertical space. */
 export const FILTER_THRESHOLD = 5;
@@ -31,9 +26,9 @@ function buildFacets(
       key: "avail",
       caps: "ᲮᲔᲚᲛᲘᲡᲐᲬᲕᲓᲝᲛᲝᲑᲐ",
       kind: "check",
-      options: (Object.keys(AVAIL_LABELS) as (keyof typeof AVAIL_LABELS)[]).map((id) => ({
+      options: (Object.keys(AVAILABILITY_COPY) as Availability[]).map((id) => ({
         id,
-        label: AVAIL_LABELS[id],
+        label: AVAILABILITY_COPY[id].short,
         count: counts.avail[id] ?? 0,
       })),
     },
@@ -73,11 +68,14 @@ function buildFacets(
       })),
     },
   };
-  // Hide a facet nothing in this set can satisfy.
+  // Hide a facet nothing in this set can satisfy — and one that everything
+  // satisfies equally. A group with a single live option cannot narrow
+  // anything, which is exactly what ხელმისაწვდომობა is while every piece is
+  // made to order. It returns on its own the day a second state exists.
   return keys
     .map((k) => all[k])
     .map((f) => ({ ...f, options: f.options.filter((o) => o.count > 0 || f.kind === "swatch") }))
-    .filter((f) => f.options.some((o) => o.count > 0));
+    .filter((f) => f.options.filter((o) => o.count > 0).length >= 2);
 }
 
 /**
@@ -138,9 +136,9 @@ export function Results({
         ) : (
           <div className="border-rule bg-linen border px-6 py-12 text-center">
             <Motif id="daisy" size={28} className="text-bark-45 mx-auto mb-3" />
-            <p className="text-[16px] font-medium">ამ ფილტრით ვერაფერი მოიძებნა</p>
+            <p className="text-[16px] font-medium">ამ ფილტრით ვერაფერი ვიპოვეთ</p>
             <p className="text-bark-70 mt-2 text-[14.5px]">
-              სცადეთ ფილტრის გასუფთავება ან სხვა ფერი.
+              სცადეთ სხვა ფერი, ან გაასუფთავეთ ფილტრი და ნახეთ ყველა.
             </p>
           </div>
         )}

@@ -6,9 +6,9 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { countByCategory, getCategories, getProducts } from "@/content/source";
 
 export const metadata: Metadata = {
-  title: "მაღაზია — ჩერია ფოტინე",
+  title: "მაღაზია",
   description:
-    "ხელით ნაქსოვი ბალაკლავები, ქუდები, ხელთათმნები, შარფები და ჩანთები. ყველა ნივთი შეკვეთით იქსოვება, თქვენს ფერში.",
+    "ხელით ნაქსოვი ბალაკლავები, ქუდები, ხელთათმნები, შარფები და ჩანთები. ყოველი ნივთი შეკვეთით იქსოვება — თქვენს ფერში.",
 };
 
 const FACETS = ["avail", "color", "motif", "cat"] as const;
@@ -28,7 +28,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
           </h1>
           <p className="text-bark-70 mt-4 max-w-[54ch] text-[15.5px] leading-relaxed">
             ყველაფერი ხელით იქსოვება — ბალაკლავიდან ჩანთამდე. აირჩიეთ კატეგორია, ან
-            დაათვალიერეთ მთლიანი კატალოგი ქვემოთ.
+            გადმოდით ქვემოთ და ნახეთ მთლიანი კატალოგი.
           </p>
         </div>
       </section>

@@ -15,8 +15,7 @@ import type { Availability, CategoryId, MotifId, Product, YarnId } from "./types
  */
 export const SORTS = {
   recommended: "რეკომენდებული",
-  new: "ჯერ ახალი",
-  "in-stock": "ჯერ მარაგშია",
+  new: "ახალი",
   alpha: "ანბანურად",
 } as const;
 
@@ -65,12 +64,6 @@ export function parseProductQuery(raw: RawParams): ProductQuery {
   };
 }
 
-const AVAIL_RANK: Record<Availability, number> = {
-  ready: 0,
-  "made-to-order": 1,
-  "sold-out": 2,
-};
-
 /** Mkhedruli sits in codepoint order already, but an explicit collator says so. */
 const collator = new Intl.Collator("ka");
 
@@ -91,8 +84,6 @@ export function applyProductQuery(products: Product[], q: ProductQuery): Product
   switch (q.sort) {
     case "new":
       return out.sort((a, b) => b.addedAt.localeCompare(a.addedAt));
-    case "in-stock":
-      return out.sort((a, b) => AVAIL_RANK[a.availability] - AVAIL_RANK[b.availability]);
     case "alpha":
       return out.sort((a, b) => collator.compare(a.name, b.name));
     default:
