@@ -12,13 +12,20 @@ import type { MotifId } from "./types";
  * from the mega-menu, the drawer, the footer and the home statement band —
  * not from PRIMARY_NAV, which is a shopping nav and already five items long.
  */
-export type NavItem = { label: string; href: string; mega?: true };
+export type NavItem = {
+  label: string;
+  href: string;
+  mega?: true;
+  /** A marigold dot before the label — the badge colour, for the one item
+   *  that is an invitation rather than a place. */
+  highlight?: true;
+};
 
 export const PRIMARY_NAV: NavItem[] = [
   { label: "მაღაზია", href: "/shop", mega: true },
   { label: "კოლექციები", href: "/collections" },
   { label: "ბალაკლავები", href: "/shop/balaclavas" },
-  { label: "ახალი", href: "/shop?sort=new" },
+  { label: "ახალი", href: "/shop?sort=new", highlight: true },
   { label: "საჩუქრები", href: "/collections/gifts" },
 ];
 

@@ -37,8 +37,14 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Moss, not sand: the first thing on every page is now the header's moss
+ * utility strip, and on iOS the status bar takes this colour — a sand bar
+ * sitting on a moss one reads as a seam. Still a single light theme; this is
+ * a band, not a mode (DESIGN.md, "The dark footer is a section, not a theme").
+ */
 export const viewport: Viewport = {
-  themeColor: "#f4f1e6",
+  themeColor: "#566324",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

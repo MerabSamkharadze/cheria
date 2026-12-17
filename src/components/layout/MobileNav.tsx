@@ -6,6 +6,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Motif } from "@/components/texture/Motif";
 import type { MotifId } from "@/content/types";
+import { BrandMark, Wordmark } from "./BrandMark";
 
 type Row = { label: string; href: string; count: number; motif?: MotifId };
 
@@ -39,21 +40,30 @@ export function MobileNav({
         <button
           type="button"
           aria-label="მენიუ"
-          className="hover-ink focus-visible:outline-marigold grid size-9 cursor-pointer place-items-center focus-visible:outline-2 lg:hidden [--ink-color:var(--color-linen)]"
+          className="hover-ink focus-visible:outline-marigold -mr-2.5 grid size-10 cursor-pointer place-items-center focus-visible:outline-2 lg:hidden [--ink-color:var(--color-linen)]"
         >
-          <Menu size={19} strokeWidth={1.6} />
+          <Menu size={20} strokeWidth={1.6} />
         </button>
       </Dialog.Trigger>
 
       <Dialog.Portal>
         <Dialog.Overlay className="bg-bark/35 fixed inset-0 z-[60]" />
+        {/* Paper, not sand: DESIGN.md's raised-surface tone, the same ground
+            as the sticky bar this drawer slides out from. */}
         <Dialog.Content
           aria-describedby={undefined}
-          className="border-rule bg-sand fixed inset-y-0 right-0 z-[61] flex w-[min(92vw,420px)] flex-col border-l"
+          className="border-rule bg-paper fixed inset-y-0 right-0 z-[61] flex w-[min(92vw,420px)] flex-col border-l"
         >
-          <div className="border-rule flex h-[60px] shrink-0 items-center justify-between border-b px-5">
-            {/* Matches the header lockup — short form. See Header.tsx. */}
-            <Dialog.Title className="text-[16px] font-bold tracking-[-0.01em]">ჩერია</Dialog.Title>
+          <div className="border-rule flex h-(--header-h) shrink-0 items-center justify-between border-b px-5">
+            {/* The header lockup itself, so the drawer's title row lines up
+                with the bar it replaced — same height, same daisy, same
+                capitals. See BrandMark.tsx. */}
+            <div className="flex items-center gap-2.5">
+              <BrandMark className="size-7" />
+              <Dialog.Title asChild>
+                <Wordmark />
+              </Dialog.Title>
+            </div>
             <Dialog.Close asChild>
               <button
                 type="button"
@@ -87,11 +97,13 @@ export function MobileNav({
           </div>
 
           <div className="border-rule shrink-0 border-t p-5">
+            {/* Moss, like the bar's own CTA: one colour for the one order
+                channel, wherever it appears. */}
             <a
               href="https://www.instagram.com/cheria_fotine/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover-ink bg-bark text-sand flex items-center justify-center gap-2 px-5 py-3.5 text-[14.5px] font-medium"
+              className="hover-ink bg-moss text-sand flex items-center justify-center gap-2 px-5 py-3.5 text-[14.5px] font-medium"
             >
               მოგვწერეთ პირად შეტყობინებაში <ArrowUpRight size={16} className="nudge-ne" />
             </a>

@@ -85,6 +85,19 @@
   padding-inline: clamp(16px, 4vw, 48px);
 }
 
+/* The sticky bar's height. Read by the bar itself, by the nav items that
+   fill it so the active rule lands on its bottom edge, and by the drawer's
+   title row so the drawer opens flush with the bar it came from. One number,
+   three places — the mega-menu dim used to hard-code it and drifted. */
+:root {
+  --header-h: 60px;
+}
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 64px;
+  }
+}
+
 /* ══════════════════════════════════════════════════════════════════════
    KNIT TEXTURE SYSTEM
 

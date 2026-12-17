@@ -1,3 +1,5 @@
+import { cn } from "@/lib/cn";
+
 /**
  * The brand mark: the six-petal daisy from src/components/texture/Motif.tsx —
  * one of the crochet motifs the brand actually makes.
@@ -7,8 +9,8 @@
  * tab, the home screen and the header read as one brand instead of three
  * symbols. The icons invert it — sand petals on a full-bleed moss tile —
  * because a sand tile disappears into a light browser tab strip. Here the
- * header is already sand, so the petals carry the moss and no tile is needed:
- * a 24px dark square beside the wordmark reads as a missing image.
+ * header is already paper, so the petals carry the moss and no tile is needed:
+ * a 28px dark square beside the wordmark reads as a missing image.
  *
  * It replaces a hand-drawn yarn-ball-and-hook, which scripts/make-icons.mjs
  * had already rejected for the icons — at small sizes the hook degrades into a
@@ -30,5 +32,35 @@ export function BrandMark({ className }: { className?: string }) {
       </g>
       <circle cx="50" cy="50" r="11" className="fill-marigold" />
     </svg>
+  );
+}
+
+/**
+ * The wordmark that sits beside the daisy — in the header and, through
+ * Radix's `asChild`, as the drawer's title, so the two lockups cannot drift.
+ *
+ * Short form on purpose: she says „ჩერიაზე", and the profile name is „ჩერია ✨".
+ * The full „ჩერია ფოტინე" is reserved for the slots that are a credit rather
+ * than a greeting — the footer copyright line, `title.template`,
+ * `openGraph.siteName`. See VOICE.md; do not "complete" it here.
+ *
+ * Set as Mtavruli in the display face so it reads as a logotype rather than
+ * as the first word of the nav. Written literally (`ᲩᲔᲠᲘᲐ`) because Unicode
+ * has no uppercase mapping for Mkhedruli — DESIGN.md — and it must stay in
+ * `--font-display`: FiraGO has zero Mtavruli glyphs, so anything else is a
+ * silent fallback. 75% width rather than the hero's 62.5%: five letters at
+ * 21px want to be read, not to span a column.
+ */
+export function Wordmark({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      className={cn(
+        "font-display text-bark text-[21px] leading-none font-extrabold tracking-[0.06em] [font-stretch:75%]",
+        className,
+      )}
+      {...props}
+    >
+      ᲩᲔᲠᲘᲐ
+    </span>
   );
 }

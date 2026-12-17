@@ -9,9 +9,10 @@ import { usePathname, useSearchParams } from "next/navigation";
  * had an active item, drew two rules at two heights and put the lower one
  * 8px off the header's bottom hairline, reading as a doubled border.
  *
- * `bottom-0` means the bottom of the item's own `pb-[9px]` box, i.e. 9px under
- * the text and ~15px clear of the hairline. `inset-x-0` matches the label
- * exactly, since the item is sized by its text.
+ * Every nav item now fills the bar's height (`--header-h`), so `bottom-0` is
+ * the bar's own bottom edge and the rule sits directly on the hairline, like
+ * a tab. `inset-x-0` matches the label exactly, since the item is sized by
+ * its text. `hover-rule` draws at the same place via `--rule-offset: 0px`.
  */
 export const NAV_RULE = "bg-moss absolute inset-x-0 bottom-0 h-[2px]";
 

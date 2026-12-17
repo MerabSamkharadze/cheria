@@ -7,7 +7,9 @@ Tailwind v4 reads tokens from `@theme`.
 
 One theme. No dark mode: all five references are single-theme, and the warm
 paper palette collapses when inverted. `color-scheme: light` is declared and
-`<meta name="theme-color">` is set in `layout.tsx`.
+`<meta name="theme-color">` is set in `layout.tsx` — to **moss**, the header's
+utility strip, so an iOS status bar continues the strip instead of sitting on
+it as a sand-coloured seam. A band, not a mode.
 
 ```
 ground      --color-sand       #F4F1E6   page background
@@ -120,7 +122,19 @@ label       12px / 1.4 / +0.08em
 - **No `box-shadow`.** Separation comes from background tone (`--color-linen`
   panels) and hairlines (`--color-rule`).
 - Product images are `--aspect-product: 4 / 5`.
-- Sticky header, 60px tall, `border-b border-rule bg-sand`.
+- **The header is two bars.** A moss utility strip (`bg-moss text-sand`,
+  ~36px, scrolls away with the page) carrying only the shipping sentence and
+  the hero's own „ყველაფერს ხელით ვქსოვთ, აქვე თბილისში" — the one place a
+  solid accent is used as a field above the fold. Under it the sticky bar on
+  `bg-paper` (the raised-surface tone, so the mega-menu panel hanging from it
+  reads as the same surface), `--header-h` tall (60px, 64px from `lg`),
+  closed by `border-b border-rule`. At `lg` it is a `1fr auto 1fr` grid —
+  lockup, nav on the page's centre line, actions — and the nav items fill the
+  bar's height so the active rule, the hover rule and the mega-menu's open
+  rule all land on its bottom edge, like a tab. The order CTA is solid moss
+  at every width: labelled from `md`, a square Instagram glyph below it. The
+  wordmark is `ᲩᲔᲠᲘᲐ` in the display face at 75% width (`Wordmark` in
+  `BrandMark.tsx`), shared with the drawer title.
 
 ## The app icons
 
@@ -156,7 +170,7 @@ the `<link>` tags.
   tab, the home screen and the header are one mark rather than three symbols —
   the header kept the rejected yarn-ball until the icons had already moved on.
   It is the only one of the three drawn the right way up: moss petals and a
-  marigold eye straight on the sand header, no tile, because a 26px dark chip
+  marigold eye straight on the paper header, no tile, because a 28px dark chip
   next to the wordmark reads as a missing image.
 
 ## The knit texture system

@@ -64,10 +64,12 @@ Bio, also verbatim: `🧶 ხელნაკეთი ნაქსოვი ჩ�
 **ჩერია ✨**, not „ჩერია ფოტინე" — she says **ჩერიაზე**, treating the brand as
 a place you go.
 
-The site follows her there: the header lockup is `BrandMark` + **ჩერია**, and
-`MobileNav`'s drawer title mirrors it. The full „ჩერია ფოტინე" is kept for the
-slots that are a credit rather than a greeting — the footer copyright line,
-`title.template` and `openGraph.siteName`. Do not "complete" the header.
+The site follows her there: the header lockup is `BrandMark` + **ᲩᲔᲠᲘᲐ** — the
+short name, set as Mtavruli capitals in the display face so it reads as a
+logotype — and `MobileNav`'s drawer title is the same `Wordmark`. The full
+„ჩერია ფოტინე" is kept for the slots that are a credit rather than a greeting —
+the footer copyright line, `title.template` and `openGraph.siteName`. Do not
+"complete" the header.
 
 ## What carries over, and what does not
 
@@ -146,8 +148,11 @@ print a `[content]` block on `pnpm dev`. The rest is on you.
 
 Where a fact is genuinely known, say it plainly and say it the same way
 everywhere. Shipping is **„ვაგზავნით საქართველოში, ევროპასა და აშშ-ში"** in
-all eight products, on `/shipping` and on the product page — it used to be
-three different sentences, one of which promised the whole world.
+all eight products, on `/shipping`, on the product page and in the header's
+utility strip — it used to be three different sentences, one of which promised
+the whole world. The strip says nothing of its own: that sentence, and the
+hero's „ყველაფერს ხელით ვქსოვთ, აქვე თბილისში", verbatim. No offer, no
+countdown, no „მხოლოდ დღეს!" — until there is one.
 
 ## Practical notes
 

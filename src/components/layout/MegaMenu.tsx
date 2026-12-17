@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
-
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -40,9 +40,11 @@ export function MegaMenu({
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "focus-visible:outline-marigold relative flex cursor-pointer items-center gap-1 pb-[9px] text-[14.5px] transition-colors",
-          "focus-visible:outline-2 focus-visible:outline-offset-2",
-          open ? "text-bark" : "hover-rule [--rule-offset:0px]",
+          // Fills the bar's height so the open-state rule lands on the bar's
+          // bottom edge, where ActiveMark and hover-rule draw theirs.
+          "focus-visible:outline-marigold relative flex h-full cursor-pointer items-center gap-1 text-[14px] font-medium",
+          "focus-visible:-outline-offset-2 focus-visible:outline-2",
+          open ? "text-bark" : "text-bark-70 hover-rule [--rule-offset:0px]",
         )}
       >
         {label}
@@ -64,16 +66,21 @@ export function MegaMenu({
         )}
       </button>
 
-      {/* Dim sits BELOW the header's z-50 on purpose: the page darkens while
-          the header and the open panel stay bright, as the reference does. */}
-      {open ? (
-        <div
-          aria-hidden="true"
-          onClick={() => close()}
-          className="fixed inset-x-0 top-[60px] bottom-0 z-40 bg-bark/35"
-        />
-      ) : null}
+      {/* The dim is portaled to <body> so its z-40 sits BELOW the header's
+          z-50 and the utility strip's: the page darkens while both bars and
+          the open panel stay bright, as the reference does. Rendered inside
+          the header it would have to start at a fixed offset, and that offset
+          is wrong whenever the strip above the bar is still on screen. Never
+          rendered on the server — `open` cannot be true before a click. */}
+      {open
+        ? createPortal(
+            <div aria-hidden="true" onClick={() => close()} className="bg-bark/35 fixed inset-0 z-40" />,
+            document.body,
+          )
+        : null}
 
+      {/* Same paper as the bar it hangs from, so the two read as one raised
+          surface over the dimmed page. */}
       <div
         id={panelId}
         hidden={!open}

@@ -72,8 +72,8 @@ src/
     navigation.ts           nav/mega-menu/footer model, derived from the catalogue
     data/{products,categories,collections}.ts
   components/
-    layout/Header.tsx           server shell; MegaMenu + MobileNav + ActiveMark are client leaves
-    layout/BrandMark.tsx        the daisy, shared with the app icons
+    layout/Header.tsx           moss utility strip + sticky paper bar; MegaMenu, MobileNav, ActiveMark are client leaves
+    layout/BrandMark.tsx        the daisy (shared with the app icons) + the Mtavruli Wordmark (shared with the drawer)
     layout/Footer.tsx           dark band, DM call-to-action, full taxonomy
     layout/Breadcrumb.tsx       shared by PDP, category, collection, help pages
     layout/ProsePage.tsx        the /shipping and /care layout
@@ -91,6 +91,7 @@ src/
     texture/KnitSurface.tsx     polymorphic knit surface; takes yarn | stitch | gauge | quiet | as
     texture/Motif.tsx           inline SVG, 10 motifs — these ARE the collection axis
     ui/Disclosure.tsx           shared trigger+panel primitive (mega-menu, filter, sort)
+    ui/InstagramGlyph.tsx       inline brand glyph — lucide 1.x ships none; header + footer
   lib/
     yarn.ts                 the 12 yarn colours — authoritative
     georgian.ts             toMtavruli(), for dev assertions only — never to render
@@ -227,12 +228,17 @@ generic e-commerce model:
    `Footer.tsx`); `await io()` inside Suspense or `"use cache"` are the
    documented fixes when the value genuinely has to be live.
 
-9. **A panel inside the sticky header must outrank its own overlay.** The
-   mega-menu dim is `z-40` and the header is `z-50`; the panel is a *child* of
-   the header, so with no z-index of its own it painted *beneath* the overlay
-   and the menu came out dimmed. The panel carries `z-50` within that context.
-   Keeping the dim below the header is the point — the page darkens while the
-   header stays bright.
+9. **The mega-menu dim is portaled to `<body>`, and must stay there.** It is
+   `fixed inset-0 z-40` on the body — below the header's `z-50` and the
+   utility strip's — so the page darkens while both bars and the open panel
+   stay bright. Rendered *inside* the header it has two failure modes, both
+   seen: with no offset it dims the header's own content (the header's
+   background paints first, then positioned children in z order, and `z-40`
+   outranks the plain nav links); with a hard-coded `top` offset it is wrong
+   whenever the utility strip above the bar is still on screen, because the
+   bar's bottom edge has moved. The panel keeps its own `z-50` inside the
+   header: with no z-index it once painted beneath the overlay and the menu
+   came out dimmed.
 
 10. **Menus in the root layout must close via `onNavigate`, not an effect.**
     With `cacheComponents`, Activity keeps the layout mounted across
@@ -265,7 +271,9 @@ generic e-commerce model:
     writing its own classes. They drifted 9px apart once (`bottom-0` against
     `-bottom-[9px]`, both on `pb-[9px]` items), which drew two rules at two
     heights and left the lower one 8px off the header's bottom hairline,
-    reading as a doubled border.
+    reading as a doubled border. Every nav item now fills `--header-h`, so
+    `bottom-0` is the bar's bottom edge for all three rules — active, hover
+    (`--rule-offset: 0px`) and open.
 
 15. **`paper-grain` and `knit-surface` cannot share an element.** Both define
     `::after`, so the second one silently wins. Put the grain on a wrapper
