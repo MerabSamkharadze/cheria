@@ -6,6 +6,7 @@ import { getProduct } from "@/content/source";
 import { CartButton } from "@/components/commerce/cart/CartButton";
 import { InstagramGlyph } from "@/components/ui/InstagramGlyph";
 import { ActiveMark } from "./ActiveMark";
+import { AdminLink } from "./AdminLink";
 import { BrandMark, Wordmark } from "./BrandMark";
 import { MegaMenu } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
@@ -62,13 +63,20 @@ export function Header() {
             arrow stops fitting on one line and the strip grows a second one. */}
         <div className="page-shell flex min-h-9 items-center justify-center gap-x-8 py-1.5 text-center text-[11px] leading-snug font-medium min-[360px]:text-[12px] sm:text-[12.5px] lg:justify-between lg:text-left">
           <p className="hidden lg:block">ყველაფერს ხელით ვქსოვთ, აქვე თბილისში</p>
-          <Link
-            href="/shipping"
-            className={`hover-rule inline-flex items-center gap-1.5 [--rule-color:var(--color-sand)] [--rule-offset:-2px] ${FOCUS}`}
-          >
-            ვაგზავნით საქართველოში, ევროპასა და აშშ-ში
-            <ArrowRight size={13} className="nudge-e shrink-0" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0.5">
+            <Link
+              href="/shipping"
+              className={`hover-rule inline-flex items-center gap-1.5 [--rule-color:var(--color-sand)] [--rule-offset:-2px] ${FOCUS}`}
+            >
+              ვაგზავნით საქართველოში, ევროპასა და აშშ-ში
+              <ArrowRight size={13} className="nudge-e shrink-0" />
+            </Link>
+            {/* Nothing for all but one visitor: the fallback is null and the
+                static shell ships without it. See AdminLink. */}
+            <Suspense fallback={null}>
+              <AdminLink />
+            </Suspense>
+          </div>
         </div>
       </div>
 

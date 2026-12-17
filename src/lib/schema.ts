@@ -30,10 +30,13 @@ import { YARNS } from "./yarn";
  * **There is no `offers` on a Product, deliberately.** schema.org requires an
  * Offer to carry a price, the brand has never published one, and inventing a
  * number to earn a rich result is the precise failure VOICE.md exists to
- * prevent. Google's Rich Results Test reports this as a *warning* ("missing
- * field offers"), not an error: the markup is valid, it is simply not
- * eligible for the price snippet. The day open question #1 is answered, an
- * `offers` block here and a value in `Product.price` are the whole change.
+ * prevent. Google calls this a **critical issue**, not a warning — tested on
+ * the live PDP: *'Either "offers", "review", or "aggregateRating" should be
+ * specified'* — so the piece is ineligible for a product rich result and
+ * Search Console will say so on all eight product pages. That is the price of
+ * not inventing a number, it is not a ranking penalty, and docs/SEO.md
+ * argues it out. The day open question #1 is answered, an `offers` block
+ * here and a value in `Product.price` are the whole change.
  */
 
 const abs = (path: string) => `${SITE_URL}${path}`;
@@ -118,8 +121,12 @@ export function productSchema(product: Product, category: Category): Json {
     category: category.name,
     material: product.details.materials,
     color: product.colorways.map((y) => YARNS[y].name),
-    isFamilyFriendly: true,
-    inLanguage: "ka-GE",
+    // No `inLanguage` here, and that is not an oversight: it is a
+    // CreativeWork property, and schema.org's own validator warns that it is
+    // "not recognized by the schema … for an object of type Product". The
+    // page's language is already declared by `<html lang="ka">` and by the
+    // WebSite node. Found by validating, which is why the checklist in
+    // docs/SEO.md says to.
     additionalProperty: [
       {
         "@type": "PropertyValue",

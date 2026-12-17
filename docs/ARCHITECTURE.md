@@ -94,6 +94,7 @@ src/
     layout/Header.tsx           moss utility strip + sticky paper bar; MegaMenu, MobileNav, ActiveMark are client leaves
     layout/BrandMark.tsx        the daisy (shared with the app icons) + the Mtavruli Wordmark (shared with the drawer)
     layout/Footer.tsx           dark band, DM call-to-action, full taxonomy
+    layout/AdminLink.tsx        client leaf: the orders link, only for the signed-in admin
     layout/Breadcrumb.tsx       shared by PDP, category, collection, help pages
     layout/ProsePage.tsx        the /shipping and /care layout
     editorial/PastedPhoto.tsx   photo + offset rule + tilt + index caption
@@ -188,8 +189,12 @@ typos. **Zod is still deliberately absent** — `tsc` proves what it would, and
 view, i18n routing under `[locale]` (`ka` | `en`), the two unbuilt
 scroll-motion effects.
 
-`/admin/orders` is built and, like `/order`, linked from nowhere — it is
-typed in, not clicked to. It needs `ADMIN_PASSWORD` set on the deployment
+`/admin/orders` is reachable from the header's utility strip, but only for
+the admin: `proxy.ts` drops a `cheria_admin` cookie on a successful sign-in
+and `AdminLink` reads it in the browser. The cookie is a light switch and not
+a credential — forging it reveals a link to a page that asks for the password
+— and reading it client-side is what keeps the 47 prerendered pages static,
+which a server-side cookie read would not. It needs `ADMIN_PASSWORD` set on the deployment
 (`vercel env add ADMIN_PASSWORD production`); without it `proxy.ts` answers
 503 rather than opening the page, which is the only safe default for a page
 that lists customers' phone numbers.

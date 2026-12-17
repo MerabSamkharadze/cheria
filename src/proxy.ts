@@ -43,7 +43,31 @@ export function proxy(request: NextRequest) {
   }
 
   const given = request.headers.get("authorization")?.replace(/^Basic\s+/i, "");
-  if (given && constantTimeEqual(given, expected)) return NextResponse.next();
+  if (given && constantTimeEqual(given, expected)) {
+    const response = NextResponse.next();
+    /**
+     * A hint for the interface, and **not a credential**.
+     *
+     * The admin asked why there was no way to click through to the orders,
+     * and the honest answer was that nothing outside `/admin` knows anyone
+     * is signed in: this proxy runs for `/admin/*` only, which is what keeps
+     * the catalogue answering from the CDN. Widening the matcher to light up
+     * one link would put a function in front of 47 prerendered pages.
+     *
+     * So the authenticated response drops a flag, and `AdminLink` reads it
+     * in the browser. It is deliberately readable by scripts — the header
+     * needs to read it — and forging it buys nothing: the link it reveals
+     * leads to this same proxy, which asks for the password again. The gate
+     * is Basic auth; this is a light switch.
+     */
+    response.cookies.set("cheria_admin", "1", {
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60 * 24 * 30,
+    });
+    return response;
+  }
 
   return new NextResponse("ავტორიზაცია საჭიროა", {
     status: 401,
