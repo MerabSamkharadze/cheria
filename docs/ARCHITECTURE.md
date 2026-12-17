@@ -14,11 +14,13 @@ tailwind-merge 3.7.3  /
 @radix-ui/react-dialog 1.3.4  mobile nav drawer, filter sheet, cart drawer
 @vercel/analytics      2.0.1  \  page views + Core Web Vitals,
 @vercel/speed-insights 2.1.1  /  silent off Vercel
+@neondatabase/serverless 1.2.2  Postgres over HTTP — the orders table
+zod                    4.6.7  ONE job: the /api/orders body. See below.
 
 node 24.21.0 · pnpm 12.4.2
 ```
 
-No animation library, no UI kit, no state manager, no validation library.
+No animation library, no UI kit, no state manager, no ORM.
 
 Radix Dialog is the one runtime dependency added since init, and only for the
 case DESIGN.md explicitly carved out: a drawer needs a focus trap, `inert`
@@ -73,6 +75,9 @@ src/
     collections/[slug]/     same shape as a category + loading.tsx
     shipping/, care/        thin help pages the footer links to
     cart/page.tsx           the order list — static half only; the list is browser-only
+    api/orders/route.ts     POST only — shape, catalogue truth, flood brake
+    order/page.tsx          the order form — NOT linked anywhere yet, see the file
+    order/confirmed/[id]/   the receipt; reads the row, streams it under a static shell
     opengraph-image.tsx     the share card every route inherits but the PDPs
     og-copy.ts              its two strings — the font subsets are cut from them
     sitemap.ts, robots.ts   built from the catalogue; both read lib/site.ts
@@ -107,6 +112,7 @@ src/
     commerce/cart/CartPageBody.tsx  everything on /cart that needs localStorage
     commerce/cart/OrderHandoff.tsx  the one control that can complete an order today
     commerce/cart/SavedList.tsx     the hearts, where they finally lead somewhere
+    commerce/order/OrderForm.tsx    browser-only; native constraints, Zod on the server
     texture/KnitSurface.tsx     polymorphic knit surface; takes yarn | stitch | gauge | quiet | as
     texture/Motif.tsx           inline SVG, 10 motifs — these ARE the collection axis
     ui/Disclosure.tsx           shared trigger+panel primitive (mega-menu, filter, sort)
@@ -116,6 +122,9 @@ src/
     cart.ts                 the order list: slug + yarn + qty, never a copy of a product
     saved.ts                the hearts
     order.ts                composeOrderMessage() + submitOrder() — the phase-2 seam
+    db.ts                   the Postgres handle — lazy, and never a Proxy
+    order-schema.ts         Zod for the one untyped boundary
+    notify.ts               THE NOTIFICATION SEAM — empty on purpose, read it
     site.ts                 SITE_URL — metadataBase, sitemap and robots read it
     yarn.ts                 the 12 yarn colours — authoritative
     georgian.ts             toMtavruli(), for dev assertions only — never to render
@@ -128,6 +137,7 @@ public/
 scripts/
   make-icons.mjs                      redraws the three app icons — no deps
   make-og-fonts.mjs                   recuts the share-card subsets — no deps
+  db-setup.mjs                        creates the orders table — idempotent
 ```
 
 ### The seam — `src/content/source.ts`
@@ -146,6 +156,21 @@ The one documented exception is `src/lib/yarn.ts`, which stays put because
 `globals.css` mirrors it as `--color-yarn-*` and DESIGN.md references it by
 path. `source.ts` re-exports it so new code still imports only from the seam.
 
+### Where Zod is, and where it still is not
+
+This document used to say Zod was "deliberately absent — `tsc` proves what it
+would, and `schema.ts` is a Phase-3 concern for when data arrives untyped over
+a wire". That day came with `POST /api/orders`, which is the first input in
+this project that TypeScript cannot reason about: a body from a stranger.
+`src/lib/order-schema.ts` is the whole of it, it runs only on the server, and
+the browser bundle is unchanged.
+
+**The content layer still has none.** Products, categories and collections are
+authored in TypeScript in this repo, so `tsc` really does prove their shape,
+and the dev assertions below cover the two things it cannot. When Phase 3's
+CMS starts sending that data over a wire, it inherits the argument above — not
+before.
+
 `source.ts` also runs integrity assertions under `NODE_ENV !== "production"`:
 every `categoryId`/`motifId`/`collectionId` resolves, every colourway exists in
 `YARNS`, `colorShots` matches `colorways` in length with in-range indices,
@@ -156,13 +181,15 @@ typos. **Zod is still deliberately absent** — `tsc` proves what it would, and
 
 ### Still not built
 
-`/sets/[slug]` (needs `setPrice`; prices are unknown), `/order`,
-`/order/confirmed/[id]`, `/contact`, i18n routing under `[locale]`
-(`ka` | `en`), the two unbuilt scroll-motion effects, `/api/orders`.
+`/sets/[slug]` (needs `setPrice`; prices are unknown), `/contact`, an admin
+view, i18n routing under `[locale]` (`ka` | `en`), the two unbuilt
+scroll-motion effects.
 
-`/order` and `/order/confirmed/[id]` are deliberately **not** built with the
-cart: a form that says „გაიგზავნა" and posts nowhere is the kind of claim
-VOICE.md exists to stop. They arrive with the endpoint, in phase 2.
+**`notifyOrder` is the one thing phase 2 is missing**, and it is missing an
+answer rather than code — see `src/lib/notify.ts`. Until it has a channel,
+`/order` exists but is linked from nowhere: an order nobody is told about is
+worse than a DM she will certainly read. Wiring the notification and linking
+the form are one edit.
 
 ## Data model
 
@@ -193,8 +220,28 @@ Order        = { id, createdAt, locale, items: OrderItem[], subtotal: Money,
                  paymentRef?: string }
 ```
 
-Two things in there come from the brand's reality and would be missing from a
-generic e-commerce model:
+### The one table that exists
+
+```sql
+orders (
+  id         uuid primary key,      -- unguessable: /order/confirmed/[id] is a URL
+  created_at timestamptz,
+  status     text check (requested | confirmed | shipped | cancelled),
+  items      jsonb,                 -- [{ slug, yarn, qty }]
+  customer   jsonb                  -- { name, contact, place, note? }
+)
+```
+
+`scripts/db-setup.mjs` creates it and is idempotent. `items` and `customer`
+are JSONB rather than child tables because an order request is read once, as
+a whole, by one person: nothing queries across items, and the shape still
+moves (prices and sizes are unknown). No ORM for one table — when there is a
+second and a column has to change under live data, reconsider.
+
+No price column. The order is a request; the figure is agreed in the reply.
+
+Two things in the fuller model come from the brand's reality and would be
+missing from a generic e-commerce model:
 
 - **`ProductSet`** — Cheria sells in bundles ("ორეული", "სამეული", "ოთხეული").
   A set is its own entity with its own price, not a discount on a basket.
@@ -419,6 +466,7 @@ pnpm exec next typegen && pnpm exec tsc --noEmit   # typegen FIRST — gotcha 7
 pnpm lint
 pnpm icons        # redraw favicon.ico, icon.svg, apple-icon.png
 pnpm og           # recut the share card's font subsets after editing og-copy.ts
+pnpm db:setup     # create the orders table (needs .env.local — `vercel env pull`)
 ```
 
 Build currently emits 47 pages: `/`, `/_not-found`, `/about`, `/cart`,

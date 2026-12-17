@@ -238,6 +238,18 @@ nothing more: „შეკვეთას პირად შეტყობი�
 promise about price, lead time or a reply, because none of those is ours
 to make.
 
+### The one promise the site makes
+
+`/order` and its receipt say „დაგიკავშირდებით იმ კონტაქტზე, რომელიც
+დატოვეთ". That is the only forward-looking promise anywhere on this site, and
+it is only true once `notifyOrder` has a channel in it — which is exactly why
+the form is linked from nowhere until it does (ARCHITECTURE.md). If that
+function is ever emptied again, these two sentences come down with it.
+
+Everything else on those pages states what is, not what will be: the fields
+ask for what Cheria needs to answer, and nothing claims a price, a delivery
+cost or a date.
+
 ## Practical notes
 
 - **Availability copy lives once**, in `AVAILABILITY_COPY` in

@@ -154,7 +154,10 @@ label       12px / 1.4 / +0.08em
   an outline button beneath the moss one, and must not be promoted to a solid
   colour until an order can leave the site without the DM (PROJECT.md phase
   2), because a visitor should be able to tell at a glance which control
-  actually buys something today.
+  actually buys something today. The same rule decides `/order`: its own
+  submit is bark — an action inside the site — and „ან მოგვწერეთ პირად
+  შეტყობინებაში" sits under it as a plain link rather than a second solid
+  button, so the page has one obvious control and one escape hatch.
 - **Product grids are 2 / 3 / 4 columns** (default / `md` / `xl`), never five:
   with a catalogue this size five columns left an orphan row of three.
 - **Empty categories and collections stay out of navigation** — mega-menu,

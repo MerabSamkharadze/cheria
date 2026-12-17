@@ -36,6 +36,7 @@ That framing drives several decisions you should not quietly reverse:
 | Languages | Georgian (default) + English. Not yet implemented — see Roadmap. |
 | Typography | Noto Sans Georgian Variable (display) + FiraGO (body). Both self-hosted. See [DESIGN.md](./DESIGN.md). |
 | Order handoff | Until phase 2 the cart ends in **Instagram DM only** — the list goes to the clipboard and `ig.me/m/cheria_fotine` opens the thread. `wa.me/?text=` *can* prefill a message and was considered; it is set aside because Instagram is the only channel the brand has ever published. Revisit if open question #4 is answered. |
+| Database | **Neon Postgres**, provisioned through the Vercel Marketplace on the free tier. Chosen over Supabase — also free, and offered — because a Supabase free project pauses after a week of silence, and the one endpoint that must not fail is the one a quiet week would break. Neon only suspends compute and wakes on the next request. |
 | Backend | **Shopify was considered and declined** by the user, deliberately, for design control and cost. This means phases 2–4 are real work, not configuration. Do not re-propose it as a default. |
 
 ## Design references the user chose
@@ -91,14 +92,22 @@ The user supplied these and they are the standard to measure against:
   (empty facets excluded, on the same grounds they are kept out of the nav),
   `robots.txt`, and Vercel Analytics + Speed Insights, because the brief
   opens on a conversion number and nothing here could measure it.
+- **Phase 2's plumbing.** A Neon Postgres database (free tier, Frankfurt),
+  one `orders` table, `POST /api/orders` that refuses on shape, on the
+  catalogue's own truth and on volume, the `/order` form and the
+  `/order/confirmed/[id]` receipt. Verified end to end: a submitted form
+  clears the cart, stores the row and renders it back, Georgian intact.
 - 47 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
 
-**Not built yet:** the order form, `/contact`, `/sets/[slug]`, i18n routing,
-two of the three scroll-motion effects, `/api/orders`.
+**Not built yet:** `/contact`, `/sets/[slug]`, an admin view, i18n routing,
+two of the three scroll-motion effects.
 
-The order form is deliberately absent rather than merely unfinished: with no
-endpoint behind it, a form that says „გაიგზავნა" would be the one thing
-VOICE.md forbids. It ships with phase 2.
+**And one thing that is built but switched off.** `/order` works and stores
+what it is sent, but `notifyOrder` in `src/lib/notify.ts` is empty — nobody
+is told an order arrived, because nobody has said where to tell them (open
+question #4). So the site still leads with the DM and the form is linked from
+nowhere: an order sitting unseen in a table is worse than a message she will
+certainly read. Filling that function in and linking the form are one edit.
 
 **Prices and sizes are deliberately absent from the UI.** Open question #1 below was
 never answered, so rather than keep invented numbers on the cards the `price`
@@ -111,9 +120,10 @@ one-file path back.
 - **Phase 1 (current)** — design system and fully dressed pages ✓, cart in
   `localStorage` ✓, bilingual — still to do. Out of scope: database,
   notifications, CMS, payment, auth.
-- **Phase 2** — order plumbing. `POST /api/orders` with real storage and a
-  notification to Cheria, a minimal admin view, an email confirmation to the buyer.
-  Pick the storage/messaging provider at the start of this phase.
+- **Phase 2 (current)** — order plumbing. Storage ✓ (Neon Postgres, free
+  tier), `POST /api/orders` ✓, the form and the receipt ✓. Still to do: the
+  notification to Cheria (blocked on open question #4), a minimal admin view,
+  a confirmation to the buyer.
 - **Phase 3** — CMS. Replace the body of the content-source module; Cheria adds
   products, colours, photos and prices herself.
 - **Phase 4** — payment. Georgian acquiring (BOG/TBC) for local, an international
