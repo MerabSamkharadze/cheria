@@ -78,22 +78,26 @@ export function PastedLoop({
   }, [clip]);
 
   return (
-    <figure className={cn("pasted", tilt && "tilt", className)}>
-      <div
-        ref={frameRef}
-        className={cn("bg-linen relative aspect-product overflow-hidden", frameClassName)}
-      >
-        <video
-          ref={videoRef}
-          src={clip?.src}
-          poster={clip?.poster}
-          aria-label={clip?.label}
-          muted
-          loop
-          playsInline
-          preload="none"
-          className="absolute inset-0 size-full object-cover"
-        />
+    <figure className={cn(tilt && "tilt", className)}>
+      {/* Same two-layer shape as PastedPhoto: `pasted` outside the frame so
+          its offset rule is not clipped by `overflow-hidden`. */}
+      <div className="pasted">
+        <div
+          ref={frameRef}
+          className={cn("bg-linen relative aspect-product overflow-hidden", frameClassName)}
+        >
+          <video
+            ref={videoRef}
+            src={clip?.src}
+            poster={clip?.poster}
+            aria-label={clip?.label}
+            muted
+            loop
+            playsInline
+            preload="none"
+            className="absolute inset-0 size-full object-cover"
+          />
+        </div>
       </div>
     </figure>
   );

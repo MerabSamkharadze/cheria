@@ -35,18 +35,24 @@ export function PastedPhoto({
   frameClassName?: string;
 }) {
   return (
-    <figure className={cn("pasted", tilt && "tilt", className)}>
-      <div className={cn("bg-linen relative aspect-product overflow-hidden", frameClassName)}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={sizes}
-          {...(priority
-            ? ({ preload: true, loading: "eager", fetchPriority: "high" } as const)
-            : {})}
-          className="object-cover"
-        />
+    <figure className={cn(tilt && "tilt", className)}>
+      {/* `pasted` wraps the frame alone. On the <figure> it enclosed the
+          caption too, so the offset rule drew a tall empty box around the
+          text instead of sitting behind the photograph. It cannot go on the
+          frame itself either — that clips with `overflow-hidden`. */}
+      <div className="pasted">
+        <div className={cn("bg-linen relative aspect-product overflow-hidden", frameClassName)}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            {...(priority
+              ? ({ preload: true, loading: "eager", fetchPriority: "high" } as const)
+              : {})}
+            className="object-cover"
+          />
+        </div>
       </div>
 
       {index || caption ? (
