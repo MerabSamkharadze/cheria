@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { countByCategory, getCategories, getProducts, YARNS } from "@/content/source";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { itemListSchema } from "@/lib/schema";
 import { cn } from "@/lib/cn";
 import { ProductGrid } from "@/components/commerce/ProductGrid";
 import { IndexRow } from "@/components/editorial/IndexRow";
@@ -32,6 +35,17 @@ const BAND_CLIPS: Clip[] = [
     label: "მზესუმზირის კაპიუშონი ახლო ხედიდან",
   },
 ];
+
+/**
+ * Every indexable route declares its own canonical, and none of them does it
+ * in the root layout: a canonical set there is inherited by every page that
+ * does not override it, so one forgotten override makes 47 pages claim to be
+ * the home page. Relative, because `metadataBase` resolves it — which is also
+ * what keeps a domain move to the one env var in site.ts.
+ */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 /** Two digits, so the index column never changes width. */
 const n = (i: number) => String(i + 1).padStart(2, "0");
@@ -204,6 +218,17 @@ export default function Home() {
 
         <ProductGrid products={products} />
       </section>
+
+      {/* The grid above is the whole catalogue, so the list says so. The
+          pieces themselves are described on their own pages — see the
+          "summary page" note in schema.ts. */}
+      <JsonLd
+        data={itemListSchema({
+          path: "/",
+          name: "ჩერია ფოტინეს კატალოგი",
+          items: products.map((p) => ({ slug: p.slug, name: p.name })),
+        })}
+      />
 
       {/* ── statement ─────────────────────────────────────────────────
           The knit band, with the grain laid over it on a wrapper —

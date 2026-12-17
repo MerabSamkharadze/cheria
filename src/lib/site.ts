@@ -28,3 +28,22 @@
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/+$/, "");
+
+/**
+ * The brand's name and its one-sentence description, in one place.
+ *
+ * `layout.tsx` needs them for the title template and the share card,
+ * `schema.ts` needs the same strings for the Organization and WebSite nodes.
+ * Structured data that disagrees with the visible `<meta>` is worse than no
+ * structured data at all, so they are read from here rather than retyped —
+ * the same argument `AVAILABILITY_COPY` already makes (VOICE.md).
+ *
+ * The short name is the one the brand actually uses: the profile is „ჩერია ✨"
+ * and she says „ჩერიაზე". The full „ჩერია ფოტინე" is the credit form, which
+ * is why it is the one in `title.template` and `openGraph.siteName`.
+ */
+export const SITE_NAME = "ჩერია ფოტინე";
+export const SITE_SHORT_NAME = "ჩერია";
+
+export const SITE_DESCRIPTION =
+  "ხელით ნაქსოვი ბალაკლავები, ქუდები, ხელთათმნები და ჩანთები. ყოველი ნივთი შეკვეთით იქსოვება — თქვენს ფერში. დამზადებულია საქართველოში.";

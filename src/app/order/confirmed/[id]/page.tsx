@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { Breadcrumb, HOME_CRUMB } from "@/components/layout/Breadcrumb";
 import { getProduct } from "@/content/source";
 import { getSql } from "@/lib/db";
 import { YARNS, type YarnId } from "@/lib/yarn";
@@ -38,7 +38,7 @@ export default function ConfirmedPage({ params }: PageProps<"/order/confirmed/[i
       <section className="border-rule bg-linen border-y">
         <div className="page-shell py-[clamp(28px,4vw,56px)]">
           <Breadcrumb
-            items={[{ label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" }, { label: "ᲨᲔᲙᲕᲔᲗᲐ" }]}
+            items={[HOME_CRUMB, { label: "ᲨᲔᲙᲕᲔᲗᲐ", name: "შეკვეთა" }]}
             className="mb-5"
           />
           <p className="text-moss-deep mb-3 flex items-center gap-2 text-[14px] font-medium">

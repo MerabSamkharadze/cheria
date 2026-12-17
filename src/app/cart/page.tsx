@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CartPageBody } from "@/components/commerce/cart/CartPageBody";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { Breadcrumb, HOME_CRUMB } from "@/components/layout/Breadcrumb";
 
 export const metadata: Metadata = {
   title: "კალათა",
@@ -21,7 +21,7 @@ export default function CartPage() {
       <section className="border-rule bg-linen border-y">
         <div className="page-shell py-[clamp(28px,4vw,56px)]">
           <Breadcrumb
-            items={[{ label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" }, { label: "ᲙᲐᲚᲐᲗᲐ" }]}
+            items={[HOME_CRUMB, { label: "ᲙᲐᲚᲐᲗᲐ", name: "კალათა" }]}
             className="mb-5"
           />
           <h1 className="text-[clamp(30px,4.6vw,58px)] leading-[1.05] font-extrabold tracking-[-0.02em]">

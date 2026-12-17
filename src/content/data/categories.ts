@@ -12,6 +12,7 @@ import type { Category, CategoryId } from "../types";
 export const CATEGORIES: Record<CategoryId, Category> = {
   balaclavas: {
     id: "balaclavas",
+    searchTitle: "ნაქსოვი ბალაკლავები",
     slug: "balaclavas",
     name: "ბალაკლავები",
     nameCaps: "ᲑᲐᲚᲐᲙᲚᲐᲕᲔᲑᲘ",
@@ -23,6 +24,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   },
   hats: {
     id: "hats",
+    searchTitle: "ხელით ნაქსოვი ქუდები",
     slug: "hats",
     name: "ქუდები",
     nameCaps: "ᲥᲣᲓᲔᲑᲘ",
@@ -35,6 +37,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   },
   gloves: {
     id: "gloves",
+    searchTitle: "ნაქსოვი ხელთათმნები",
     slug: "gloves",
     name: "ხელთათმნები",
     nameCaps: "ᲮᲔᲚᲗᲐᲗᲛᲜᲔᲑᲘ",
@@ -47,6 +50,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   },
   scarves: {
     id: "scarves",
+    searchTitle: "ნაქსოვი შარფები",
     slug: "scarves",
     name: "შარფები",
     nameCaps: "ᲨᲐᲠᲤᲔᲑᲘ",
@@ -58,6 +62,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   },
   bags: {
     id: "bags",
+    searchTitle: "ხელით ნაქსოვი ჩანთები",
     slug: "bags",
     name: "ჩანთები",
     nameCaps: "ᲩᲐᲜᲗᲔᲑᲘ",
@@ -70,6 +75,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   },
   knitwear: {
     id: "knitwear",
+    searchTitle: "ნაქსოვი ჯემპრები და ჟაკეტები",
     slug: "knitwear",
     name: "ჯემპრები",
     nameCaps: "ᲯᲔᲛᲞᲠᲔᲑᲘ",
@@ -81,6 +87,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   },
   summer: {
     id: "summer",
+    searchTitle: "ზაფხულის ნაქსოვი — ბამბა",
     slug: "summer",
     name: "ზაფხული",
     nameCaps: "ᲖᲐᲤᲮᲣᲚᲘ",
@@ -92,6 +99,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   },
   sets: {
     id: "sets",
+    searchTitle: "ნაქსოვი კომპლექტები",
     slug: "sets",
     name: "კომპლექტები",
     nameCaps: "ᲙᲝᲛᲞᲚᲔᲥᲢᲔᲑᲘ",

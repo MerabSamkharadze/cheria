@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { Breadcrumb, HOME_CRUMB } from "@/components/layout/Breadcrumb";
 import { PastedPhoto } from "@/components/editorial/PastedPhoto";
 import { Motif } from "@/components/texture/Motif";
 
@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "ჩვენ შესახებ",
   description:
     "ჩერია ფოტინე — ხელნაკეთი კროშეს ბრენდი თბილისიდან. როგორ დაიწყო, როგორ იქსოვება და როგორ მოდის ნივთი თქვენამდე.",
+  alternates: { canonical: "/about" },
 };
 
 /**
@@ -52,7 +53,7 @@ export default function AboutPage() {
         <div className="page-shell py-[clamp(28px,4vw,56px)]">
           <Breadcrumb
             className="mb-7"
-            items={[{ label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" }, { label: "ᲩᲕᲔᲜ ᲨᲔᲡᲐᲮᲔᲑ" }]}
+            items={[HOME_CRUMB, { label: "ᲩᲕᲔᲜ ᲨᲔᲡᲐᲮᲔᲑ", name: "ჩვენ შესახებ" }]}
           />
 
           <div className="grid items-center gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.78fr)]">

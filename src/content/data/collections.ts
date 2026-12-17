@@ -15,6 +15,7 @@ import type { Collection, CollectionId } from "../types";
 export const COLLECTIONS: Record<CollectionId, Collection> = {
   star: {
     id: "star",
+    searchTitle: "ვარსკვლავიანი ნაქსოვი ნივთები",
     slug: "star",
     kind: "motif",
     name: "ვარსკვლავი",
@@ -28,6 +29,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
   },
   sunflower: {
     id: "sunflower",
+    searchTitle: "მზესუმზირიანი ნაქსოვი ნივთები",
     slug: "sunflower",
     kind: "motif",
     name: "მზესუმზირა",
@@ -74,6 +76,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
   },
   "granny-square": {
     id: "granny-square",
+    searchTitle: "გრანი-კვადრატის ნაქსოვი ნივთები",
     slug: "granny-square",
     kind: "motif",
     name: "გრანი-კვადრატი",
@@ -87,6 +90,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
   },
   starfish: {
     id: "starfish",
+    searchTitle: "ზღვის ვარსკვლავი — ზაფხულის ნაქსოვი",
     slug: "starfish",
     kind: "motif",
     name: "ზღვის ვარსკვლავი",
@@ -122,6 +126,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
   },
   lily: {
     id: "lily",
+    searchTitle: "ლილიის ნაქსოვი ჩანთა",
     slug: "lily",
     kind: "motif",
     name: "ლილია",
@@ -134,6 +139,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
   },
   "winter-2026": {
     id: "winter-2026",
+    searchTitle: "ზამთრის ნაქსოვი კოლექცია 2026",
     slug: "winter-2026",
     kind: "season",
     name: "ზამთრის კოლექცია",
@@ -147,6 +153,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
   },
   gifts: {
     id: "gifts",
+    searchTitle: "ხელნაკეთი საჩუქრები",
     slug: "gifts",
     kind: "edit",
     name: "საჩუქრები",
@@ -160,6 +167,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
   },
   kids: {
     id: "kids",
+    searchTitle: "საბავშვო ნაქსოვი ნივთები",
     slug: "kids",
     kind: "edit",
     name: "ბავშვებს",

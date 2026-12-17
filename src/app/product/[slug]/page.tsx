@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategoryById, getProduct, getProducts, getRelatedProducts } from "@/content/source";
 import { ProductDetail } from "@/components/commerce/ProductDetail";
 import { ProductGrid } from "@/components/commerce/ProductGrid";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { Breadcrumb, HOME_CRUMB, SHOP_CRUMB } from "@/components/layout/Breadcrumb";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { productSchema } from "@/lib/schema";
 
 // Every slug is prerendered by generateStaticParams, so there is no shell to
 // stream ahead of the params read — opt out of the instant shell instead of
@@ -21,13 +24,16 @@ export function generateStaticParams() {
  * The photographs are 1200×1500 (CONTENT.md fixes that), i.e. 4:5 — valid for
  * a share card, though Facebook and X will centre-crop it to a strip.
  */
-export async function generateMetadata({ params }: PageProps<"/product/[slug]">) {
+export async function generateMetadata({
+  params,
+}: PageProps<"/product/[slug]">): Promise<Metadata> {
   const product = getProduct((await params).slug);
   if (!product) return {};
   const hero = product.images[0];
   return {
     title: product.name,
     description: product.blurb,
+    alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
       title: product.name,
       description: product.blurb,
@@ -49,9 +55,9 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
       <Breadcrumb
         className="mb-7"
         items={[
-          { label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" },
-          { label: "ᲛᲐᲦᲐᲖᲘᲐ", href: "/shop" },
-          { label: category.nameCaps, href: `/shop/${category.slug}` },
+          HOME_CRUMB,
+          SHOP_CRUMB,
+          { label: category.nameCaps, name: category.name, href: `/shop/${category.slug}` },
           { label: product.name },
         ]}
       />
@@ -64,6 +70,12 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         </h2>
         <ProductGrid products={related} />
       </section>
+
+      {/* The piece itself. No `offers`, and schema.ts says at length why:
+          an Offer must carry a price, the brand has never published one, and
+          a number invented for a rich result is the exact claim VOICE.md
+          exists to stop. */}
+      <JsonLd data={productSchema(product, category)} />
     </main>
   );
 }

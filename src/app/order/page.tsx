@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { OrderForm } from "@/components/commerce/order/OrderForm";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { Breadcrumb, HOME_CRUMB } from "@/components/layout/Breadcrumb";
 
 export const metadata: Metadata = {
   title: "შეკვეთა",
@@ -27,9 +27,9 @@ export default function OrderPage() {
         <div className="page-shell py-[clamp(28px,4vw,56px)]">
           <Breadcrumb
             items={[
-              { label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" },
-              { label: "ᲙᲐᲚᲐᲗᲐ", href: "/cart" },
-              { label: "ᲨᲔᲙᲕᲔᲗᲐ" },
+              HOME_CRUMB,
+              { label: "ᲙᲐᲚᲐᲗᲐ", name: "კალათა", href: "/cart" },
+              { label: "ᲨᲔᲙᲕᲔᲗᲐ", name: "შეკვეთა" },
             ]}
             className="mb-5"
           />

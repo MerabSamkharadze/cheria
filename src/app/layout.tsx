@@ -6,7 +6,9 @@ import { CartProvider } from "@/components/commerce/cart/CartProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getCartIndex } from "@/content/source";
-import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteGraph } from "@/lib/schema";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /**
@@ -22,24 +24,28 @@ import "./globals.css";
  * theirs, so a shared piece shows the piece.
  */
 
-const DESCRIPTION =
-  "ხელით ნაქსოვი ბალაკლავები, ქუდები, ხელთათმნები და ჩანთები. ყოველი ნივთი შეკვეთით იქსოვება — თქვენს ფერში. დამზადებულია საქართველოში.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Pages set a bare title; the brand name is appended here instead of being
   // retyped at seven call sites.
   title: {
-    default: "ჩერია ფოტინე — ხელნაკეთი ნაქსოვი",
-    template: "%s — ჩერია ფოტინე",
+    // The home page's own title, and the only one the template does not
+    // touch. It names the three things people actually type — Google's
+    // Georgian suggestions are „ნაქსოვი ჩანთები", „ნაქსოვი ქუდები",
+    // „ბალაკლავა ნაქსოვი" — rather than the category-neutral
+    // „ხელნაკეთი ნაქსოვი", which matches no query at all. The share card
+    // below keeps the shorter brand phrasing: a title is read by someone
+    // searching, a card by someone who already followed a link.
+    default: "ჩერია ფოტინე — ხელით ნაქსოვი ჩანთები, ქუდები, ბალაკლავები",
+    template: `%s — ${SITE_NAME}`,
   },
-  description: DESCRIPTION,
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     locale: "ka_GE",
-    siteName: "ჩერია ფოტინე",
+    siteName: SITE_NAME,
     title: "ჩერია ფოტინე — ხელნაკეთი ნაქსოვი",
-    description: DESCRIPTION,
+    description: SITE_DESCRIPTION,
   },
   // No `images` here on purpose: X falls back to `og:image` when
   // `twitter:image` is absent, so a single card serves both — and a
@@ -80,6 +86,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             project's dashboard or they stay silent. */}
         <Analytics />
         <SpeedInsights />
+        {/* The brand and the site, declared once and referenced by `@id`
+            from every product, listing and breadcrumb (src/lib/schema.ts).
+            It sits in the root layout rather than on the home page because a
+            reel link lands on a product page far more often than on `/` —
+            wherever a crawler enters, the organisation is there. */}
+        <JsonLd data={siteGraph()} />
       </body>
     </html>
   );

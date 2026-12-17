@@ -41,7 +41,7 @@ switched on in the project's dashboard.
 
 | Change | Status here |
 |---|---|
-| `middleware.ts` → `proxy.ts` (export `proxy`) | not used yet — remember when adding i18n routing |
+| `middleware.ts` → `proxy.ts` (export `proxy`) | **in use** — `src/proxy.ts` does Basic auth for `/admin/*` and nothing else. Its matcher is why the catalogue still answers from the CDN. When i18n adds locale routing it must *extend* this file, not replace it: one proxy per project, and dropping the auth branch while adding a redirect would publish every customer's phone number. |
 | `<Image priority>` deprecated → `preload` | hero uses `preload loading="eager" fetchPriority="high"` |
 | `images.qualities` now required | `[60, 75, 90]` in `next.config.ts`; off-list values coerce to nearest |
 | Async `params` | `await params`, typed via the global `PageProps<"/product/[slug]">` |
@@ -60,6 +60,7 @@ supports 7.
 
 ```
 src/
+  proxy.ts                  Basic auth for /admin — the project's only proxy
   app/
     layout.tsx              lang="ka", font variables on <html>, <Header/>, themeColor
     fonts.ts                next/font loaders — read the comments before editing
@@ -75,6 +76,7 @@ src/
     collections/[slug]/     same shape as a category + loading.tsx
     shipping/, care/        thin help pages the footer links to
     cart/page.tsx           the order list — static half only; the list is browser-only
+    admin/orders/page.tsx   the order list + the one mutation; behind proxy.ts
     api/orders/route.ts     POST only — shape, catalogue truth, flood brake
     order/page.tsx          the order form — NOT linked anywhere yet, see the file
     order/confirmed/[id]/   the receipt; reads the row, streams it under a static shell
@@ -125,6 +127,7 @@ src/
     db.ts                   the Postgres handle — lazy, and never a Proxy
     order-schema.ts         Zod for the one untyped boundary
     notify.ts               THE NOTIFICATION SEAM — empty on purpose, read it
+    orders.ts               listOrders / setOrderStatus — the admin's two queries
     site.ts                 SITE_URL — metadataBase, sitemap and robots read it
     yarn.ts                 the 12 yarn colours — authoritative
     georgian.ts             toMtavruli(), for dev assertions only — never to render
@@ -184,6 +187,12 @@ typos. **Zod is still deliberately absent** — `tsc` proves what it would, and
 `/sets/[slug]` (needs `setPrice`; prices are unknown), `/contact`, an admin
 view, i18n routing under `[locale]` (`ka` | `en`), the two unbuilt
 scroll-motion effects.
+
+`/admin/orders` is built and, like `/order`, linked from nowhere — it is
+typed in, not clicked to. It needs `ADMIN_PASSWORD` set on the deployment
+(`vercel env add ADMIN_PASSWORD production`); without it `proxy.ts` answers
+503 rather than opening the page, which is the only safe default for a page
+that lists customers' phone numbers.
 
 **`notifyOrder` is the one thing phase 2 is missing**, and it is missing an
 answer rather than code — see `src/lib/notify.ts`. Until it has a channel,
@@ -455,6 +464,21 @@ missing from a generic e-commerce model:
     for, silently — and the whole card, fonts and photograph included, has a
     500 KB budget, which is why the photo is a pre-cropped 528×630 at 80 KB
     and not the 1200×1500 original.
+
+
+25. **A Server Action is not a side door around the proxy matcher.** The
+    admin's status buttons post to `/admin/orders` itself, so `src/proxy.ts`
+    guards the mutation exactly as it guards the page — verified: the same
+    POST returns 401 without credentials and 200 with them. Had the action
+    lived on a route outside the matcher, the page would have been locked
+    and the write open.
+
+26. **Next's no-JS Server Action path wants multipart and an `Origin`.** A
+    `application/x-www-form-urlencoded` POST carrying the `$ACTION_ID_…`
+    field returns a cheerful 200 and silently does nothing; the same request
+    as `multipart/form-data` with `Origin` set runs the action. Worth
+    knowing before concluding from a 200 that a mutation fired — and worth
+    knowing that the CSRF check is what makes a missing `Origin` a no-op.
 
 
 ## Commands

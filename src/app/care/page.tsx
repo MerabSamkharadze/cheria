@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { HOME_CRUMB } from "@/components/layout/Breadcrumb";
 import { ProsePage, Section } from "@/components/layout/ProsePage";
 
 export const metadata: Metadata = {
   title: "მოვლა და რეცხვა",
   description:
     "ხელნაკეთი ნაქსოვის მოვლა: ხელით რეცხვა ცივ წყალში, ბრტყლად გაშრობა, აპლიკაციის დაცვა.",
+  alternates: { canonical: "/care" },
 };
 
 /** Consolidated from the per-product `details.care` lists already in the data. */
@@ -14,7 +16,7 @@ export default function CarePage() {
       caps="ᲓᲐᲮᲛᲐᲠᲔᲑᲐ"
       title="მოვლა და რეცხვა"
       intro="ყველაფერი ხელითაა ნაქსოვი და მოვლაც ხელით უნდა. სწორად გარეცხილი ნივთი წლობით ძლებს."
-      breadcrumb={[{ label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" }, { label: "ᲛᲝᲕᲚᲐ" }]}
+      breadcrumb={[HOME_CRUMB, { label: "ᲛᲝᲕᲚᲐ", name: "მოვლა" }]}
     >
       <Section heading="რეცხვა">
         <ul className="list-disc space-y-2 pl-5">

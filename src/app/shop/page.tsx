@@ -2,13 +2,21 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CategoryTile } from "@/components/collection/CategoryTile";
 import { DefaultResults, FilteredResults } from "@/components/collection/FilteredResults";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { Breadcrumb, HOME_CRUMB } from "@/components/layout/Breadcrumb";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { itemListSchema } from "@/lib/schema";
 import { countByCategory, getCategories, getProducts } from "@/content/source";
 
 export const metadata: Metadata = {
-  title: "მაღაზია",
+  title: "ხელით ნაქსოვი ნივთები — მაღაზია",
   description:
     "ხელით ნაქსოვი ბალაკლავები, ქუდები, ხელთათმნები, შარფები და ჩანთები. ყოველი ნივთი შეკვეთით იქსოვება — თქვენს ფერში.",
+  // The filters write the URL (`?sort=new`, `?avail=…`) and the header's own
+  // nav links to one of those query forms, so a crawler will reach this path
+  // under several spellings. They are all this page: one canonical, no
+  // `noindex` on the facets, because every one of them renders the same
+  // catalogue in a different order.
+  alternates: { canonical: "/shop" },
 };
 
 const FACETS = ["avail", "color", "motif", "cat"] as const;
@@ -22,7 +30,10 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
     <main>
       <section className="border-rule bg-linen border-y">
         <div className="page-shell py-[clamp(28px,4vw,56px)]">
-          <Breadcrumb items={[{ label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" }, { label: "ᲛᲐᲦᲐᲖᲘᲐ" }]} className="mb-5" />
+          <Breadcrumb
+            items={[HOME_CRUMB, { label: "ᲛᲐᲦᲐᲖᲘᲐ", name: "მაღაზია" }]}
+            className="mb-5"
+          />
           <h1 className="text-[clamp(30px,4.6vw,58px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
             მაღაზია
           </h1>
@@ -53,6 +64,18 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
           <FilteredResults products={products} searchParams={searchParams} facetKeys={FACETS} />
         </Suspense>
       </div>
+
+      {/* Outside the Suspense boundary on purpose: the markup describes the
+          canonical page — the whole catalogue in catalogue order — not
+          whatever the visitor filtered it down to. Reading searchParams here
+          would also pull it out of the static shell. */}
+      <JsonLd
+        data={itemListSchema({
+          path: "/shop",
+          name: "ხელით ნაქსოვი ნივთები",
+          items: products.map((p) => ({ slug: p.slug, name: p.name })),
+        })}
+      />
     </main>
   );
 }

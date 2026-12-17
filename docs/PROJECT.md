@@ -97,6 +97,11 @@ The user supplied these and they are the standard to measure against:
   catalogue's own truth and on volume, the `/order` form and the
   `/order/confirmed/[id]` receipt. Verified end to end: a submitted form
   clears the cart, stores the row and renders it back, Georgian intact.
+- **A minimal admin.** `/admin/orders` behind HTTP Basic auth in the
+  project's first `proxy.ts`: every order newest-first with its items,
+  colourways and the buyer's details, and one verb — move it to
+  დადასტურებული, გაგზავნილი or გაუქმებული. Unlinked and fails closed: no
+  `ADMIN_PASSWORD` on a deployment means 503, not an open page.
 - 47 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
 
 **Not built yet:** `/contact`, `/sets/[slug]`, an admin view, i18n routing,
@@ -122,8 +127,8 @@ one-file path back.
   notifications, CMS, payment, auth.
 - **Phase 2 (current)** — order plumbing. Storage ✓ (Neon Postgres, free
   tier), `POST /api/orders` ✓, the form and the receipt ✓. Still to do: the
-  notification to Cheria (blocked on open question #4), a minimal admin view,
-  a confirmation to the buyer.
+  notification to Cheria (blocked on open question #4) and a confirmation to
+  the buyer. The admin view is done.
 - **Phase 3** — CMS. Replace the body of the content-source module; Cheria adds
   products, colours, photos and prices herself.
 - **Phase 4** — payment. Georgian acquiring (BOG/TBC) for local, an international

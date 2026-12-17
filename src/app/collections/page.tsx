@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { CategoryTile } from "@/components/collection/CategoryTile";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { Breadcrumb, HOME_CRUMB } from "@/components/layout/Breadcrumb";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { facetListSchema } from "@/lib/schema";
 import { countByCollection, getCollections } from "@/content/source";
 
 export const metadata: Metadata = {
   title: "კოლექციები",
   description:
     "მოტივების მიხედვით — ვარსკვლავი, მზესუმზირა, გვირილა, გული, ფიფქი და გრანი-კვადრატი. ერთი მოტივი, ყველა ნივთზე.",
+  alternates: { canonical: "/collections" },
 };
 
 /**
@@ -25,7 +28,7 @@ export default function CollectionsPage() {
       <section className="border-rule bg-linen border-y">
         <div className="page-shell py-[clamp(28px,4vw,56px)]">
           <Breadcrumb
-            items={[{ label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" }, { label: "ᲙᲝᲚᲔᲥᲪᲘᲔᲑᲘ" }]}
+            items={[HOME_CRUMB, { label: "ᲙᲝᲚᲔᲥᲪᲘᲔᲑᲘ", name: "კოლექციები" }]}
             className="mb-5"
           />
           <h1 className="text-[clamp(30px,4.6vw,58px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
@@ -57,6 +60,17 @@ export default function CollectionsPage() {
           </section>
         ))}
       </div>
+
+      {/* A directory lists its facets, not its pieces — the two axes stay
+          distinct here the same way they do in the nav. */}
+      <JsonLd
+        data={facetListSchema(
+          "/collections",
+          "კოლექციები და მოტივები",
+          groups.flatMap((g) => g.items),
+          "/collections",
+        )}
+      />
     </main>
   );
 }

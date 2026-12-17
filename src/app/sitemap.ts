@@ -5,6 +5,7 @@ import {
   getCategories,
   getCollectionProducts,
   getCollections,
+  getProduct,
   getProducts,
 } from "@/content/source";
 import { SITE_URL } from "@/lib/site";
@@ -27,6 +28,13 @@ import { SITE_URL } from "@/lib/site";
  * `lastModified` is only ever a real date — `addedAt` from the data, never
  * `new Date()`, which would both lie and break the build under Cache
  * Components (ARCHITECTURE.md gotcha 8).
+ *
+ * **Every entry that has photographs declares them.** This is a brand whose
+ * reach is pictures — 1.67M reel views against 6,293 followers — and Google
+ * Images is the one surface where a crawler can find a crochet balaclava
+ * without first ranking the page it sits on. The `images` key emits the
+ * `image:image` namespace; the alt text that sells them is on the `<img>`
+ * itself, which is why VOICE.md calls `alt` copy.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const products = getProducts();
@@ -36,6 +44,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const newest = (slugs: string[]) => {
     const dates = products.filter((p) => slugs.includes(p.slug)).map((p) => p.addedAt);
     return dates.length ? new Date(dates.sort().at(-1)!) : undefined;
+  };
+
+  /** A facet is represented by its hero piece's first shot, where it has
+   *  one — the same photograph the hero band already renders. Facets without
+   *  a `heroProduct` declare nothing rather than borrowing someone's. */
+  const facetImage = (slug?: string) => {
+    const shot = slug ? getProduct(slug)?.images[0] : undefined;
+    return shot ? [`${SITE_URL}${shot.src}`] : undefined;
   };
 
   const catalogueUpdated = newest(products.map((p) => p.slug));
@@ -57,6 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: newest(
         products.filter((p) => p.categoryId === category.id).map((p) => p.slug),
       ),
+      images: facetImage(category.heroProduct),
     });
   }
 
@@ -65,6 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({
       url: `${SITE_URL}/collections/${collection.slug}`,
       lastModified: newest(getCollectionProducts(collection.id).map((p) => p.slug)),
+      images: facetImage(collection.heroProduct),
     });
   }
 
@@ -72,6 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({
       url: `${SITE_URL}/product/${product.slug}`,
       lastModified: new Date(product.addedAt),
+      images: product.images.map((i) => `${SITE_URL}${i.src}`),
     });
   }
 

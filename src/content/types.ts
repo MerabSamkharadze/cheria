@@ -57,6 +57,21 @@ type Facet = {
   nameCaps: Text;
   /** The 2–3 line paragraph in the collection hero. */
   intro: Text;
+  /**
+   * The `<title>` phrasing, where it differs from `name`.
+   *
+   * A heading on the page is read by someone already here; a title in a
+   * result is read by someone typing. Those are different words: Google's
+   * Georgian suggestions for this catalogue are „ნაქსოვი ჩანთები",
+   * „ხელით ნაქსოვი ქუდები", „ნაქსოვი ჟაკეტები" — the modifier is part of the
+   * query and is absent from every bare facet name.
+   *
+   * Stored rather than derived, for the reason VOICE.md gives: `ნაქსოვი` +
+   * name is a Georgian sentence built by concatenation, and it collapses on
+   * the first facet whose name is not a plural noun („ნაქსოვი ზაფხული").
+   * Unset means the name already is the phrase people type.
+   */
+  searchTitle?: Text;
   /** Knit colour for the tile. */
   yarn: YarnId;
   /** Glyph for the tile and the mega-menu row. */

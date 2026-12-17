@@ -1,9 +1,13 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { HOME_CRUMB, SHOP_CRUMB } from "@/components/layout/Breadcrumb";
 import { CollectionHero } from "@/components/collection/CollectionHero";
 import { EmptyCategory } from "@/components/collection/EmptyCategory";
 import { DefaultResults, FilteredResults } from "@/components/collection/FilteredResults";
 import { getCategories, getCategory, getProductsByCategory } from "@/content/source";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { itemListSchema } from "@/lib/schema";
 
 /**
  * No `export const instant = false` here, deliberately — see the PDP for the
@@ -19,12 +23,20 @@ export function generateStaticParams() {
   return getCategories().map((c) => ({ category: c.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/shop/[category]">) {
+/**
+ * `searchTitle` rather than `name`: the h1 says „ჩანთები" to someone already
+ * here, the title says „ხელით ნაქსოვი ჩანთები" to someone typing it into
+ * Google. See the field's note in content/types.ts.
+ */
+export async function generateMetadata({
+  params,
+}: PageProps<"/shop/[category]">): Promise<Metadata> {
   const category = getCategory((await params).category);
   if (!category) return {};
   return {
-    title: category.name,
+    title: category.searchTitle ?? category.name,
     description: category.intro,
+    alternates: { canonical: `/shop/${category.slug}` },
   };
 }
 
@@ -43,9 +55,9 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
         item={category}
         eyebrow="ᲛᲐᲦᲐᲖᲘᲐ"
         breadcrumb={[
-          { label: "ᲛᲗᲐᲕᲐᲠᲘ", href: "/" },
-          { label: "ᲛᲐᲦᲐᲖᲘᲐ", href: "/shop" },
-          { label: category.nameCaps },
+          HOME_CRUMB,
+          SHOP_CRUMB,
+          { label: category.nameCaps, name: category.name },
         ]}
         count={products.length}
       />
@@ -60,6 +72,16 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
           <FilteredResults products={products} searchParams={searchParams} facetKeys={FACETS} />
         </Suspense>
       )}
+      {products.length > 0 ? (
+        <JsonLd
+          data={itemListSchema({
+            path: `/shop/${category.slug}`,
+            name: category.searchTitle ?? category.name,
+            description: category.intro,
+            items: products.map((p) => ({ slug: p.slug, name: p.name })),
+          })}
+        />
+      ) : null}
     </main>
   );
 }
