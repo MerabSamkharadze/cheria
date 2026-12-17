@@ -18,7 +18,7 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
         <span key={`${item.label}-${i}`}>
           {i > 0 ? <span className="px-1">/</span> : null}
           {item.href ? (
-            <Link href={item.href} className="hover:text-bark transition-colors">
+            <Link href={item.href} className="hover-rule hover:text-bark transition-colors">
               {item.label}
             </Link>
           ) : (

@@ -39,7 +39,7 @@ export function MobileNav({
         <button
           type="button"
           aria-label="მენიუ"
-          className="hover:bg-linen focus-visible:outline-marigold grid size-9 cursor-pointer place-items-center transition-colors focus-visible:outline-2 lg:hidden"
+          className="hover-ink focus-visible:outline-marigold grid size-9 cursor-pointer place-items-center focus-visible:outline-2 lg:hidden [--ink-color:var(--color-linen)]"
         >
           <Menu size={19} strokeWidth={1.6} />
         </button>
@@ -52,14 +52,13 @@ export function MobileNav({
           className="border-rule bg-sand fixed inset-y-0 right-0 z-[61] flex w-[min(92vw,420px)] flex-col border-l"
         >
           <div className="border-rule flex h-[60px] shrink-0 items-center justify-between border-b px-5">
-            <Dialog.Title className="text-[16px] font-bold tracking-[-0.01em]">
-              ჩერია ფოტინე
-            </Dialog.Title>
+            {/* Matches the header lockup — short form. See Header.tsx. */}
+            <Dialog.Title className="text-[16px] font-bold tracking-[-0.01em]">ჩერია</Dialog.Title>
             <Dialog.Close asChild>
               <button
                 type="button"
                 aria-label="დახურვა"
-                className="hover:bg-linen focus-visible:outline-marigold -mr-2 grid size-11 cursor-pointer place-items-center transition-colors focus-visible:outline-2"
+                className="hover-ink focus-visible:outline-marigold -mr-2 grid size-11 cursor-pointer place-items-center focus-visible:outline-2 [--ink-color:var(--color-linen)]"
               >
                 <X size={20} strokeWidth={1.6} />
               </button>
@@ -75,6 +74,14 @@ export function MobileNav({
               ყველა ნივთი
             </Link>
 
+            <Link
+              href="/about"
+              onNavigate={close}
+              className="border-rule-soft block border-b py-3 text-[15.5px] font-medium"
+            >
+              ჩვენ შესახებ
+            </Link>
+
             <Group caps="ᲛᲐᲦᲐᲖᲘᲐ" rows={categories} onNavigate={close} defaultOpen />
             <Group caps="ᲙᲝᲚᲔᲥᲪᲘᲔᲑᲘ" rows={collections} onNavigate={close} />
           </div>
@@ -84,9 +91,9 @@ export function MobileNav({
               href="https://www.instagram.com/cheria_fotine/"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-bark text-sand hover:bg-moss-deep flex items-center justify-center gap-2 px-5 py-3.5 text-[14.5px] font-medium transition-colors"
+              className="hover-ink bg-bark text-sand flex items-center justify-center gap-2 px-5 py-3.5 text-[14.5px] font-medium"
             >
-              მოგვწერეთ პირად შეტყობინებაში <ArrowUpRight size={16} />
+              მოგვწერეთ პირად შეტყობინებაში <ArrowUpRight size={16} className="nudge-ne" />
             </a>
           </div>
         </Dialog.Content>
@@ -118,7 +125,7 @@ function Group({
             <Link
               href={r.href}
               onNavigate={onNavigate}
-              className="hover:bg-linen -mx-2 flex items-center gap-2.5 rounded-none px-2 py-2.5 text-[15px] transition-colors"
+              className="hover-ink -mx-2 flex items-center gap-2.5 rounded-none px-2 py-2.5 text-[15px] [--ink-color:var(--color-linen)]"
             >
               {r.motif ? <Motif id={r.motif} size={14} className="text-bark-45 shrink-0" /> : null}
               {r.label}

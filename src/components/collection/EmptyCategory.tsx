@@ -11,23 +11,23 @@ export function EmptyCategory({ name }: { name: string }) {
     <div className="border-rule bg-linen mt-10 border px-6 py-12 text-center">
       <p className="text-[17px] font-medium">ჯერ არ გადაგვიღია</p>
       <p className="text-bark-70 mx-auto mt-2.5 max-w-[46ch] text-[14.5px] leading-relaxed">
-        {name} ვქსოვთ — ფოტო ჯერ არ გვაქვს. მოგვწერეთ პირად შეტყობინებაში და
-        გაჩვენებთ რა გვაქვს.
+        {name} ვქსოვთ, უბრალოდ ფოტო ჯერ არ გვაქვს. მოგვწერეთ პირადში და გაჩვენებთ
+        რა გვაქვს.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link
           href="/shop"
-          className="bg-bark text-sand hover:bg-moss-deep inline-flex items-center gap-2 px-6 py-3 text-[14px] font-medium transition-colors"
+          className="hover-ink bg-bark text-sand inline-flex items-center gap-2 px-6 py-3 text-[14px] font-medium"
         >
-          ყველა ნივთი <ArrowRight size={15} />
+          ყველა ნივთი <ArrowRight size={15} className="nudge-e" />
         </Link>
         <a
           href="https://www.instagram.com/cheria_fotine/"
           target="_blank"
           rel="noopener noreferrer"
-          className="border-bark hover:bg-sand inline-flex items-center gap-2 border px-6 py-3 text-[14px] font-medium transition-colors"
+          className="hover-ink border-bark inline-flex items-center gap-2 border px-6 py-3 text-[14px] font-medium [--ink-color:var(--color-sand)]"
         >
-          მოგვწერეთ <ArrowUpRight size={15} />
+          მოგვწერეთ <ArrowUpRight size={15} className="nudge-ne" />
         </a>
       </div>
     </div>

@@ -14,13 +14,13 @@ export default function NotFound() {
       <div className="mt-7 flex flex-wrap gap-3">
         <Link
           href="/shop"
-          className="bg-bark text-sand hover:bg-moss-deep inline-flex items-center gap-2 px-7 py-3.5 text-[14.5px] font-medium transition-colors"
+          className="hover-ink bg-bark text-sand inline-flex items-center gap-2 px-7 py-3.5 text-[14.5px] font-medium"
         >
-          მაღაზია <ArrowRight size={16} />
+          მაღაზია <ArrowRight size={16} className="nudge-e" />
         </Link>
         <Link
           href="/"
-          className="border-bark hover:bg-linen inline-flex items-center gap-2 border px-7 py-3.5 text-[14.5px] font-medium transition-colors"
+          className="hover-ink border-bark inline-flex items-center gap-2 border px-7 py-3.5 text-[14.5px] font-medium [--ink-color:var(--color-rule)]"
         >
           მთავარი
         </Link>

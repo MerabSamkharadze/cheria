@@ -51,7 +51,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-col gap-1.5 pt-3.5">
-        <Link href={`/product/${product.slug}`} className="hover:underline">
+        <Link href={`/product/${product.slug}`} className="hover-rule w-fit">
           <h3 className="text-[14.5px] leading-tight font-medium">{product.name}</h3>
         </Link>
 

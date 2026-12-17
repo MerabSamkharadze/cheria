@@ -30,7 +30,7 @@ export function Footer() {
   const { categories, collections } = getFullTaxonomy();
 
   return (
-    <footer className="bg-bark text-sand/85 overflow-clip">
+    <footer className="bg-bark text-sand/85">
       <div className="page-shell pt-[clamp(40px,5vw,72px)]">
         <div className="border-bark-70/40 flex flex-wrap items-center justify-between gap-5 border-b pb-8">
           <p className="text-sand max-w-[34ch] text-[clamp(18px,2.2vw,26px)] leading-snug font-extrabold tracking-[-0.01em]">
@@ -40,9 +40,10 @@ export function Footer() {
             href="https://www.instagram.com/cheria_fotine/"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-moss text-sand hover:bg-moss-deep inline-flex items-center gap-2 px-6 py-3.5 text-[14.5px] font-medium transition-colors"
+            className="hover-ink bg-moss text-sand inline-flex items-center gap-2 px-6 py-3.5 text-[14.5px] font-medium"
           >
-            <span lang="en">@cheria_fotine</span> <ArrowUpRight size={16} />
+            <InstagramGlyph size={16} />
+            <span lang="en">@cheria_fotine</span> <ArrowUpRight size={16} className="nudge-ne" />
           </a>
         </div>
 
@@ -64,6 +65,7 @@ export function Footer() {
           </Column>
 
           <Column caps="ᲓᲐᲮᲛᲐᲠᲔᲑᲐ">
+            <FooterLink href="/about">ჩვენ შესახებ</FooterLink>
             <FooterLink href="/shipping">მიწოდება და ვადები</FooterLink>
             <FooterLink href="/care">მოვლა და რეცხვა</FooterLink>
           </Column>
@@ -74,36 +76,56 @@ export function Footer() {
                 href="https://www.instagram.com/cheria_fotine/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-sand inline-flex items-center gap-1 text-[14px] transition-colors"
+                className="hover-rule hover:text-sand inline-flex items-center gap-1 text-[14px] transition-colors [--rule-color:var(--color-sand)]"
               >
-                <span lang="en">Instagram</span> <ArrowUpRight size={13} />
+                <span lang="en">Instagram</span> <ArrowUpRight size={13} className="nudge-ne" />
               </a>
             </li>
             <li className="text-sand/60 text-[14px]">თბილისი, საქართველო</li>
           </Column>
         </div>
 
-        <div className="border-bark-70/40 text-sand/55 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t py-6 text-[12.5px]">
+        <div className="border-bark-70/40 text-sand/55 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t pt-6 pb-[clamp(28px,3.4vw,44px)] text-[12.5px]">
           <p>© {COPYRIGHT_YEAR} ჩერია ფოტინე · დამზადებულია საქართველოში</p>
           {/* PROJECT.md forbids presenting prototype content as the brand's own.
             The sizes half of this line went with the sizes themselves. */}
           <p>ფოტოები ინსტაგრამიდანაა</p>
         </div>
       </div>
-
-      {/*
-        The reference bleeds a huge wordmark off the bottom edge. Georgian
-        Mtavruli has no descenders, so `overflow: clip` alone barely reads as a
-        crop — hence the translate. bark-70 on bark is tone-on-tone, which is
-        DESIGN.md's prescribed substitute for a shadow.
-      */}
-      <p
-        aria-hidden="true"
-        className="font-display text-bark-70 translate-y-[16%] text-center text-[clamp(44px,13.2vw,200px)] leading-[0.8] font-extrabold tracking-[-0.015em] whitespace-nowrap [font-stretch:62.5%] select-none"
-      >
-        ᲩᲔᲠᲘᲐ ᲤᲝᲢᲘᲜᲔ
-      </p>
     </footer>
+  );
+}
+
+/**
+ * Instagram's glyph, drawn on lucide's grid.
+ *
+ * Not an import: lucide 1.x carries no brand icons at all — the whole set was
+ * dropped upstream, so `instagram` has nothing to import from. This is lucide's
+ * own retired geometry, kept at viewBox 24 / stroke 2 / round so the mark sits
+ * at exactly the weight of the ArrowUpRight beside it.
+ *
+ * Inline SVG rather than lucide's `<Icon iconNode>` escape hatch, which is
+ * `"use client"` — the footer is in the root layout and has no reason to ship
+ * JS on every page for a static shape. Same call as BrandMark.tsx.
+ */
+function InstagramGlyph({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
   );
 }
 
@@ -119,7 +141,10 @@ function Column({ caps, children }: { caps: string; children: React.ReactNode })
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="hover:text-sand text-[14px] transition-colors">
+      <Link
+        href={href}
+        className="hover-rule hover:text-sand text-[14px] transition-colors [--rule-color:var(--color-sand)]"
+      >
         {children}
       </Link>
     </li>

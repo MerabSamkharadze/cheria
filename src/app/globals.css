@@ -232,6 +232,135 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════
+   HOVER SYSTEM
+
+   One idea, two expressions: **an edge is drawn across the control**, always
+   on `--ease-knit`, always transform-only, never a cross-fade.
+
+   The axis carries the meaning, and both axes were already spoken for by the
+   rest of the system, so nothing new is being invented here:
+
+     vertical   — `knit-drift` already moves the cloth down on hover, so a box
+                  fills by RISING from its bottom edge (`hover-ink`)
+     horizontal — `index-rule`, `stitch-rule` and ActiveMark's `NAV_RULE` are
+                  all horizontal lines, so a bare link grows the SAME 2px rule
+                  from the left (`hover-rule`), which makes hover a preview of
+                  the active-nav state rather than a second vocabulary
+
+   Both animate `transform` on a pseudo-element, so a hover costs one
+   composited layer and never a layout or a paint. Colour is a custom property
+   at the call site, the way `--paste-color` and `--grain-color` already work.
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Shared by all three utilities below — they must move as one gesture.
+     `--ease-knit` is a strong ease-out, so 280ms reads as quick and settled;
+     at 400ms+ a button starts to feel like it is thinking. */
+  --hover-draw: 0.28s;
+}
+
+/* Boxed controls: solid buttons, outline buttons, icon buttons, chips.
+
+   `isolation: isolate` is LOAD-BEARING, not tidiness. The fill is a
+   `z-index: -1` pseudo-element (same construction as `pasted`), and without a
+   stacking context on the control itself a negative-z child paints behind the
+   control's OWN background — so on `bg-bark` the fill would be invisible and
+   on a bare element it would leak behind the page. With the stacking context
+   the paint order is: control background → fill → label. */
+@utility hover-ink {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--ink-color, var(--color-moss-deep));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--hover-draw) var(--ease-knit);
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    transform: scaleY(1);
+  }
+}
+
+/* Bare links: nav, footer, breadcrumb, mega-menu, a product title.
+
+   `inset: 0` on the fill above lands on the PADDING box, so on an outline
+   button the ink stops inside the border instead of covering it — which is
+   why these two can share one system without the outline variant needing its
+   own rule.
+
+   `.group:hover` is here so a card behaves as one object: hovering the
+   photograph draws the rule under the title. Tailwind's named groups
+   (`group/link`) do not carry the bare `group` class, so this cannot fire by
+   accident from the mega menu. */
+@utility hover-rule {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--rule-offset, -3px);
+    height: 2px;
+    background: var(--rule-color, var(--color-moss));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--hover-draw) var(--ease-knit);
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  .group:hover &::after {
+    transform: scaleX(1);
+  }
+}
+
+/* The arrow leaves along its own axis. 2–3px is the whole effect: at 13–16px
+   icon sizes anything more reads as the glyph jumping out of the button. */
+@utility nudge-ne {
+  transition: translate var(--hover-draw) var(--ease-knit);
+
+  :where(a, button):hover > &,
+  :where(a, button):focus-visible > & {
+    translate: 2px -2px;
+  }
+}
+
+@utility nudge-e {
+  transition: translate var(--hover-draw) var(--ease-knit);
+
+  :where(a, button):hover > &,
+  :where(a, button):focus-visible > & {
+    translate: 3px 0;
+  }
+}
+
+/* The state still changes instantly, so the affordance survives — it is only
+   the travel that goes. Same branch `knit-drift` takes. */
+@media (prefers-reduced-motion: reduce) {
+  .hover-ink::before,
+  .hover-rule::after,
+  .nudge-ne,
+  .nudge-e {
+    transition: none;
+  }
+
+  :where(a, button):hover > .nudge-ne,
+  :where(a, button):hover > .nudge-e,
+  :where(a, button):focus-visible > .nudge-ne,
+  :where(a, button):focus-visible > .nudge-e {
+    translate: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
    EDITORIAL / COLLAGE LAYER
 
    The knit system above makes the site feel like cloth. This one makes the

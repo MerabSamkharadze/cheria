@@ -30,9 +30,12 @@ export function Header() {
       <div className="page-shell flex h-[60px] items-center gap-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <BrandMark className="size-[26px]" />
-          <span className="text-[17px] leading-none font-bold tracking-[-0.01em]">
-            ჩერია ფოტინე
-          </span>
+          {/* Short form on purpose. The full "ჩერია ფოტინე" still carries the
+              legal/credit slots — the footer copyright line, the metadata
+              title and siteName — but the header lockup is the daisy plus one
+              word. MobileNav's drawer title is the same lockup in the same
+              60px bar and tracks it. */}
+          <span className="text-[17px] leading-none font-bold tracking-[-0.01em]">ჩერია</span>
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="მთავარი">
@@ -61,7 +64,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="hover:text-bark/60 has-data-active:text-bark relative pb-[9px] text-[14.5px] transition-colors has-data-active:font-medium"
+                className="hover-rule has-data-active:text-bark relative pb-[9px] text-[14.5px] has-data-active:font-medium [--rule-offset:0px]"
               >
                 {item.label}
                 {/* The static shell cannot know the active route, so the only
@@ -83,9 +86,9 @@ export function Header() {
             href="https://www.instagram.com/cheria_fotine/"
             target="_blank"
             rel="noopener noreferrer"
-            className="border-bark hover:bg-linen focus-visible:outline-marigold hidden items-center gap-1.5 border px-4 py-2 text-[13.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 lg:inline-flex"
+            className="hover-ink border-bark focus-visible:outline-marigold hidden items-center gap-1.5 border px-4 py-2 text-[13.5px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 lg:inline-flex [--ink-color:var(--color-rule)]"
           >
-            მოგვწერეთ <ArrowUpRight size={14} />
+            მოგვწერეთ <ArrowUpRight size={14} className="nudge-ne" />
           </a>
           <MobileNav categories={categories} collections={collections} />
         </div>

@@ -74,7 +74,7 @@ src/
   components/
     layout/Header.tsx           server shell; MegaMenu + MobileNav + ActiveMark are client leaves
     layout/BrandMark.tsx        the daisy, shared with the app icons
-    layout/Footer.tsx           dark band, full taxonomy, oversized wordmark
+    layout/Footer.tsx           dark band, DM call-to-action, full taxonomy
     layout/Breadcrumb.tsx       shared by PDP, category, collection, help pages
     layout/ProsePage.tsx        the /shipping and /care layout
     editorial/PastedPhoto.tsx   photo + offset rule + tilt + index caption
@@ -289,6 +289,16 @@ generic e-commerce model:
     numbers. `PastedLoop` picks inside the IntersectionObserver callback,
     which is both late enough to be per-visit and late enough to defer the
     fetch.
+
+18. **A `z-index: -1` fill needs a stacking context on its own control.**
+    `hover-ink` paints its fill as a negative-z `::before`, the same
+    construction `pasted` uses. On a bare element that works; on anything with
+    a background of its own — every solid button in the site — a negative-z
+    child paints *behind the parent's own background* and the fill silently
+    does nothing. `isolation: isolate` on the control is what fixes it, and it
+    is why that line sits in the utility rather than at the call sites. Same
+    trap applies if you ever reach for `z-[-1]` in a component.
+
 
 ## Commands
 

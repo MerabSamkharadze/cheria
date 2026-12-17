@@ -75,15 +75,15 @@ export default function Home() {
             </h1>
 
             <p className="text-bark-70 mt-6 max-w-[42ch] text-[16.5px] leading-relaxed">
-              ყოველი მარყუჟი ხელითაა — ბალაკლავები, ქუდები და ხელთათმნები, თქვენს ფერში,
-              მოქსოვილი თბილისში.
+              ბალაკლავები, ქუდები, ხელთათმნები. ყველაფერს ხელით ვქსოვთ, აქვე თბილისში —
+              და იმ ფერში, რომელიც თქვენ მოგწონთ.
             </p>
 
             <Link
               href="/shop"
-              className="bg-bark text-sand hover:bg-moss-deep mt-8 inline-flex items-center gap-2 px-8 py-4 text-[14.5px] font-medium transition-colors"
+              className="hover-ink bg-bark text-sand mt-8 inline-flex items-center gap-2 px-8 py-4 text-[14.5px] font-medium"
             >
-              ნახეთ ყველა <ArrowRight size={16} />
+              ნახეთ ყველა <ArrowRight size={16} className="nudge-e" />
             </Link>
           </div>
 
@@ -150,7 +150,7 @@ export default function Home() {
           </h2>
           <Link
             href="/collections"
-            className="text-bark-45 hover:text-bark text-[13px] transition-colors"
+            className="hover-rule text-bark-45 hover:text-bark text-[13px] transition-colors"
           >
             ყველა კოლექცია →
           </Link>
@@ -180,12 +180,12 @@ export default function Home() {
               ᲐᲮᲚᲐ
             </p>
             <h2 className="text-[clamp(28px,4.2vw,56px)] leading-[0.98] font-extrabold tracking-[-0.03em]">
-              ყველაზე მოთხოვნადი
+              რაც ყველაზე მოგწონთ
             </h2>
           </div>
           <Link
             href="/shop"
-            className="shrink-0 text-[14px] underline underline-offset-4 hover:no-underline"
+            className="hover-rule shrink-0 text-[14px]"
           >
             ყველას ნახვა
           </Link>
@@ -216,9 +216,15 @@ export default function Home() {
                 ორი ზუსტად ერთნაირი არ არსებობს
               </h2>
               <p className="text-paper/80 mt-6 max-w-[48ch] text-[15.5px] leading-relaxed">
-                ჩვენ არ გვაქვს საწყობი. ყოველი ნივთი თავიდან იქსოვება — იმ ფერში, რომელსაც
-                თქვენ აირჩევთ. სწორედ ამიტომ არ ჰგავს ორი ერთმანეთს.
+                საწყობი არ გვაქვს. რასაც შეუკვეთავთ, იმას თავიდან ვქსოვთ, თქვენს ფერში.
+                ამიტომაა, რომ ორი ერთნაირი არასდროს გამოდის.
               </p>
+              <Link
+                href="/about"
+                className="hover-rule text-paper/80 hover:text-paper mt-6 inline-flex items-center gap-2 text-[14.5px] transition-colors [--rule-color:var(--color-paper)]"
+              >
+                ისტორია სრულად <ArrowRight size={15} className="nudge-e" />
+              </Link>
             </div>
 
             {/* Pasted straight onto the knit, tilted the other way from the

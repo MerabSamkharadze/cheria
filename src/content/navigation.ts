@@ -7,8 +7,10 @@ import type { MotifId } from "./types";
  * drift from the content. Before this existed every nav label was a literal
  * in Header.tsx and all six pointed at "/".
  *
- * `/about`, `/contact` and `/cart` are deliberately absent: a primary-nav
- * link to a 404 is worse than a shorter nav.
+ * `/contact` and `/cart` are still deliberately absent: a primary-nav link to
+ * a 404 is worse than a shorter nav. `/about` now exists and is reachable
+ * from the mega-menu, the drawer, the footer and the home statement band —
+ * not from PRIMARY_NAV, which is a shopping nav and already five items long.
  */
 export type NavItem = { label: string; href: string; mega?: true };
 
@@ -47,6 +49,7 @@ export function getMenuColumns(): MenuColumn[] {
         // was a link to an empty grid. It comes back with real stock.
         { label: "კოლექციები", href: "/collections" },
         { label: "საჩუქრები", href: "/collections/gifts" },
+        { label: "ჩვენ შესახებ", href: "/about" },
       ],
     },
     { caps: "ᲙᲐᲢᲔᲒᲝᲠᲘᲔᲑᲘ", links: categories.slice(0, 4).map(asCategoryLink) },

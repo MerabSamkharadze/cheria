@@ -94,7 +94,7 @@ export function FilterControls({
         >
           <FacetList facets={facets} query={query} onToggle={toggle} />
           {active ? (
-            <button type="button" onClick={clear} className="text-bark-45 hover:text-bark mt-4 cursor-pointer text-[13px] underline underline-offset-4">
+            <button type="button" onClick={clear} className="hover-rule text-bark-45 hover:text-bark mt-4 cursor-pointer text-[13px] transition-colors">
               გასუფთავება
             </button>
           ) : null}
@@ -128,7 +128,7 @@ export function FilterControls({
                 commit({ ...query, sort: id });
               }}
               className={cn(
-                "hover:bg-linen block w-full cursor-pointer px-3 py-2 text-left text-[13.5px] transition-colors",
+                "hover-ink block w-full cursor-pointer px-3 py-2 text-left text-[13.5px] [--ink-color:var(--color-linen)]",
                 query.sort === id && "font-medium",
               )}
             >
@@ -157,7 +157,7 @@ export function FilterControls({
             <div className="border-rule flex h-[60px] shrink-0 items-center justify-between border-b px-5">
               <Dialog.Title className="text-[15px] font-medium">ფილტრი და დალაგება</Dialog.Title>
               <Dialog.Close asChild>
-                <button type="button" aria-label="დახურვა" className="hover:bg-linen -mr-2 grid size-11 cursor-pointer place-items-center transition-colors">
+                <button type="button" aria-label="დახურვა" className="hover-ink -mr-2 grid size-11 cursor-pointer place-items-center [--ink-color:var(--color-linen)]">
                   <X size={20} strokeWidth={1.6} />
                 </button>
               </Dialog.Close>
@@ -172,7 +172,7 @@ export function FilterControls({
                     onClick={() => commit({ ...query, sort: id })}
                     className={cn(
                       "cursor-pointer rounded-full border px-3 py-1.5 text-[13px] transition-colors",
-                      query.sort === id ? "border-bark bg-bark text-sand" : "border-rule hover:border-bark",
+                      query.sort === id ? "border-bark bg-bark text-sand" : "border-rule hover:border-bark hover-ink [--ink-color:var(--color-linen)]",
                     )}
                   >
                     {SORTS[id]}
@@ -251,7 +251,7 @@ function FacetList({
                       aria-pressed={selected.includes(o.id)}
                       className={cn(
                         "flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12.5px] transition-colors",
-                        selected.includes(o.id) ? "border-bark bg-bark text-sand" : "border-rule hover:border-bark",
+                        selected.includes(o.id) ? "border-bark bg-bark text-sand" : "border-rule hover:border-bark hover-ink [--ink-color:var(--color-linen)]",
                         o.count === 0 && "opacity-45",
                       )}
                     >

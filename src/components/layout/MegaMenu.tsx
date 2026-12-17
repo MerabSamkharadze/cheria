@@ -42,7 +42,7 @@ export function MegaMenu({
         className={cn(
           "focus-visible:outline-marigold relative flex cursor-pointer items-center gap-1 pb-[9px] text-[14.5px] transition-colors",
           "focus-visible:outline-2 focus-visible:outline-offset-2",
-          open ? "text-bark" : "hover:text-bark/60",
+          open ? "text-bark" : "hover-rule [--rule-offset:0px]",
         )}
       >
         {label}
@@ -93,7 +93,7 @@ export function MegaMenu({
                     <Link
                       href={l.href}
                       onNavigate={() => close()}
-                      className="hover:text-bark/60 group/link flex items-center gap-2 text-[14px] transition-colors"
+                      className="hover-rule group/link flex items-center gap-2 text-[14px]"
                     >
                       {l.motif ? (
                         <Motif id={l.motif} size={13} className="text-bark-45 shrink-0" />

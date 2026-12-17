@@ -251,6 +251,53 @@ for. The editorial framing lives in the heading blocks instead.
 Measured on the home page after the change: LCP 240 ms, zero layout shift,
 10.5 KB of CSS in total.
 
+## Hover
+
+Every control used to do the same one thing: swap a background colour over
+`transition-colors`. It worked and it said nothing. The replacement is **one
+gesture — an edge is drawn across the control** — on `--ease-knit`, over
+`--hover-draw` (280ms), animating `transform` on a pseudo-element and nothing
+else.
+
+The axis carries the meaning, and both axes were already spoken for, so no new
+vocabulary was invented:
+
+| | utility | what moves | goes on |
+|---|---|---|---|
+| vertical | `hover-ink` | the hover colour **rises from the bottom edge** (`scaleY`), like `knit-drift` already moves cloth downward | solid buttons, outline buttons, icon buttons, filter/sort pills, menu rows |
+| horizontal | `hover-rule` | a 2px rule **draws in from the left** (`scaleX`) — the same mark `ActiveMark` plants under the current nav item, so hover is a preview of the active state rather than a second language | nav, footer links, breadcrumb, mega-menu links, card titles, text links |
+| — | `nudge-ne` / `nudge-e` | the arrow travels 2–3px along its own axis | any `ArrowUpRight` / `ArrowRight` inside a control |
+
+Colour is a custom property at the call site, exactly like `--paste-color` and
+`--grain-color`: `--ink-color` (default `--color-moss-deep`), `--rule-color`
+(default `--color-moss`), `--rule-offset` (default `-3px`; nav items set `0px`
+so the hover rule lands precisely where `ActiveMark` will).
+
+Three things in there are load-bearing:
+
+- **`isolation: isolate` on `hover-ink`.** The fill is a `z-index: -1`
+  pseudo-element; without a stacking context on the control it paints behind
+  the control's own background and vanishes. ARCHITECTURE.md gotcha 18.
+- **`border-radius: inherit` on the fill.** Filters and swatches are the only
+  radius in the system, and without this line the ink rises as a rectangle
+  inside a round chip.
+- **`w-fit` on a card title.** The title link is block-level, so an un-sized
+  rule runs the whole grid column and reads as a divider under the card.
+
+**Outline buttons fill with `--color-rule`, not `--color-linen`.** Linen is
+barely a shade off sand, so the old `hover:bg-linen` was invisible on a
+bordered button — the animation only made that more obvious. `--color-rule`
+(#ddd5c2) is one palette step down and still ~10:1 against bark, which is what
+lets the label keep its colour: a wipe that also flips its text has to pass
+through a frame where the text matches the ground it is standing on.
+
+Two deliberate exceptions, both because the shape is wrong for the gesture:
+`ProductCard`'s save button (a `rounded-full` icon, keeps its `hover:text-wine`)
+and `IndexRow` (already carries its own rule-and-colour gesture).
+
+Reduced motion keeps the state change and drops the travel — the same branch
+`knit-drift` takes. The affordance survives; only the animation goes.
+
 ## Motion (planned, not built)
 
 Three effects the user singled out on oakame:
@@ -277,7 +324,7 @@ design forbids. Every borrowing was re-expressed rather than copied:
 | muted pill badge | rectangular `bg-sand/90` chip — pills stay reserved for filters and swatches |
 | "See why →" pill button | 0-radius `bg-moss text-sand` + `ArrowRight` |
 | star rating + superscript cents | nothing: there are no prices, and the placeholder ratings have since been deleted outright — see [VOICE.md](./VOICE.md) |
-| dark footer + oversized wordmark | see below |
+| dark footer + oversized wordmark | the dark footer, yes — see below. The wordmark is **gone**; it was tried both cropped and whole, and [Rejected approaches](#rejected-approaches-and-why) says why neither stayed |
 | availability counts on filters | kept — server-computed, genuinely useful |
 
 ### The dark footer is a section, not a theme
@@ -288,12 +335,11 @@ single-theme decision is about *themes*, not about whether a band may be dark.
 The home hero already paints the same value at 72%. **Do not "fix" this into a
 theme toggle.**
 
-The wordmark is `--color-bark-70` on `--color-bark`: tone-on-tone, which is
-this system's substitute for a shadow. It is `aria-hidden`, `select-none`, and
-translated down ~16% because Georgian Mtavruli has no descenders — without
-that, `overflow: clip` barely reads as a crop. It must carry `--font-display`
-with `font-stretch: 62.5%`: **FiraGO has zero Mtavruli glyphs**, so the
-failure mode is a silent fallback or tofu.
+There is **no oversized wordmark** in the footer any more, and adding one back
+is a decision, not a fix — see [Rejected approaches](#rejected-approaches-and-why).
+The band now closes on the copyright rule, which carries
+`pb-[clamp(28px,3.4vw,44px)]` so it ends on air rather than stopping dead under
+a 12.5px line.
 
 ### Motif shadows are opt-in
 
@@ -312,6 +358,26 @@ on sand in the mega-menu, so it is now `shadow={false}` by default.
   means 12 files for 12 yarn colours and a regeneration every time a colour is
   added. Their motifs are also generic (crosshatch, triangles); none of them
   weave a loop. Fine for a prototype, wrong for this project.
+- **The oversized footer wordmark** (`ᲩᲔᲠᲘᲐ ᲤᲝᲢᲘᲜᲔ` at `clamp(44px,13.2vw,200px)`,
+  `--color-bark-70` on `--color-bark`). Borrowed from houseplant.com's footer and
+  removed after seeing all three settings on the page:
+  - **Cropped** (`translate-y-[16%]` + the footer's `overflow-clip`, the original
+    build). A Latin bleed is legible because the crop eats what is expendable —
+    descenders, round overshoots. Mtavruli has neither; every letter ends flat on
+    the baseline, so the crop ate the letterforms, left blunt stems, and read as a
+    rendering fault rather than as a bleed. **The reasoning originally written here
+    had it backwards** — "Mtavruli has no descenders, so translate it down to make
+    the crop read" — and that is exactly why it looked broken.
+  - **Smaller** (~8.6vw, whole). Stops spanning the shell, so it reads as one big
+    centred line of text with no graphic intent. Worse than either extreme.
+  - **Whole, full width** (the 13.2vw clamp, no translate). Correct, and still cut:
+    legible, deliberate, and a third printing of a name the header and the
+    copyright line already carry. It bought height, not meaning.
+
+  If it is ever rebuilt, it only works at full shell width, never cropped, and
+  the footer needs `overflow-clip` back. `--font-display` with
+  `font-stretch: 62.5%` is non-negotiable there: **FiraGO has zero Mtavruli
+  glyphs**, so the failure mode is a silent fallback or tofu.
 - **shadcn/ui.** The design is deliberately specific (0 radius, no shadow, corner
   dots, celled header). Overriding shadcn's defaults is more work than writing
   ~15 primitives directly. Radix is still the right answer where accessibility is

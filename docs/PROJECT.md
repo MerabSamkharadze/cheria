@@ -78,7 +78,7 @@ The user supplied these and they are the standard to measure against:
   visitor scrolls that far, and reduced motion gets a still.
 - 42 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
 
-**Not built yet:** cart, order form, `/about`, `/contact`, `/sets/[slug]`,
+**Not built yet:** cart, order form, `/contact`, `/sets/[slug]`,
 i18n routing, the scroll-motion system, `/api/orders`.
 
 **Prices and sizes are deliberately absent from the UI.** Open question #1 below was

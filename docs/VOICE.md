@@ -42,10 +42,32 @@ against the source rather than against a paraphrase.
 | „ყველაზე ლრიგინალური საცურაო კოსტუმი მხოლოდ ჩერიაზე🤩⭐️" | typo and all |
 | „🤩🤩" | a caption that is only emoji |
 
+### A source we have not used: what she says out loud
+
+The captions are only half her writing. The reels are talking-head pieces, and
+**some of them burn her speech into the frame as Georgian subtitles** — a
+heavy outlined display face, usually in the upper third. `Df98AjBsdZl` and
+`DgSiRd1MYWs` both carry them; `DUjD9ORDBIG`, the pinned process reel, does
+not, and is audio only.
+
+That is a real corpus of her spoken register and nothing here draws on it,
+for one reason: reading stylised outlined Georgian off a video frame is
+unreliable. On one sampled frame the lower half of a line sat behind a hat.
+A misquote on her own site is worse than a smaller set of quotes, so the
+rule stands — **a sentence goes on the site only if it was read as text.**
+
+If you can hear the clips, transcribe them and the quotes here can grow. The
+browser tooling used to build this site captures frames, not sound.
+
 Bio, also verbatim: `🧶 ხელნაკეთი ნაქსოვი ჩანთები, ტანსაცმელი და აქსესუარები ·
 📦 შეკვეთები DM-ში · 🇬🇪 დამზადებულია საქართველოში`. The profile name is
 **ჩერია ✨**, not „ჩერია ფოტინე" — she says **ჩერიაზე**, treating the brand as
 a place you go.
+
+The site follows her there: the header lockup is `BrandMark` + **ჩერია**, and
+`MobileNav`'s drawer title mirrors it. The full „ჩერია ფოტინე" is kept for the
+slots that are a credit rather than a greeting — the footer copyright line,
+`title.template` and `openGraph.siteName`. Do not "complete" the header.
 
 ## What carries over, and what does not
 
@@ -53,6 +75,25 @@ The register of a caption is not the register of a product page. A caption is
 read once, scrolling, from someone whose face is on screen; a catalogue page is
 read by someone deciding whether to spend money with a stranger. So the voice
 transfers, the typography of the voice does not.
+
+**But the register transfers further than you think.** The first pass of this
+rewrite put her words into catalogue sentences and the brand's verdict was
+blunt: *შინაურული და არა დავარცხნილი* — homely, not combed. Taking her
+vocabulary while keeping an agency's syntax produces copy that quotes her
+without sounding like her. The sentence shape matters as much as the words:
+
+| Combed | Homely |
+|---|---|
+| „ყოველი შეკვეთა ცალკე იქსოვება თქვენთვის არჩეულ ფერში" | „რასაც შეუკვეთავთ, იმას თავიდან ვქსოვთ, თქვენს ფერში" |
+| „ვადა ნივთზეა დამოკიდებული" | „რა ნივთიცაა, იმაზეა დამოკიდებული" |
+| „ყველაზე ფართო ხაზი" | „აქ ყველაზე დიდი არჩევანია" |
+| „ყველაზე ხშირად საჩუქრად იკვეთება" | „ყველაზე ხშირად საჩუქრად მიდის" |
+| „ყველაზე მოთხოვნადი" | „რაც ყველაზე მოგწონთ" |
+
+The pattern: **active over passive** (ვქსოვთ, არა იქსოვება), **short clauses
+over subordinate stacking**, **the verb people actually use** (მიდის, გამოდის,
+მოგწონთ), and a willingness to start a sentence the way speech starts it —
+„აქედან დაიწყო ყველაფერი", „არაფერი გვაქვს წინასწარ მოქსოვილი".
 
 **Carried over**
 
@@ -76,6 +117,12 @@ transfers, the typography of the voice does not.
 - **Stretched vowels** („ულამაზესიიი", „ჩერიააზეეე") and typos. Caption
   texture, not page texture.
 - **„მხოლოდ დღეს!"** and other urgency, until there is a real offer behind it.
+- **„ყოველი მარყუჟი ხელითაა".** The first mock's headline, and the home H1 for
+  most of this project's life. It is a good line and it is *true* — but it is
+  studio copy, not the brand's: the dossier records **zero** occurrences of the
+  stem `მარყუჟ` across 94 posts, while she says ხელნაკეთი, ნაქსოვი and კროშე
+  constantly. The mock in `research/` still carries it. Do not reinstate it
+  from there and do not quote it as hers.
 - **Latin inside a Georgian sentence.** „შეკვეთა DM-ით" became „მოგვწერეთ".
   Where a Latin run is genuinely a name — `Instagram`, `@cheria_fotine` — it is
   wrapped in `lang="en"` so a screen reader does not read it with Georgian

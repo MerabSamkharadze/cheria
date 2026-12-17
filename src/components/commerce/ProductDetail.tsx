@@ -135,7 +135,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   "focus-visible:outline-2 focus-visible:outline-offset-2",
                   size === s.id
                     ? "border-bark bg-bark text-sand"
-                    : "border-rule hover:border-bark-45",
+                    : "border-rule hover:border-bark-45 hover-ink [--ink-color:var(--color-linen)]",
                 )}
               >
                 {s.label}
@@ -160,7 +160,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 aria-label="შემცირება"
-                className="hover:bg-linen grid w-11 place-items-center transition-colors"
+                className="hover-ink grid w-11 place-items-center [--ink-color:var(--color-linen)]"
               >
                 <Minus size={15} />
               </button>
@@ -169,7 +169,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 type="button"
                 onClick={() => setQty((q) => Math.min(9, q + 1))}
                 aria-label="გაზრდა"
-                className="hover:bg-linen grid w-11 place-items-center transition-colors"
+                className="hover-ink grid w-11 place-items-center [--ink-color:var(--color-linen)]"
               >
                 <Plus size={15} />
               </button>
@@ -188,7 +188,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 "focus-visible:outline-2 focus-visible:outline-offset-2",
                 soldOut
                   ? "bg-bark-45 text-sand cursor-not-allowed"
-                  : "bg-bark text-sand hover:bg-moss-deep",
+                  : "hover-ink bg-bark text-sand",
               )}
             >
               {soldOut
