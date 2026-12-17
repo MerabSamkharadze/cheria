@@ -14,7 +14,11 @@ it as a sand-coloured seam. A band, not a mode.
 ```
 ground      --color-sand       #F4F1E6   page background
             --color-linen      #EAE4D4   product photo panel, image placeholder
-            --color-paper      #FBF9F3   raised surface: dropdown, modal, sticky bar
+            --color-paper      #FBF9F3   raised surface: dropdown, modal, drawer body
+            --color-sage       #E4E3D2   the header bar and the drawer's title row — moss at
+                                         ~12% over sand, the only tinted ground. Paper was
+                                         tried there and read as a white band; linen as beige.
+                                         8% vanished into sand, 15% went grey; 12% is the dose.
 
 ink         --color-bark       #2B2419   body text — warm brown, never black
             --color-bark-70    #5C5240
@@ -126,8 +130,9 @@ label       12px / 1.4 / +0.08em
   ~36px, scrolls away with the page) carrying only the shipping sentence and
   the hero's own „ყველაფერს ხელით ვქსოვთ, აქვე თბილისში" — the one place a
   solid accent is used as a field above the fold. Under it the sticky bar on
-  `bg-paper` (the raised-surface tone, so the mega-menu panel hanging from it
-  reads as the same surface), `--header-h` tall (60px, 64px from `lg`),
+  `bg-sage`, a pale moss tint that steps the strip's colour down toward the
+  sand page (the mega-menu panel hanging from it stays `bg-paper`: a lighter
+  sheet under a tinted shelf), `--header-h` tall (60px, 64px from `lg`),
   closed by `border-b border-rule`. At `lg` it is a `1fr auto 1fr` grid —
   lockup, nav on the page's centre line, actions — and the nav items fill the
   bar's height so the active rule, the hover rule and the mega-menu's open
@@ -135,6 +140,20 @@ label       12px / 1.4 / +0.08em
   at every width: labelled from `md`, a square Instagram glyph below it. The
   wordmark is `ᲩᲔᲠᲘᲐ` in the display face at 75% width (`Wordmark` in
   `BrandMark.tsx`), shared with the drawer title.
+- **Two solid button colours, and each means one thing.** Moss is the order
+  channel and nothing else: the header CTA, the drawer CTA, the footer CTA
+  and the PDP's „მოგვწერეთ პირად შეტყობინებაში" — every solid moss control on
+  the site opens Instagram. Bark is an action inside the site: „ნახეთ ყველა"
+  on the hero, the filter sheet's apply. The PDP's add-to-cart row is an
+  outline button beneath the moss one until the cart exists; it must not be
+  promoted to a solid colour before then, because a visitor should be able to
+  tell at a glance which control actually buys something today.
+- **Product grids are 2 / 3 / 4 columns** (default / `md` / `xl`), never five:
+  with a catalogue this size five columns left an orphan row of three.
+- **Empty categories and collections stay out of navigation** — mega-menu,
+  drawer, footer, home index — until they have a product. A row ending in
+  "0" reads as unfinished. The directory pages still show them, with their
+  empty state.
 
 ## The app icons
 
@@ -312,18 +331,32 @@ and `IndexRow` (already carries its own rule-and-colour gesture).
 Reduced motion keeps the state change and drops the travel — the same branch
 `knit-drift` takes. The affordance survives; only the animation goes.
 
-## Motion (planned, not built)
+## Motion
 
 Three effects the user singled out on oakame:
 
-1. Word-by-word reveal on the hero heading — `opacity` per `<span>`, driven by scroll progress.
-2. Line-by-line highlight on a multi-line statement — read line dark, rest light.
-3. Fade + rise on section entry — 16px, 600ms, `cubic-bezier(.16,1,.3,1)` (that curve is `--ease-knit`).
+1. Word-by-word reveal on the hero heading — `opacity` per `<span>`, driven by scroll progress. *Not built.*
+2. Line-by-line highlight on a multi-line statement — read line dark, rest light. *Not built.*
+3. **Fade + rise on section entry — built**, as the `reveal` utility in
+   `globals.css`: 16px rise and a fade, on a `view()` scroll timeline over the
+   first 120px of the section's entry, `@supports`-gated and off under
+   `prefers-reduced-motion`.
 
-Intended implementation: `motion` (~18 KB, tree-shakeable) with `useScroll` +
-`useTransform`. CSS `animation-timeline: view()` is cheaper but support is still
-uneven; `motion` gives one behaviour everywhere. **Not installed yet** — do not
-add it until the scroll work actually starts.
+The plan said `motion` (~18 KB) with `useScroll` + `useTransform`, because CSS
+scroll-driven animations were unevenly supported. The built version is CSS
+only and the dependency is **still not installed**: a browser without
+`animation-timeline` skips the `@supports` block and shows the page, which is
+the whole argument — the effect can never hide content, costs no JavaScript,
+and follows the reader's scroll instead of a timer. Revisit `motion` only if
+effects 1 or 2 are built; they need per-word state that a view timeline does
+not express well.
+
+Where it goes: every section below the fold — the facts line, the index, the
+grid, the statement band, the collection directories, the results on `/shop`,
+„ესეც მოგეწონებათ" on the PDP. Never on a hero or anything else that is on
+screen at load, and never on a card: section-level is the dose. One constraint,
+recorded as ARCHITECTURE.md gotcha 19 — the section's scroller must be the
+viewport, so no `overflow: hidden` ancestors (`overflow: clip` is fine).
 
 ## Translating houseplant.com into this system
 
@@ -340,6 +373,16 @@ design forbids. Every borrowing was re-expressed rather than copied:
 | star rating + superscript cents | nothing: there are no prices, and the placeholder ratings have since been deleted outright — see [VOICE.md](./VOICE.md) |
 | dark footer + oversized wordmark | the dark footer, yes — see below. The wordmark is **gone**; it was tried both cropped and whole, and [Rejected approaches](#rejected-approaches-and-why) says why neither stayed |
 | availability counts on filters | kept — server-computed, genuinely useful |
+
+### The footer columns are an accordion on a phone
+
+Four `<details>`, one per column, closed under `sm` and forced open above it.
+Twenty-two links is most of a phone screen and the footer is on every page;
+side by side at `sm` a toggle would be noise, so the summary loses its `+` and
+its pointer there. Native `<details>`, like `MobileNav`'s groups and the PDP's
+rows — no state, no JavaScript, and the open column survives a navigation
+because it lives in the DOM. Forcing one open takes two declarations and is
+browser-specific; ARCHITECTURE.md gotcha 20 has the reason.
 
 ### The dark footer is a section, not a theme
 

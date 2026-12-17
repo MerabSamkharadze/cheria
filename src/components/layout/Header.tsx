@@ -23,8 +23,9 @@ const FOCUS = "focus-visible:outline-marigold focus-visible:outline-2 focus-visi
  *      site-wide, and the hero's own "we knit everything by hand, here in
  *      Tbilisi". No offer, no countdown, no urgency: there is nothing behind
  *      them yet.
- *   2. The sticky bar on `--color-paper`, which DESIGN.md defines as the
- *      raised-surface tone. Three zones at `lg`: lockup / nav / actions, on a
+ *   2. The sticky bar on `--color-sage`, a pale moss tint between the strip
+ *      and the sand page (paper was tried and read as a white band; sand
+ *      disappeared into the page). Three zones at `lg`: lockup / nav / actions, on a
  *      `1fr auto 1fr` grid so the nav sits on the page's centre line rather
  *      than wherever the wordmark happens to end. Nav items fill the bar's
  *      height and the active rule lands on its bottom edge, so hover, active
@@ -68,7 +69,7 @@ export function Header() {
         </div>
       </div>
 
-      <header className="border-rule bg-paper sticky top-0 z-50 border-b">
+      <header className="border-rule bg-sage sticky top-0 z-50 border-b">
         <div className="page-shell flex h-(--header-h) items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <Link
             href="/"

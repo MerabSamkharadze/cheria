@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
             src={hero.src}
             alt={hero.alt}
             fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
             className="object-cover transition-transform duration-[600ms] ease-knit group-hover:scale-[1.03]"
           />
         </Link>

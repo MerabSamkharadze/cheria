@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { getFullTaxonomy } from "@/content/navigation";
 import { InstagramGlyph } from "@/components/ui/InstagramGlyph";
 
@@ -48,7 +48,10 @@ export function Footer() {
           </a>
         </div>
 
-        <div className="grid gap-x-8 gap-y-9 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* gap-y collapses on a phone so the accordions' hairlines meet and
+            read as one stacked list, and opens up again once the columns sit
+            side by side. */}
+        <div className="grid gap-x-8 gap-y-0 py-4 sm:grid-cols-2 sm:gap-y-9 sm:py-10 lg:grid-cols-4">
           <Column caps="ᲛᲐᲦᲐᲖᲘᲐ">
             {categories.map((c) => (
               <FooterLink key={c.href} href={c.href}>
@@ -97,11 +100,32 @@ export function Footer() {
   );
 }
 
+/**
+ * An accordion on a phone, a plain column from `sm` up. Native <details>,
+ * like MobileNav's groups and the PDP's rows — no state, no JavaScript, and
+ * the open/closed state survives navigation because it lives in the DOM.
+ * The `sm`-and-up half of the behaviour is the `.footer-group` rule in
+ * globals.css; read the note there before changing either side.
+ *
+ * The group is NAMED (`group/col`). A bare `group` would make `hover-rule`
+ * fire for every link in the column at once — `.group:hover &::after` is in
+ * the utility itself, and that trap is written down in globals.css.
+ */
 function Column({ caps, children }: { caps: string; children: React.ReactNode }) {
   return (
     <nav aria-label={caps}>
-      <p className="font-display text-sand/50 mb-3.5 text-[11px] tracking-[0.15em]">{caps}</p>
-      <ul className="flex flex-col gap-2.5">{children}</ul>
+      <details className="footer-group group/col border-bark-70/40 border-b sm:border-b-0">
+        <summary className="font-display text-sand/50 flex cursor-pointer list-none items-center justify-between py-4 text-[11px] tracking-[0.15em] sm:mb-3.5 sm:cursor-default sm:py-0 [&::-webkit-details-marker]:hidden">
+          {caps}
+          <Plus
+            size={14}
+            strokeWidth={1.8}
+            aria-hidden="true"
+            className="transition-transform group-open/col:rotate-45 motion-reduce:transition-none sm:hidden"
+          />
+        </summary>
+        <ul className="flex flex-col gap-2.5 pb-5 sm:pb-0">{children}</ul>
+      </details>
     </nav>
   );
 }

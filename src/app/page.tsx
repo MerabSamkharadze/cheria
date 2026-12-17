@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { countByCategory, getCategories, getProducts, YARNS } from "@/content/source";
+import { cn } from "@/lib/cn";
 import { ProductGrid } from "@/components/commerce/ProductGrid";
 import { IndexRow } from "@/components/editorial/IndexRow";
 import { PastedLoop, type Clip } from "@/components/editorial/PastedLoop";
@@ -39,6 +40,9 @@ export default function Home() {
   const categories = getCategories();
   const counts = countByCategory();
   const products = getProducts();
+  // Same rule as navigation.ts: a numbered index that ends a line in "0"
+  // reads as unfinished, so an empty category waits until it has a piece.
+  const listed = categories.filter((c) => counts[c.id] > 0);
 
   // Derived, never typed out. The one claim this strip used to make that was
   // not checkable — "8–14 hours per piece" — came from an early mock, not
@@ -122,20 +126,27 @@ export default function Home() {
       </section>
 
       {/* ── facts ─────────────────────────────────────────────────────
-          The old sentence list, rebuilt as display numerals. */}
-      <div className="border-rule bg-paper border-b">
-        <dl className="page-shell grid grid-cols-3 divide-rule-soft divide-x">
-          {facts.map((f, i) => (
-            <div key={f.label} className={i === 0 ? "py-7 pr-6" : "py-7 pr-6 pl-6"}>
-              <dt className="sr-only">{f.label}</dt>
-              <dd>
-                <span className="block text-[clamp(26px,4.4vw,52px)] leading-none font-extrabold tracking-[-0.03em] tabular-nums">
-                  {f.value}
-                </span>
-                <span className="text-bark-45 mt-2 block text-[12.5px]">{f.label}</span>
-              </dd>
-            </div>
-          ))}
+          One line in the index's own voice — display numerals, a rule that
+          eats the space between — rather than three cells of oversized
+          figures over tiny captions, which read as a template's stat strip
+          and said the same three things louder. */}
+      <div className="reveal border-rule bg-paper border-b">
+        <dl className="page-shell flex flex-wrap items-baseline gap-x-6 gap-y-2.5 py-5 sm:gap-x-8 lg:py-6">
+          {facts.map((f, i) => {
+            const last = i === facts.length - 1;
+            return (
+              <div key={f.label} className={cn("flex items-baseline gap-4", !last && "sm:flex-1")}>
+                <dt className="sr-only">{f.label}</dt>
+                <dd className="flex items-baseline gap-2.5 whitespace-nowrap">
+                  <span className="font-display text-[clamp(22px,2.6vw,32px)] leading-none font-extrabold tabular-nums [font-stretch:62.5%]">
+                    {f.value}
+                  </span>
+                  <span className="text-bark-45 text-[12.5px]">{f.label}</span>
+                </dd>
+                {!last ? <span aria-hidden="true" className="index-rule hidden sm:block" /> : null}
+              </div>
+            );
+          })}
         </dl>
       </div>
 
@@ -143,7 +154,7 @@ export default function Home() {
           A magazine contents page. It is also the first real answer to
           "what else do you make?", which is the question a reel leaves
           people with. */}
-      <section className="page-shell py-[clamp(44px,6.5vw,88px)]">
+      <section className="reveal page-shell py-[clamp(44px,6.5vw,88px)]">
         <div className="mb-6 flex items-baseline justify-between gap-6">
           <h2 className="font-display text-[clamp(13px,1.6vw,15px)] tracking-[0.15em] [font-stretch:62.5%]">
             ᲡᲐᲠᲩᲔᲕᲘ
@@ -157,7 +168,7 @@ export default function Home() {
         </div>
 
         <ul className="divide-rule-soft border-rule-soft divide-y border-t border-b">
-          {categories.map((c, i) => (
+          {listed.map((c, i) => (
             <IndexRow
               key={c.slug}
               href={`/shop/${c.slug}`}
@@ -173,14 +184,14 @@ export default function Home() {
           The grid stays a grid: a collage of product cards would fight
           the comparison people come here to make. The editorial framing
           lives in the heading block instead. */}
-      <section className="page-shell pb-[clamp(44px,6.5vw,88px)]">
+      <section className="reveal page-shell pb-[clamp(44px,6.5vw,88px)]">
         <div className="border-rule mb-8 flex items-end justify-between gap-6 border-t pt-7">
           <div>
             <p className="font-display text-bark-45 mb-2.5 text-[11.5px] tracking-[0.15em] [font-stretch:62.5%]">
               ᲐᲮᲚᲐ
             </p>
             <h2 className="text-[clamp(28px,4.2vw,56px)] leading-[0.98] font-extrabold tracking-[-0.03em]">
-              რაც ყველაზე მოგწონთ
+              რაც ყველაზე მეტად მოგწონთ
             </h2>
           </div>
           <Link
@@ -198,7 +209,7 @@ export default function Home() {
           The knit band, with the grain laid over it on a wrapper —
           `paper-grain` and `knit-surface` both own ::after and cannot
           share an element. */}
-      <div className="paper-grain grain-light grain-soft">
+      <div className="reveal paper-grain grain-light grain-soft">
         <KnitSurface
           yarn="moss"
           gauge="chunky"

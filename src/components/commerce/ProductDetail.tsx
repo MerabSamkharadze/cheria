@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Check, Minus, Plus } from "lucide-react";
+import { ArrowUpRight, Check, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { InstagramGlyph } from "@/components/ui/InstagramGlyph";
 import { AVAILABILITY_COPY, AvailabilityDot } from "./AvailabilityDot";
 import { Badge } from "./Badge";
 import { Price } from "./Price";
@@ -154,7 +155,24 @@ export function ProductDetail({ product }: { product: Product }) {
             className="mb-4"
           />
 
-          <div className="flex items-stretch gap-2.5">
+          {/* The real order channel comes first and takes the colour. There
+              is no cart yet (PROJECT.md, phase 1), so the row under this is a
+              preview of one; this link is the only control on the page that
+              can complete a purchase today, and DESIGN.md's button rule —
+              moss means „მოგვწერეთ", bark means an action inside the site —
+              is what lets a visitor tell the two apart. */}
+          <a
+            href="https://www.instagram.com/cheria_fotine/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover-ink bg-moss text-sand focus-visible:outline-marigold flex items-center justify-center gap-2 px-6 py-3.5 text-[14.5px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <InstagramGlyph size={16} />
+            მოგვწერეთ პირად შეტყობინებაში
+            <ArrowUpRight size={16} className="nudge-ne" />
+          </a>
+
+          <div className="mt-2.5 flex items-stretch gap-2.5">
             <div className="border-bark flex items-center border">
               <button
                 type="button"
@@ -187,8 +205,8 @@ export function ProductDetail({ product }: { product: Product }) {
                 "focus-visible:outline-marigold flex-1 cursor-pointer px-6 py-3.5 text-[14.5px] font-medium transition-colors",
                 "focus-visible:outline-2 focus-visible:outline-offset-2",
                 soldOut
-                  ? "bg-bark-45 text-sand cursor-not-allowed"
-                  : "hover-ink bg-bark text-sand",
+                  ? "border-rule text-bark-45 cursor-not-allowed border"
+                  : "hover-ink border-bark text-bark border [--ink-color:var(--color-rule)]",
               )}
             >
               {soldOut

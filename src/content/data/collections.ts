@@ -20,7 +20,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "ვარსკვლავი",
     nameCaps: "ᲕᲐᲠᲡᲙᲕᲚᲐᲕᲘ",
     intro:
-      "ჩვენი ხელმოწერა. ვარსკვლავს ცალკე ვქსოვთ და ხელით ვაკერებთ — ბალაკლავაზეც, ქუდზეც, ხელთათმანზეც.",
+      "ჩვენი ხელწერა. ვარსკვლავს ცალკე ვქსოვთ და ხელით ვაკერებთ — ბალაკლავაზეც, ქუდზეც, ხელთათმანზეც.",
     yarn: "petrol",
     motif: "star",
     heroProduct: "star-hat",
@@ -115,7 +115,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     kind: "motif",
     name: "მელია",
     nameCaps: "ᲛᲔᲚᲘᲐ",
-    intro: "მელიის ქუდები და აქსესუარები. ბავშვებს ყველაზე ეს უყვართ.",
+    intro: "მელიის ქუდები და აქსესუარები. ბავშვებს ყველაზე მეტად ეს უყვართ.",
     yarn: "rust",
     motif: "fox",
     order: 9,

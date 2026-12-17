@@ -307,6 +307,28 @@ generic e-commerce model:
     is why that line sits in the utility rather than at the call sites. Same
     trap applies if you ever reach for `z-[-1]` in a component.
 
+19. **`reveal` needs the viewport as its scroller.** The utility animates on
+    `animation-timeline: view()`, which measures the element against its
+    nearest *scroll container*. Any ancestor with `overflow: hidden` or
+    `auto` becomes that container, the element never "enters" it, and the
+    section sits at opacity 0 for good. `overflow: clip` (the hero's
+    `overflow-x-clip`) does not create a scroll container and is safe. The
+    `to` keyframe ends on `translate: none`, not `0 0`: an identity translate
+    is still a transform, and a transformed ancestor is the containing block
+    for every `position: fixed` descendant.
+
+20. **Forcing a closed `<details>` open takes two declarations, not one.**
+    The footer columns are accordions under `sm` and plain columns above it,
+    which means the same element has to render open at one width and closed
+    at another. Chromium wraps the content in `::details-content` and hides
+    it with `content-visibility`; Firefox and Safari hide the children with
+    `display`. Writing either rule alone leaves the columns collapsed in half
+    the browsers, and `::details-content` is simply ignored where it is not
+    supported, so both are safe to ship together. Verified at the breakpoint:
+    639px collapsed, 641px open, via `checkVisibility({ contentVisibilityAuto:
+    true })` — `getBoundingClientRect()` still reports a height for content
+    hidden this way and will tell you it is visible when it is not.
+
 
 ## Commands
 

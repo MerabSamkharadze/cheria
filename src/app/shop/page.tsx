@@ -45,12 +45,14 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
 
       </div>
 
-      <h2 className="page-shell text-bark-45 font-display mt-[clamp(20px,3vw,40px)] mb-4 text-[11.5px] tracking-[0.15em]">
-        ᲧᲕᲔᲚᲐ ᲜᲘᲕᲗᲘ
-      </h2>
-      <Suspense fallback={<DefaultResults products={products} facetKeys={FACETS} />}>
-        <FilteredResults products={products} searchParams={searchParams} facetKeys={FACETS} />
-      </Suspense>
+      <div className="reveal">
+        <h2 className="page-shell text-bark-45 font-display mt-[clamp(20px,3vw,40px)] mb-4 text-[11.5px] tracking-[0.15em]">
+          ᲧᲕᲔᲚᲐ ᲜᲘᲕᲗᲘ
+        </h2>
+        <Suspense fallback={<DefaultResults products={products} facetKeys={FACETS} />}>
+          <FilteredResults products={products} searchParams={searchParams} facetKeys={FACETS} />
+        </Suspense>
+      </div>
     </main>
   );
 }

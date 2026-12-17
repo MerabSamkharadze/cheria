@@ -5,28 +5,25 @@ import { ProductCard } from "./ProductCard";
 /**
  * The card grid, previously copy-pasted into the home page and the PDP.
  *
- * The per-cell max-width is the thin-category guard: with two or three
- * products, `auto-fill, minmax(210px, 1fr)` stretches each card to ~460px at
- * desktop width and the page reads as broken. Capping the cell keeps a
- * two-product category looking deliberate instead of empty.
+ * Explicit columns rather than `auto-fill, minmax(210px, 1fr)`: with eight
+ * products the auto-fill landed on five columns at desktop width, which left
+ * a second row of three and an empty slot where the eye expects a card, and
+ * on a phone it collapsed to a single column of oversized photos. Two, three,
+ * four is what a catalogue this size reads as complete — and the fourth
+ * column only arrives at `xl`, so a card is never narrower than ~300px on a
+ * screen that can afford more.
+ *
+ * The per-cell max-width is the thin-category guard: a two-product category
+ * would otherwise stretch each card to the column, and at tablet width that
+ * is wider than the photographs were made for. ProductCard's `sizes` mirrors
+ * these breakpoints; change both or the image optimizer serves the wrong
+ * width.
  */
-export function ProductGrid({
-  products,
-  min = 210,
-  className,
-}: {
-  products: Product[];
-  min?: number;
-  className?: string;
-}) {
+const COLUMNS = "grid grid-cols-2 gap-[clamp(14px,2vw,26px)] md:grid-cols-3 xl:grid-cols-4 [&>*]:max-w-[340px]";
+
+export function ProductGrid({ products, className }: { products: Product[]; className?: string }) {
   return (
-    <div
-      className={cn(
-        "grid gap-[clamp(14px,2vw,26px)] [&>*]:max-w-[340px]",
-        className,
-      )}
-      style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))` }}
-    >
+    <div className={cn(COLUMNS, className)}>
       {products.map((p) => (
         <ProductCard key={p.slug} product={p} />
       ))}
@@ -39,13 +36,9 @@ export function ProductGrid({
  * from background tone rather than motion, which also means this needs no
  * prefers-reduced-motion branch.
  */
-export function ProductGridSkeleton({ count = 8, min = 210 }: { count?: number; min?: number }) {
+export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div
-      className="grid gap-[clamp(14px,2vw,26px)] [&>*]:max-w-[340px]"
-      style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))` }}
-      aria-hidden="true"
-    >
+    <div className={COLUMNS} aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="flex flex-col gap-3">
           <div className="bg-linen aspect-product w-full" />

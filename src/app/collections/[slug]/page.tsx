@@ -41,7 +41,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
       />
       {products.length === 0 ? (
         <div className="page-shell py-[clamp(28px,4vw,56px)]">
-          <EmptyCategory name={collection.name} />
+          <EmptyCategory />
         </div>
       ) : (
         <Suspense fallback={<DefaultResults products={products} facetKeys={FACETS} />}>

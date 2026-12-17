@@ -32,13 +32,29 @@ export const PRIMARY_NAV: NavItem[] = [
 export type MenuLink = { label: string; href: string; count?: number; motif?: MotifId };
 export type MenuColumn = { caps?: string; links: MenuLink[] };
 
+/**
+ * Empty categories and collections are left out of every navigation surface:
+ * mega-menu, drawer, footer, and the home index (page.tsx applies the same
+ * test). A row that ends in "0" reads as a site that is not finished rather
+ * than as a brand that has not knitted a scarf yet. The directory pages
+ * (/shop, /collections) still list them, with the EmptyCategory state behind
+ * each, so nothing becomes unreachable — and the first product added to one
+ * brings its row back by itself.
+ */
+function withProducts<Id extends string, T extends { id: Id }>(
+  items: T[],
+  counts: Record<Id, number>,
+): T[] {
+  return items.filter((item) => counts[item.id] > 0);
+}
+
 /** Serialisable data only — the Header is a Server Component and hands this
  *  to the client menu as props rather than passing components across. */
 export function getMenuColumns(): MenuColumn[] {
-  const categories = getCategories();
   const categoryCounts = countByCategory();
   const collectionCounts = countByCollection();
-  const motifs = getCollections("motif");
+  const categories = withProducts(getCategories(), categoryCounts);
+  const motifs = withProducts(getCollections("motif"), collectionCounts);
 
   const asCategoryLink = (c: (typeof categories)[number]): MenuLink => ({
     label: c.name,
@@ -73,18 +89,19 @@ export function getMenuColumns(): MenuColumn[] {
   ];
 }
 
-/** The drawer and the footer need the whole taxonomy, not a trimmed menu. */
+/** The drawer and the footer need the whole taxonomy, not a trimmed menu —
+ *  minus the empty rows, as above. */
 export function getFullTaxonomy() {
   const categoryCounts = countByCategory();
   const collectionCounts = countByCollection();
   return {
-    categories: getCategories().map((c) => ({
+    categories: withProducts(getCategories(), categoryCounts).map((c) => ({
       label: c.name,
       href: `/shop/${c.slug}`,
       count: categoryCounts[c.id],
       motif: c.motif,
     })),
-    collections: getCollections().map((c) => ({
+    collections: withProducts(getCollections(), collectionCounts).map((c) => ({
       label: c.name,
       href: `/collections/${c.slug}`,
       count: collectionCounts[c.id],

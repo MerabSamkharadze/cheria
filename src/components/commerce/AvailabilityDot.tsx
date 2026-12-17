@@ -52,7 +52,13 @@ export function AvailabilityDot({
   const copy = AVAILABILITY_COPY[availability];
   const detail = variant === "detail";
   // A lead time only means something while the piece is still being made.
-  const suffix = availability === "made-to-order" && leadTime ? ` — ${leadTime}` : "";
+  const lead = availability === "made-to-order" ? leadTime : undefined;
+  // The PDP says the whole thing: "მზადდება შეკვეთით — 7–10 სამუშაო დღე". A
+  // card says only the days. The marigold dot already carries "made to
+  // order" (DESIGN.md gives it that job), and the full clause wrapped to two
+  // lines under every product in the grid — the same eight words eight
+  // times over is noise, not information.
+  const text = detail ? copy.long + (lead ? ` — ${lead}` : "") : (lead ?? copy.short);
 
   return (
     <p
@@ -63,7 +69,7 @@ export function AvailabilityDot({
       )}
     >
       <span className={cn("size-1.5 shrink-0 rounded-full", copy.dot)} />
-      {(detail ? copy.long : copy.short) + suffix}
+      {text}
     </p>
   );
 }

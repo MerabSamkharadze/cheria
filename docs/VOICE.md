@@ -90,12 +90,52 @@ without sounding like her. The sentence shape matters as much as the words:
 | „ვადა ნივთზეა დამოკიდებული" | „რა ნივთიცაა, იმაზეა დამოკიდებული" |
 | „ყველაზე ფართო ხაზი" | „აქ ყველაზე დიდი არჩევანია" |
 | „ყველაზე ხშირად საჩუქრად იკვეთება" | „ყველაზე ხშირად საჩუქრად მიდის" |
-| „ყველაზე მოთხოვნადი" | „რაც ყველაზე მოგწონთ" |
+| „ყველაზე მოთხოვნადი" | „რაც ყველაზე მეტად მოგწონთ" |
 
 The pattern: **active over passive** (ვქსოვთ, არა იქსოვება), **short clauses
 over subordinate stacking**, **the verb people actually use** (მიდის, გამოდის,
 მოგწონთ), and a willingness to start a sentence the way speech starts it —
 „აქედან დაიწყო ყველაფერი", „არაფერი გვაქვს წინასწარ მოქსოვილი".
+
+### One grammar rule, because it was broken twice
+
+**`ყველაზე` modifies an adjective or an adverb, never a verb.** In front of a
+verb the superlative is **`ყველაზე მეტად`**. Everything already on the site
+gets this right where an adjective or adverb follows — ყველაზე დიდი არჩევანი,
+ყველაზე ნაზი, ყველაზე ხშირად საჩუქრად მიდის, ყველაზე მალე მზადდება — and got
+it wrong in both places where a verb followed:
+
+| Wrong | Right |
+|---|---|
+| „რაც ყველაზე **მოგწონთ**" | „რაც ყველაზე **მეტად** მოგწონთ" |
+| „ბავშვებს ყველაზე ეს **უყვართ**" | „ბავშვებს ყველაზე **მეტად** ეს უყვართ" |
+
+Speech drops `მეტად` and nobody misunderstands, which is why it survived a
+rewrite that was *about* sounding spoken. A heading is read, not heard. Before
+writing `ყველაზე`, look at the next word: if it is a verb, the sentence needs
+`მეტად`.
+
+### And one rule for the code, not the copy
+
+**Never build a Georgian sentence by concatenation.** Georgian inflects the
+noun, so a name dropped into a template lands in the wrong case far more often
+than not. `EmptyCategory` opened with `{name} ვქსოვთ` for months and shipped
+„შარფები ვქსოვთ" and „მელია ვქსოვთ" — `ვქსოვთ` governs its object in the
+**dative**, so those had to be „შარფებს" and „მელიას". It looked right only on
+the one facet whose name already ends in -ს („ბავშვებს"), which is exactly why
+nobody caught it.
+
+Two ways out, in order of preference:
+
+1. **Write a sentence that does not need the noun.** The empty state now says
+   „ვქსოვთ, უბრალოდ ფოტო ჯერ არ გვაქვს" — `CollectionHero` prints the name as
+   the `h1` directly above it, so the repetition bought nothing.
+2. **Store the inflected form in the data**, beside `name` and `nameCaps`, the
+   way `nameCaps` already stores capitals rather than deriving them.
+
+`toMtavruli()` has a sibling rule here: anything that transforms Georgian at
+render time is a bug waiting for the one word that does not follow the
+pattern. Check every new `{...}` inside a Georgian string.
 
 **Carried over**
 

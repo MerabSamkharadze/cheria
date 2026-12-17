@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
  * tab, the home screen and the header read as one brand instead of three
  * symbols. The icons invert it — sand petals on a full-bleed moss tile —
  * because a sand tile disappears into a light browser tab strip. Here the
- * header is already paper, so the petals carry the moss and no tile is needed:
+ * header is already a pale moss tint, so the petals carry the moss and no tile is needed:
  * a 28px dark square beside the wordmark reads as a missing image.
  *
  * It replaces a hand-drawn yarn-ball-and-hook, which scripts/make-icons.mjs

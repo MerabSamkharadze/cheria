@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
 
       <ProductDetail product={product} />
 
-      <section className="mt-[clamp(56px,8vw,112px)]">
+      <section className="reveal mt-[clamp(56px,8vw,112px)]">
         <h2 className="mb-7 text-[clamp(22px,2.6vw,30px)] font-extrabold tracking-[-0.01em]">
           ესეც მოგეწონებათ
         </h2>

@@ -40,7 +40,7 @@ export function MobileNav({
         <button
           type="button"
           aria-label="მენიუ"
-          className="hover-ink focus-visible:outline-marigold -mr-2.5 grid size-10 cursor-pointer place-items-center focus-visible:outline-2 lg:hidden [--ink-color:var(--color-linen)]"
+          className="hover-ink focus-visible:outline-marigold -mr-2.5 grid size-10 cursor-pointer place-items-center focus-visible:outline-2 lg:hidden [--ink-color:var(--color-sand)]"
         >
           <Menu size={20} strokeWidth={1.6} />
         </button>
@@ -54,10 +54,10 @@ export function MobileNav({
           aria-describedby={undefined}
           className="border-rule bg-paper fixed inset-y-0 right-0 z-[61] flex w-[min(92vw,420px)] flex-col border-l"
         >
-          <div className="border-rule flex h-(--header-h) shrink-0 items-center justify-between border-b px-5">
+          <div className="border-rule bg-sage flex h-(--header-h) shrink-0 items-center justify-between border-b px-5">
             {/* The header lockup itself, so the drawer's title row lines up
-                with the bar it replaced — same height, same daisy, same
-                capitals. See BrandMark.tsx. */}
+                with the bar it replaced — same height, same ground, same
+                daisy, same capitals. See BrandMark.tsx. */}
             <div className="flex items-center gap-2.5">
               <BrandMark className="size-7" />
               <Dialog.Title asChild>
@@ -68,7 +68,7 @@ export function MobileNav({
               <button
                 type="button"
                 aria-label="დახურვა"
-                className="hover-ink focus-visible:outline-marigold -mr-2 grid size-11 cursor-pointer place-items-center focus-visible:outline-2 [--ink-color:var(--color-linen)]"
+                className="hover-ink focus-visible:outline-marigold -mr-2 grid size-11 cursor-pointer place-items-center focus-visible:outline-2 [--ink-color:var(--color-sand)]"
               >
                 <X size={20} strokeWidth={1.6} />
               </button>

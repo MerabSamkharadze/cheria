@@ -51,7 +51,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
       />
       {products.length === 0 ? (
         <div className="page-shell py-[clamp(28px,4vw,56px)]">
-          <EmptyCategory name={category.name} />
+          <EmptyCategory />
         </div>
       ) : (
         // searchParams is read only inside this boundary, so the hero and the

@@ -10,6 +10,11 @@
   --color-sand: #f4f1e6;
   --color-linen: #eae4d4;
   --color-paper: #fbf9f3;
+  /* The one tinted ground: moss at ~12% over sand. Only the header bar and
+     the drawer's title row use it — a pale step between the moss strip above
+     and the sand page below, so the bar reads as part of the brand colour
+     rather than as a white strip. Paper was tried there and read as white. */
+  --color-sage: #e4e3d2;
 
   /* ink — warm brown, never black */
   --color-bark: #2b2419;
@@ -95,6 +100,35 @@
 @media (min-width: 64rem) {
   :root {
     --header-h: 64px;
+  }
+}
+
+/* ── Footer columns ──────────────────────────────────────────────────
+   One <details> per column: a real accordion on a phone, where the four
+   lists are 22 links and most of a screen, and a plain open column from
+   `sm` up, where they sit side by side and a toggle would be noise.
+
+   Forcing a closed <details> open takes TWO declarations, not one, and
+   writing either alone leaves the columns collapsed in half the browsers:
+   Chromium wraps the content in `::details-content` and hides it with
+   `content-visibility`, while Firefox and Safari hide the children with
+   `display`. The failure is also asymmetric — if both were to fail the
+   column stays collapsed but its summary still toggles, so the worst case
+   is an accordion on desktop, never unreachable links.
+
+   The summary keeps its `open` state while hidden, which is harmless: the
+   content is forced visible regardless of it.
+   ──────────────────────────────────────────────────────────────────── */
+@media (width >= 40rem) {
+  .footer-group::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  .footer-group > ul {
+    display: flex;
+  }
+  .footer-group > summary {
+    pointer-events: none;
   }
 }
 
@@ -468,5 +502,47 @@
 @media (prefers-reduced-motion: reduce) {
   .tilt {
     --tilt: 0deg;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOTION
+
+   Fade + rise on section entry — the effect DESIGN.md planned, built
+   without the `motion` dependency the plan assumed. A scroll-driven
+   animation on a view() timeline costs no JavaScript and no observer, the
+   fade follows the reader's own scroll instead of firing on a timer, and
+   it can never hide content: a browser without support skips the whole
+   @supports block and simply shows the page. Reduced motion is a media
+   query, not a code path. Only opacity and translate move, so it
+   composites. Sections already past the fold on load sit at 100%.
+
+   Needs the VIEWPORT as its scroller — an ancestor with `overflow: hidden`
+   or `auto` becomes the timeline's scroll container and the section never
+   fades in. `overflow: clip` is safe. ARCHITECTURE.md gotcha 19.
+   ══════════════════════════════════════════════════════════════════════ */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      /* Finished within 120px of scroll whatever the section's height, so a
+         tall grid does not stay translucent for half a screen. */
+      animation-range: entry 0% entry 120px;
+    }
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    /* `none`, not `0 0`: an identity translate is still a transform, and
+       a transformed ancestor becomes the containing block for any
+       position: fixed descendant. */
+    translate: none;
   }
 }

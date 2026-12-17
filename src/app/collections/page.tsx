@@ -40,7 +40,7 @@ export default function CollectionsPage() {
 
       <div className="page-shell py-[clamp(36px,5vw,72px)]">
         {groups.map((g, i) => (
-          <section key={g.caps} className={i > 0 ? "mt-[clamp(44px,6vw,88px)]" : undefined}>
+          <section key={g.caps} className={i > 0 ? "reveal mt-[clamp(44px,6vw,88px)]" : undefined}>
             <h2 className="text-bark-45 font-display mb-5 text-[11.5px] tracking-[0.15em]">
               {g.caps}
             </h2>
