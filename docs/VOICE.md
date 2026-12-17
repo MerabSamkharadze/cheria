@@ -186,6 +186,16 @@ window, no rating, no testimonial, no hours-per-piece — until the brand says
 so. `src/content/source.ts` enforces the first three with dev assertions that
 print a `[content]` block on `pnpm dev`. The rest is on you.
 
+**A claim has one home.** Saying it the same way everywhere is not the same
+as saying it everywhere. „ყველაზე ხშირად საჩუქრად მიდის" sat in three places
+at once — the გული collection, the საჩუქრები collection and /about — and by
+the third it read as filler rather than as a fact. It now sits only on
+/about, where it is the *reason* the packaging looks the way it does. Same
+for „ჩერიამ თავისი ხმა იპოვა", which is a turn in the story and belongs on
+the story page, not also in a motif intro; and for the signature claim, which
+is the ვარსკვლავი collection's („ჩვენი ხელწერა") and no one else's. Before
+repeating a sentence, ask what the second place adds that the first did not.
+
 Where a fact is genuinely known, say it plainly and say it the same way
 everywhere. Shipping is **„ვაგზავნით საქართველოში, ევროპასა და აშშ-ში"** in
 all eight products, on `/shipping`, on the product page and in the header's

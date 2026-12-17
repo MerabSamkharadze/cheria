@@ -33,7 +33,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "მზესუმზირა",
     nameCaps: "ᲛᲖᲔᲡᲣᲛᲖᲘᲠᲐ",
     intro:
-      "მზესუმზირის სერია, რომლითაც ჩერიამ თავისი ხმა იპოვა. გულს ცალკე ფერის ძაფით ვქსოვთ და ზემოდან ვაკერებთ.",
+      "მზესუმზირები ქუდზე, შარფსა და ხელთათმნებზე. გულს ცალკე ფერის ძაფით ვქსოვთ და ზემოდან ვაკერებთ.",
     yarn: "marigold",
     motif: "sunflower",
     heroProduct: "sunflower-set",
@@ -56,7 +56,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     kind: "motif",
     name: "გული",
     nameCaps: "ᲒᲣᲚᲘ",
-    intro: "გულიანი ბალაკლავები და აქსესუარები. ესენი ყველაზე ხშირად საჩუქრად მიდის.",
+    intro: "გულიანი ბალაკლავები და აქსესუარები. ღვინისფერზე ყველაზე კარგად გამოდის.",
     yarn: "wine",
     motif: "heart",
     order: 4,
@@ -152,7 +152,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     name: "საჩუქრები",
     nameCaps: "ᲡᲐᲩᲣᲥᲠᲔᲑᲘ",
     intro:
-      "კრაფტში ვფუთავთ, ჯუთის თასმითა და ეტიკეტით. ეს ნივთები ყველაზე ხშირად სწორედ საჩუქრად მიდის.",
+      "კრაფტში ვფუთავთ, ჯუთის თასმითა და ეტიკეტით. რაც აქ არის, საჩუქრად შევარჩიეთ.",
     yarn: "marigold",
     motif: "heart",
     heroProduct: "sunflower-set",
