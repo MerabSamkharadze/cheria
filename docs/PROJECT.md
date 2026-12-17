@@ -84,7 +84,14 @@ The user supplied these and they are the standard to measure against:
   used to say „დაემატა ✓" and add nothing; the heart on a card used to forget
   on every navigation. Both are real now, and saved pieces are listed on
   `/cart`.
-- 44 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
+- **The launch pass.** A share card for every route that is not a product
+  page — until it, a link pasted into a bio or a story rendered as a grey
+  box, which for a site whose whole job is to be landed on from a reel was
+  the quietest possible failure. Plus `sitemap.xml` built from the catalogue
+  (empty facets excluded, on the same grounds they are kept out of the nav),
+  `robots.txt`, and Vercel Analytics + Speed Insights, because the brief
+  opens on a conversion number and nothing here could measure it.
+- 47 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
 
 **Not built yet:** the order form, `/contact`, `/sets/[slug]`, i18n routing,
 two of the three scroll-motion effects, `/api/orders`.

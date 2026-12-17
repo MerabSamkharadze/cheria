@@ -132,6 +132,23 @@ colorways:  ["bubblegum", "violet"],
 colorShots: [0, 1],
 ```
 
+### The share card's photograph
+
+`public/og/card-photo.jpg` is `star-balaclava/1.jpg` — the signature motif,
+on the olive ground that reads as texture next to a sand panel — cropped to
+the card's right-hand block. `sips` ships with macOS, so no dependency:
+
+```bash
+sips -Z 660 public/products/star-balaclava/1.jpg --out /tmp/a.jpg   # 528×660
+sips -c 630 528 /tmp/a.jpg --out /tmp/b.jpg                         # 528×630, centred
+sips -s format jpeg -s formatOptions 68 /tmp/b.jpg --out public/og/card-photo.jpg
+```
+
+Quality 68 lands at ~80 KB. That number matters: `ImageResponse` has a 500 KB
+budget for the whole card, fonts included (ARCHITECTURE.md gotcha 24). The
+4:5 source barely needs cropping because the card's photo block is 528×630 —
+0.838 against the photographs' 0.8 — which is why the block is that size.
+
 ## Where the photos came from
 
 All images in `public/products/` are real frames from

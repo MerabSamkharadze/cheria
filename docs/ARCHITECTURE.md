@@ -11,7 +11,9 @@ eslint        10.17.0       + eslint-config-next 16.5.2
 lucide-react  1.92.0        icons
 clsx          2.1.1   \     cn() helper
 tailwind-merge 3.7.3  /
-@radix-ui/react-dialog 1.3.4  mobile nav drawer + mobile filter sheet
+@radix-ui/react-dialog 1.3.4  mobile nav drawer, filter sheet, cart drawer
+@vercel/analytics      2.0.1  \  page views + Core Web Vitals,
+@vercel/speed-insights 2.1.1  /  silent off Vercel
 
 node 24.21.0 · pnpm 12.4.2
 ```
@@ -23,6 +25,12 @@ case DESIGN.md explicitly carved out: a drawer needs a focus trap, `inert`
 background, scroll lock, Escape and focus restore, and every bug there is an
 accessibility regression on the primary mobile navigation. One install covers
 both the nav drawer and the filter sheet.
+
+The two Vercel packages are the only dependencies that are not about
+rendering a page. PROJECT.md opens on a measured claim — 0.38% of reel views
+became followers — and nothing else in this repo can say whether the site
+moved it. They are inert off Vercel and need Web Analytics and Speed Insights
+switched on in the project's dashboard.
 
 > **Read `node_modules/next/dist/docs/` before writing Next.js code.** This
 > version has breaking changes relative to most training data — see [AGENTS.md](../AGENTS.md).
@@ -65,6 +73,9 @@ src/
     collections/[slug]/     same shape as a category + loading.tsx
     shipping/, care/        thin help pages the footer links to
     cart/page.tsx           the order list — static half only; the list is browser-only
+    opengraph-image.tsx     the share card every route inherits but the PDPs
+    og-copy.ts              its two strings — the font subsets are cut from them
+    sitemap.ts, robots.ts   built from the catalogue; both read lib/site.ts
     product/[slug]/page.tsx generateStaticParams + breadcrumb + ProductDetail + related
   content/                  THE CONTENT LAYER — see "The seam" below
     types.ts                Category, Collection, Product + the id unions
@@ -105,14 +116,18 @@ src/
     cart.ts                 the order list: slug + yarn + qty, never a copy of a product
     saved.ts                the hearts
     order.ts                composeOrderMessage() + submitOrder() — the phase-2 seam
+    site.ts                 SITE_URL — metadataBase, sitemap and robots read it
     yarn.ts                 the 12 yarn colours — authoritative
     georgian.ts             toMtavruli(), for dev assertions only — never to render
     cn.ts                   clsx + tailwind-merge
 public/
   fonts/firago-{400,500,700}.woff2    self-built Georgian subset — do not replace
   products/<slug>/{1..5}.jpg          1200×1500, 4:5
+  og/og-{caps,text}.ttf               share-card subsets — `pnpm og`, see gotcha 24
+  og/card-photo.jpg                   528×630 crop for the card — see CONTENT.md
 scripts/
   make-icons.mjs                      redraws the three app icons — no deps
+  make-og-fonts.mjs                   recuts the share-card subsets — no deps
 ```
 
 ### The seam — `src/content/source.ts`
@@ -383,6 +398,18 @@ generic e-commerce model:
     the clipboard after the DM tab opens.
 
 
+24. **`next/og` reads ttf, otf and woff — never woff2, which is every font
+    in this repo.** Satori cannot use `public/fonts/firago-*.woff2` or the
+    next/font copy of Noto, so the share card carries its own pair of TTFs in
+    `public/og/`, cut by `pnpm og` to exactly the characters in
+    `src/app/og-copy.ts` at the axis positions the header uses. Two
+    consequences: a word added to the card without re-running `pnpm og`
+    renders as **nothing at all** — Satori drops glyphs it has no outline
+    for, silently — and the whole card, fonts and photograph included, has a
+    500 KB budget, which is why the photo is a pre-cropped 528×630 at 80 KB
+    and not the 1200×1500 original.
+
+
 ## Commands
 
 ```bash
@@ -391,11 +418,13 @@ pnpm build        # must pass before you call anything done
 pnpm exec next typegen && pnpm exec tsc --noEmit   # typegen FIRST — gotcha 7
 pnpm lint
 pnpm icons        # redraw favicon.ico, icon.svg, apple-icon.png
+pnpm og           # recut the share card's font subsets after editing og-copy.ts
 ```
 
-Build currently emits 44 pages: `/`, `/_not-found`, `/about`, `/cart`,
-`/shop`, `/collections`, `/shipping`, `/care`, the icons, 8 categories,
-13 collections, the 8 product pages and the three `[param]` shells.
+Build currently emits 47 pages: `/`, `/_not-found`, `/about`, `/cart`,
+`/shop`, `/collections`, `/shipping`, `/care`, the icons, `/opengraph-image`,
+`/sitemap.xml`, `/robots.txt`, 8 categories, 13 collections, the 8 product
+pages and the three `[param]` shells.
 
 ## Verification checklist
 

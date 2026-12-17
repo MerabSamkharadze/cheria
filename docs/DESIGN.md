@@ -411,6 +411,28 @@ a 12.5px line.
 reads as an embossed stitch on a knit ground and as a rendering defect at 13px
 on sand in the mega-menu, so it is now `shadow={false}` by default.
 
+## The share card
+
+`src/app/opengraph-image.tsx`, 1200×630, inherited by every route that does
+not set its own `openGraph.images` — so the product pages keep their
+photograph and everything else gets this.
+
+It is the site's own layout rather than a generic card: a sand panel
+(`#f4f1e6`) carrying the header's exact lockup — the daisy at the same 1.33×
+the capitals that `BrandMark` uses, `ᲩᲔᲠᲘᲐ` at wdth 75 / wght 700 — a 96×2
+moss rule, and one sentence the catalogue can back („ყველაფერს ხელით ვქსოვთ,
+აქვე თბილისში", the hero's own line). The photograph is a full-bleed 528×630
+block beside it, not a background.
+
+**No text sits on the photograph.** That is the whole reason for the split:
+a crop that works today stops working the moment the card's photo changes,
+and a share card is the one surface nobody re-checks. The type is on flat
+sand and cannot be lost in a shadow.
+
+Changing the words is a two-step edit: `src/app/og-copy.ts`, then `pnpm og`
+to recut the font subsets. ARCHITECTURE.md gotcha 24 says what happens if you
+forget the second step (the new letters render as nothing).
+
 ## Rejected approaches, and why
 
 - **WebGL / Three.js fabric simulation.** ~150 KB gzip, ~16 ms a frame, invisible
