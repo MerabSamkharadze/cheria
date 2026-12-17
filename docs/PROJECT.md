@@ -104,8 +104,8 @@ The user supplied these and they are the standard to measure against:
   `ADMIN_PASSWORD` on a deployment means 503, not an open page.
 - 47 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
 
-**Not built yet:** `/contact`, `/sets/[slug]`, an admin view, i18n routing,
-two of the three scroll-motion effects.
+**Not built yet:** `/contact`, `/sets/[slug]`, i18n routing, two of the three
+scroll-motion effects.
 
 **And one thing that is built but switched off.** `/order` works and stores
 what it is sent, but `notifyOrder` in `src/lib/notify.ts` is empty — nobody
