@@ -29,6 +29,7 @@ expensive to rediscover:
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, file map, data model, conventions, **gotchas**, verification checklist |
 | [docs/CONTENT.md](docs/CONTENT.md) | The catalogue, where the photos came from, how to add a product |
 | [docs/VOICE.md](docs/VOICE.md) | **How the site is allowed to talk** — the brand's own Instagram captions, what carries over and what does not, and the claims the catalogue may not make |
+| [docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md) | **How Cheria learns an order arrived** — why not Instagram, the Telegram group, and the one edit that switches the order form on |
 | [docs/SEO.md](docs/SEO.md) | **What Georgian search actually asks** — the keyword data behind every `<title>`, the structured-data graph, and the domain move |
 
 Seven things that bite newcomers:

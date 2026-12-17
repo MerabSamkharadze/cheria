@@ -15,7 +15,8 @@ import type { OrderPayload } from "./order-schema";
  * message she will certainly read. Filling this function in is the same edit
  * as promoting the form.
  *
- * When that day comes:
+ * The plan, the three-minute setup and the message format are written out
+ * in docs/NOTIFICATIONS.md. In short:
  *
  *   Telegram — one `fetch` to
  *   `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage` with

@@ -146,7 +146,12 @@ These are blocking a real launch, and no agent should invent answers for them:
    `details.sizing` are optional and unset, and the picker does not render.
    Supplying real ones is a data-only change.
 3. **A proper photoshoot.** See the photography constraint in [CONTENT.md](./CONTENT.md).
-4. **Is there a WhatsApp or Viber number, or an email?** Not blocking, but it
+4. **Where should an order notification go?** Telegram, most likely — she
+   has it, and [NOTIFICATIONS.md](./NOTIFICATIONS.md) has the plan and the
+   three-minute setup. Instagram cannot do it: Meta's API only lets a
+   business answer someone who wrote first. Until this is answered,
+   `notifyOrder` stays empty and `/order` stays unlinked.
+5. **Is there a WhatsApp or Viber number, or an email?** Not blocking, but it
    is the one answer that would let an order leave the site complete without
    a backend: `wa.me/?text=` carries the drafted list into the thread, where
    Instagram cannot. Today the clipboard stands in for that.
@@ -158,3 +163,5 @@ These are blocking a real launch, and no agent should invent answers for them:
 - [DESIGN.md](./DESIGN.md) — palette, typography, layout, motion, Georgian text rules
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — stack, file map, conventions, gotchas
 - [CONTENT.md](./CONTENT.md) — products, photo pipeline, how to add a product
+- [NOTIFICATIONS.md](./NOTIFICATIONS.md) — the plan for open question #4: why
+  Instagram cannot be the doorbell, and what Telegram takes

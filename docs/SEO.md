@@ -152,35 +152,101 @@ validating finds.
   commenters asking about shipping to Germany, and /shipping promises Europe
   and the US.
 
-## Moving to cheria.ge
+## The move to cheria.ge — done 2026-12-18
 
 `cheria.com` has been registered since 2002 and is parked on Afternic, i.e.
-for sale at a reseller's price. **`cheria.ge` is unregistered** (checked
-against `whois.nic.ge`, 2026-12-17), as is `cheriafotine.ge`.
+for sale at a reseller's price. **`cheria.ge` was free** and is now the
+production domain, registered through domenebi.ge (50 ₾ the first year, 25 ₾
+after) and delegated to Vercel's nameservers.
 
 The site was built for this move — `NEXT_PUBLIC_SITE_URL` in `src/lib/site.ts`
 is the only place the host appears, and `metadataBase`, `sitemap.ts`,
-`robots.ts` and `schema.ts` all read it. The order matters:
+`robots.ts` and `schema.ts` all read it. What actually happened, in order,
+because the order is the whole trick:
 
-1. Register `cheria.ge` and add it to the Vercel project as the production
-   domain.
-2. **Set `NEXT_PUBLIC_SITE_URL` to `https://cheria.ge` and redeploy**, before
-   submitting anything anywhere. Without it every canonical, every `@id` and
-   every sitemap URL still names the vercel.app host — which is worse than
-   the old no-op, because a canonical pointing at a different host is an
-   instruction to index that host instead. **The redeploy is not optional:**
-   `NEXT_PUBLIC_*` is inlined at build time, so changing the value in the
-   Vercel dashboard changes nothing until something rebuilds. Verified by
-   starting a production build with a different value in the environment and
-   watching it still emit `localhost:3000`.
-3. Verify in Search Console as a **Domain property** via the DNS TXT record
-   `.ge` lets you set. That covers `www`, every subdomain and both protocols
-   at once, and needs no code.
-4. Submit `https://cheria.ge/sitemap.xml`.
-5. Only then request indexing for `/`, `/shop` and the eight product pages.
+1. **`vercel domains add cheria.ge cheria` first, before touching the
+   registrar.** Adding the domain is what creates the zone at Vercel, with the
+   apex and wildcard ALIAS records already pointing at the project. Flipping
+   the nameservers first would have pointed the domain at an empty zone.
+2. Nameservers at domenebi.ge → `ns1.vercel-dns.com`, `ns2.vercel-dns.com`.
+3. `www.cheria.ge` added as a **308 to the apex**. Vercel's dialog defaults to
+   the opposite — a checkbox called "Redirect apex domains to www
+   (recommended)", pre-ticked — and taking that default would have made every
+   canonical on the site point at a host that redirects somewhere else.
+   The apex is canonical here; untick it.
+4. `NEXT_PUBLIC_SITE_URL` → `https://cheria.ge`, then a redeploy, because
+   `NEXT_PUBLIC_*` is inlined at build time: changing it in the dashboard
+   changes nothing until something rebuilds. Verified by starting a production
+   build with a different value in the environment and watching it still emit
+   `localhost:3000`.
+5. Search Console **Domain property**, verified by the TXT record — which
+   lives in Vercel's DNS now, not the registrar's, so `vercel dns add` put it
+   there. Then the sitemap, then an indexing request for `/` and `/shop`.
 
-Doing it in this order means Google never learns the vercel.app host, so there
-is no migration to undo, no 301 chain and no Change of Address request.
+Because it went in this order, Google never learned the vercel.app host: there
+is no migration to undo, no 301 chain and no Change of Address request. The
+old host still answers, and its canonical now points at `cheria.ge`, so a link
+pasted somewhere during the build consolidates instead of competing.
+
+### Four things that cost time, so they are written down
+
+- **The registrar sets parking nameservers on a new domain whether you asked
+  or not.** The paid "domain redirect" add-on was deliberately not bought, and
+  `parking1/parking2.domenebi.ge` were set anyway. Changing them is step one
+  after any `.ge` registration, not an optional tidy-up.
+- **A nameserver change at `.ge` lands in two stages.** `whois.nic.ge` showed
+  the new values immediately; the TLD's own zone kept publishing the old
+  delegation for a while after, and then public resolvers kept *their* cached
+  copy for the remainder of a 14400-second TTL. Quad9, OpenDNS and Yandex DNS
+  had the new answer while Google and Cloudflare still had the old one. To
+  test the site before your own resolver catches up:
+  `curl --resolve cheria.ge:443:$(dig +short A cheria.ge @9.9.9.9) https://cheria.ge/`
+- **Two one-time-code gates, both of which only a person can pass.** Saving
+  nameservers at domenebi.ge mails a code, and revealing an environment
+  variable in the Vercel dashboard mails another. The env var was changed with
+  `vercel env add … --force`, which overwrites in place — `vercel env rm`
+  refuses even with `--yes` and demands human approval, and removing a
+  variable to re-add it leaves a window where production has no host.
+- **The certificate lags the DNS.** `cheria.ge` resolved and still failed TLS
+  for about three minutes while Vercel issued the certificate; `www` had one
+  first. `ssl_verify_result=1` with `status=000` from curl is that state, not a
+  misconfiguration.
+
+## The other engines
+
+Google is not the only place this catalogue has to be found, and the second
+one is no longer really about Bing. **Bing's index is what Copilot and
+ChatGPT's search read**, so a Georgian crochet brand that is absent from it is
+absent from the answer an AI gives when someone asks where to buy a handmade
+balaclava — which, for a brand whose problem is discovery, is the same loss
+twice.
+
+Set up 2026-12-18, both on `cheria.ge`:
+
+- **Bing Webmaster Tools**, verified by a CNAME rather than by importing from
+  Search Console. The import is one click and it is the wrong click: it asks
+  for an OAuth grant over the whole Google account to save typing one DNS
+  record. The record (`<token> CNAME verify.bing.com`) went into Vercel's zone
+  with `vercel dns add`, the same place the Google TXT lives.
+- **The sitemap**, submitted there too. Bing says reports take up to 48 hours.
+
+### IndexNow
+
+`scripts/indexnow.mjs` + the key at `public/<key>.txt`, run with
+`pnpm indexnow`. It pushes every URL in the live sitemap to Bing, Yandex,
+Seznam and Naver at once; Google does not take part, so Search Console stays
+the channel there.
+
+It earns its place on the day a product is added. The sitemap updates the
+moment the build lands, but a crawler re-reads a sitemap on its own schedule —
+days, for a site with no authority yet. One request turns that into minutes.
+
+**The key file must contain the key and nothing else, not even a newline**,
+which is why it was written with `printf`. IndexNow fetches it to prove the
+submitter controls the host, and when it does not match, every URL in the
+request is dropped *while the API still answers 200* — a silent failure by
+design. The script checks the deployed copy before submitting for exactly that
+reason, and refuses rather than reporting a success nobody got.
 
 ## Verification checklist
 
