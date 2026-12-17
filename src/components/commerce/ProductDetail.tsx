@@ -13,9 +13,14 @@ import type { Product } from "@/content/types";
 export function ProductDetail({ product }: { product: Product }) {
   const [shot, setShot] = useState(0);
   const [color, setColor] = useState(0);
-  const [size, setSize] = useState<string | null>(
-    product.sizes.length === 1 ? product.sizes[0].id : null,
-  );
+  // The brand has published no measurements, so `sizes` is empty and the
+  // picker does not render at all — the same honesty rule as `price`. When
+  // real sizes arrive the block comes back and `needsSize` starts gating the
+  // button again; nothing else has to change.
+  const sizes = product.sizes ?? [];
+  const [size, setSize] = useState<string | null>(sizes.length === 1 ? sizes[0].id : null);
+  const needsSize = sizes.length > 1;
+  const sizeChosen = !needsSize || size !== null;
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -130,11 +135,12 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
         </div>
 
-        {/* size */}
+        {/* size — absent until the brand supplies real measurements */}
+        {sizes.length > 0 ? (
         <div className="border-rule-soft mt-5 border-t pt-5">
           <p className="text-bark-45 text-[13px]">ზომა</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {product.sizes.map((s) => (
+            {sizes.map((s) => (
               <button
                 key={s.id}
                 type="button"
@@ -154,6 +160,7 @@ export function ProductDetail({ product }: { product: Product }) {
             ))}
           </div>
         </div>
+        ) : null}
 
         {/* buy */}
         <div className="border-rule-soft mt-5 border-t pt-5">
@@ -189,7 +196,7 @@ export function ProductDetail({ product }: { product: Product }) {
               type="button"
               disabled={soldOut}
               onClick={() => {
-                if (!size) return;
+                if (!sizeChosen) return;
                 setAdded(true);
                 setTimeout(() => setAdded(false), 1400);
               }}
@@ -236,7 +243,9 @@ export function ProductDetail({ product }: { product: Product }) {
               ))}
             </ul>
           </Row>
-          <Row title="ზომები">{product.details.sizing}</Row>
+          {product.details.sizing ? (
+            <Row title="ზომები">{product.details.sizing}</Row>
+          ) : null}
           <Row title="მიწოდება">{product.details.shipping}</Row>
         </div>
       </div>

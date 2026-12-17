@@ -159,6 +159,11 @@ if (process.env.NODE_ENV !== "production") {
         `${at}: has a price. Prices are unknown (PROJECT.md open question #1) — remove it unless it came from the brand.`,
       );
     }
+    if (p.sizes?.length || p.details.sizing) {
+      problems.push(
+        `${at}: has sizing. Measurements are unknown (PROJECT.md open question #2) — remove them unless they came from the brand.`,
+      );
+    }
   }
 
   for (const f of [...Object.values(CATEGORIES), ...Object.values(COLLECTIONS)]) {

@@ -67,12 +67,19 @@ The user supplied these and they are the standard to measure against:
 - A footer carrying the whole taxonomy, plus `/shipping` and `/care`
 - URL-driven filtering and sorting, read on the server
 - `src/content/source.ts` — the content seam the CMS phase swaps out
-- 39 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
+- A home page art-directed as **editorial + collage** (the brand's chosen
+  direction): oversized type, a magazine index of the whole catalogue, pasted
+  and tilted photographs, paper grain, motifs used as stickers. CSS only —
+  LCP 240 ms, zero layout shift. See DESIGN.md.
+- Three silent 4 s loops from the brand's own Instagram, one picked per visit
+  in the statement band. Nothing — not even the poster — is fetched unless the
+  visitor scrolls that far, and reduced motion gets a still.
+- 42 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
 
 **Not built yet:** cart, order form, `/about`, `/contact`, `/sets/[slug]`,
 i18n routing, the scroll-motion system, `/api/orders`.
 
-**Prices are deliberately absent from the UI.** Open question #1 below was
+**Prices and sizes are deliberately absent from the UI.** Open question #1 below was
 never answered, so rather than keep invented numbers on the cards the `price`
 field is optional and unset, and the price slot renders nothing. The layout
 keeps the slot so real numbers need no redesign — see CONTENT.md for the
@@ -97,7 +104,10 @@ These are blocking a real launch, and no agent should invent answers for them:
 1. **Real prices.** Nothing in 94 posts carries a price. Everything currently in
    `src/lib/products.ts` is a market-rate estimate and is explicitly placeholder.
 2. **Real size chart.** Handmade pieces are often one-size; some have child/adult
-   variants. The current numbers are assumptions.
+   variants. Every measurement we had was our own estimate, so sizes were
+   removed from the UI on the same grounds as prices — `sizes` and
+   `details.sizing` are optional and unset, and the picker does not render.
+   Supplying real ones is a data-only change.
 3. **A proper photoshoot.** See the photography constraint in [CONTENT.md](./CONTENT.md).
 
 ## Related documents

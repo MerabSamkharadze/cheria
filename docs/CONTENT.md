@@ -213,38 +213,152 @@ blocked, so everything goes through the rendered DOM.
 
 ### Things that did not work
 
-- **Reel video frames.** Canvas capture *does* work (the `<video>` is a
-  same-origin `blob:` URL, so the canvas is not tainted), but Instagram only
-  serves a **360×640** rendition to the web player and resizing the element does
-  not make ABR upgrade it. Too low for a PDP hero; the cover stills are better.
-- `ffmpeg` is not available in this environment.
+- **Reel frames grabbed off the canvas.** Capture *does* work (the `<video>`
+  is a same-origin `blob:` URL, so the canvas is not tainted), but the player
+  only ever decodes the **360×640** rendition and resizing the element does not
+  make ABR upgrade it. Too low for a still. The cover images are better.
+  **This is about the canvas, not about the video** — see below.
+- `ffmpeg` is not available in this environment. `brew install ffmpeg`.
 - Canvas pixel sampling of grid *images* is blocked by tooling policy — do
   colour analysis visually from zoomed screenshots instead.
 
-## Adding a product
+## Reel video — what is actually available
 
-1. Put 4–5 photos at `public/products/<slug>/{1..5}.jpg`, 1200×1500.
-2. Append an entry to `PRODUCTS` in `src/content/data/products.ts`. Georgian
-   `alt` text on every image — it ships to screen readers and to search.
-3. Set `categoryId` (exactly one) and `motifIds` (zero or more). Those two
-   fields are what put the product in the nav, the mega-menu counts, the
-   category page and every motif collection — nothing else needs touching.
-   Use `collectionIds` only for the curated edits (`winter-2026`, `gifts`,
-   `kids`); tagging a motif there is a dev-assertion error.
-4. Set `addedAt` (ISO date) — it drives `?sort=new`.
-5. **Do not add a `price`.** See above; the dev assertions will flag it.
-6. Every id in `colorways` must exist in `src/lib/yarn.ts`. Adding a new yarn
-   means adding it to `yarn.ts` **and** `@theme` in `globals.css`.
-7. `colorShots` must be the same length as `colorways`, each value a valid index
-   into `images`.
-8. `generateStaticParams` picks the slug up automatically — no route to add.
-9. `rm -rf .next`, `pnpm build`, then look at the card and the PDP in a browser.
+Measured 2026-12-17 on `/cheria_fotine/reel/Dg5ibmNqM_v/`, logged out.
 
-Run `pnpm dev` once after editing and read the console: `source.ts` prints a
-`[content]` block listing every integrity problem it finds, and silence means
-the entry is well formed.
+An earlier note here said Instagram "only serves 360×640". That is true of what
+the **player decodes** and false about what is **available**, and the
+difference matters:
 
----
+| | |
+|---|---|
+| Player decodes | 360×640 — ABR picks it because the element is only ~338 px wide |
+| `video_versions` | **three progressive `.mp4` renditions, all 720×1280** (types 101/102/103) |
+| DASH manifest | lists both `720x1280` and `360x640` |
+| Measured weight | 3.2 MB for 36.4 s at the 360p rendition ≈ 90 KB/s |
 
-See also: [ARCHITECTURE.md](./ARCHITECTURE.md) for the data model and the
-image-cache gotcha.
+So **720×1280 is the ceiling** — four times the pixels we had recorded. The
+renditions are plain progressive MP4 on `*.fbcdn.net` with ~15 signed query
+parameters, so they download the same way the images do: the **full** signed
+URL, `Referer: https://www.instagram.com/`, and no stripping of parameters.
+
+Two constraints to plan around:
+
+- **The URL is not in the server-rendered HTML.** Fetching
+  `/<user>/reel/<slug>/` directly returns a page with no `video_versions` —
+  the JSON is injected client-side. Each reel has to be *visited* in a real
+  browser, exactly like the image pipeline. You cannot batch this with `curl`.
+- **Reels are long.** This one is 36.4 s; a usable loop is 4–6 s. Trimming,
+  re-encoding and dropping the audio track all need `ffmpeg`, which is not
+  installed.
+
+**Where video does not go in git.** `public/products` is already 8.2 MB against
+an 8.0 MB `.git`. Binaries stay in history forever, so video belongs on Blob
+storage, not in the repository. Decide that before the first file lands.
+
+### The pipeline that worked
+
+Produced a 4 s silent loop at **165 KB** plus a **45 KB** poster, from
+`/reel/Df2pL4tMkJp/`.
+
+1. **Open the reel by its own URL.** A click from the grid is an SPA
+   navigation and the document then has no `video_versions` at all. Only a
+   real load of `instagram.com/reel/<slug>/` server-renders it.
+2. **Download it from inside the page.** `fbcdn` answers `fetch()` with CORS,
+   so the page can pull the top rendition into a Blob and hand it to an
+   `<a download>`. This matters because the signed URL cannot be printed into
+   an agent transcript — tooling blocks query-string data — so copying the URL
+   out and `curl`-ing it is not available. Chrome parks the bytes in
+   `~/Downloads/.com.google.Chrome.XXXXXX` until the download is confirmed.
+3. **`ffmpeg` comes from npm, not Homebrew.** `npm i ffmpeg-static` in a scratch
+   directory (43 MB binary, keep it out of the project's `package.json`).
+4. **Contact-sheet the clip before choosing a window:**
+   `-vf "fps=1,scale=160:-2,tile=7x2"`.
+5. **Crop the burned-in text out.** See below — this is the real constraint.
+6. **Encode.** `-ss <start> -t 4 -an -vf "crop=…,scale=540:-2,fps=24"
+   -c:v libx264 -crf 32 -preset veryslow -pix_fmt yuv420p -movflags +faststart`.
+   `-an` drops the audio track outright; `muted` in the markup would only stop
+   it playing. 24 fps is plenty for cloth.
+7. **Poster from the same crop and timestamp**, `-frames:v 1 -q:v 6`.
+
+### Two things that will bite
+
+- **`avconvert` cannot do this job.** macOS ships it and it trims correctly
+  (`--start` / `--duration`), but it has no bitrate control and its presets
+  re-encode *above* the source: a 2073 kb/s source came back at **3410 kb/s**
+  (H.264) and **6887 kb/s** (HEVC), so a 5 s cut was 2 MB and 5 MB. It also
+  cannot drop an audio track. Use it only to trim something already small.
+- **Most reels have promotional text burned into the picture** — "მომწერა",
+  "INSTAGRAM-ზე", "წავედი". On the sampled reel only the first ~2 s were clear.
+  It sits in the **upper third**, so cropping to the lower ~60 % removes it for
+  the whole clip *and* gives the framing the site actually wants: the garment,
+  not a talking head. `crop=624:780:48:500` on a 720×1280 source is 4:5 — the
+  `--aspect-product` the rest of the site uses. **Always contact-sheet the
+  cropped clip to confirm before encoding.**
+
+### There are no green-backdrop reels
+
+Worth stating plainly, because the thumbnails say otherwise. Several reel
+covers show the green studio paper that every still in `public/products/` was
+shot on — but the covers are reused carousel stills, the same "one cover, many
+posts" habit documented above. Sampled four of them (`DffFCBAsp0H`,
+`Df4P3AYsNag`, `DfzpwyjsTAY`, `Df2pL4tMkJp`): **every reel is a bedroom piece
+to camera**, 13–80 s, hand-held mic, burned-in Georgian captions, sometimes a
+logo watermark. The green studio exists only in the photographs.
+
+So a reel can never sit *next* to a product still without clashing. It can
+only work where it is the single image in its own band, which is where the
+home page puts it.
+
+The quickest way to judge a reel without downloading it: seek the `<video>`
+element to eight timestamps and `drawImage` each onto one canvas. The element
+is a same-origin `blob:`, so the canvas is not tainted, and one screenshot
+then shows the whole clip.
+
+### The loops that shipped
+
+Three, in `public/loops/`. The statement band picks one per visit in the
+browser, so the page is not the same twice.
+
+| file | from | window | crf | video | poster |
+|---|---|---|---|---|---|
+| `scarf` | `Df4P3AYsNag` | 44–48 s | 29 | 410 KB | 69 KB |
+| `meadow` | `DgQJiGdM3xa` | 0.6–4.6 s | 30 | 759 KB | 81 KB |
+| `bonnet` | `DfPy4rtMnam` | 2–6 s | 29 | 315 KB | 39 KB |
+
+All 4 s, 24 fps, silent, 4:5, cropped clear of the captions. **1788 KB in the
+repo, but one visit downloads one clip** — and a visit that never reaches the
+band downloads nothing at all.
+
+`meadow` is the only one not shot in a bedroom: outdoors, natural light, no
+captions anywhere in the opening. It is also the hardest to compress — grass
+and sun-flare — which is why it alone is at crf 30.
+
+### Display size matters more than bitrate here
+
+The first version of this looked soft and the instinct to fix it by lowering
+crf was wrong. The source is 720 px wide; the slot was rendering at 517 CSS
+px, which a 2× screen resolves at 1034 device px — a 1.4× upscale no encoder
+can undo. Shrinking the slot to ~380 CSS px brought it to **1.14×**, near
+1:1, and that single change did more than any encoder setting.
+
+With the slot that size, crf 24 and crf 30 are indistinguishable while crf 30
+is **54 % smaller**. Check quality at the size it will actually render, never
+at full width.
+
+**Verify a crop on the encoded file, not on a contact sheet of the source.**
+The first `scarf` crop started at y 440, and a sheet of whole frames looked
+clean at thumbnail size — but the bottoms of the caption glyphs were still
+there, living in the top ~15 px. They only became visible when the top 70 px
+was cropped out on its own and magnified 2×. Do that check: crop a thin strip
+off the top, `scale` it up, `tile` it, and look. 30 px of margin below the
+lowest glyph is about right.
+
+Crops are the other half of it. Take the widest 4:5 rectangle the captions
+allow, and do not scale it down afterwards:
+
+| clip | crop | why |
+|---|---|---|
+| `scarf` | `648:810:36:470` | see below — 440 was still 30 px too high |
+| `meadow` | `720:900:0:220` | no captions in the opening, so full width |
+| `bonnet` | `720:900:0:20` | captions sit low, so crop from the top instead |

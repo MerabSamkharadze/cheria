@@ -1,97 +1,240 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getProducts } from "@/content/source";
+import { countByCategory, getCategories, getProducts, YARNS } from "@/content/source";
 import { ProductGrid } from "@/components/commerce/ProductGrid";
+import { IndexRow } from "@/components/editorial/IndexRow";
+import { PastedLoop, type Clip } from "@/components/editorial/PastedLoop";
+import { PastedPhoto } from "@/components/editorial/PastedPhoto";
 import { KnitSurface } from "@/components/texture/KnitSurface";
+import { Motif } from "@/components/texture/Motif";
+
+/**
+ * The statement band picks one of these per visit. All three are 4 s, silent,
+ * 4:5 and cropped clear of the captions the brand burns into its reels — see
+ * CONTENT.md. Rendered at ~340 px, which is roughly their own pixel width on
+ * a 2× screen, so none of them is being upscaled.
+ */
+const BAND_CLIPS: Clip[] = [
+  {
+    src: "/loops/scarf.mp4",
+    poster: "/loops/scarf.jpg",
+    label: "მზესუმზირის შარფი და ხელთათმნები მოდელზე",
+  },
+  {
+    src: "/loops/meadow.mp4",
+    poster: "/loops/meadow.jpg",
+    label: "გრანი-კვადრატების ჟაკეტი, გადაღებული გარეთ",
+  },
+  {
+    src: "/loops/bonnet.mp4",
+    poster: "/loops/bonnet.jpg",
+    label: "მზესუმზირის კაპიუშონი ახლო ხედიდან",
+  },
+];
+
+/** Two digits, so the index column never changes width. */
+const n = (i: number) => String(i + 1).padStart(2, "0");
 
 export default function Home() {
+  const categories = getCategories();
+  const counts = countByCategory();
+  const products = getProducts();
+
+  // Derived, never typed out. The one claim this strip used to make that was
+  // not checkable — "8–14 hours per piece" — came from an early mock, not
+  // from the brand, so it is gone on the same grounds as the prices and the
+  // sizes. These three come from the catalogue itself and cannot drift.
+  const facts = [
+    { value: "100%", label: "ხელნაკეთი" },
+    { value: String(Object.keys(YARNS).length), label: "ძაფის ფერი" },
+    { value: String(categories.length), label: "კატეგორია" },
+  ];
+
   return (
     <main>
-      {/* ── hero: a real photo, text sat on the quiet side of the frame ── */}
-      <section className="relative">
-        <div className="bg-linen relative h-[min(78svh,680px)] w-full overflow-hidden">
-          <Image
-            src="/products/sunflower-set/1.jpg"
-            alt="მოდელი ჩერიას მზესუმზირის ნაკრებში — ქუდი, შარფი და ხელთათმნები"
-            fill
-            preload
-            loading="eager"
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover object-[50%_36%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#2b2419]/72 via-[#2b2419]/18 to-transparent" />
+      {/* ── hero ──────────────────────────────────────────────────────
+          Editorial split rather than a photo with text laid over it: the
+          type column carries the page and the photographs are pasted
+          beside it. Everything stays inside the right-hand column's box,
+          so no rotated edge can push a horizontal scrollbar onto the
+          page. */}
+      <section className="paper-grain grain-strong border-rule overflow-x-clip border-b">
+        <div className="page-shell grid items-center gap-x-12 gap-y-14 py-[clamp(36px,5.5vw,76px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)]">
+          <div>
+            <p className="font-display text-bark-45 mb-5 flex items-center gap-3 text-[11.5px] tracking-[0.15em] [font-stretch:62.5%]">
+              ᲖᲐᲛᲗᲠᲘᲡ ᲙᲝᲚᲔᲥᲪᲘᲐ
+              <span className="index-rule max-w-[72px]" />
+              2026
+            </p>
 
-          <div className="absolute inset-x-0 bottom-0">
-            <div className="page-shell pb-11">
-              <p className="text-paper/70 font-display mb-3 text-[11.5px] tracking-[0.15em]">
-                ᲖᲐᲛᲗᲠᲘᲡ ᲙᲝᲚᲔᲥᲪᲘᲐ 2026
-              </p>
-              <h1 className="text-paper max-w-[15ch] text-[clamp(34px,5.6vw,68px)] leading-[1.04] font-extrabold tracking-[-0.02em]">
-                ყოველი მარყუჟი ხელითაა გაკეთებული
-              </h1>
-              <p className="text-paper/85 mt-4 max-w-[44ch] text-[16.5px] leading-relaxed">
-                ნაქსოვი ბალაკლავები, ქუდები და ხელთათმნები — დამზადებულია თბილისში, შეკვეთით,
-                თქვენს ფერში.
-              </p>
-              <Link
-                href="/shop"
-                className="bg-sand text-bark hover:bg-paper mt-7 inline-flex items-center gap-2 px-7 py-3.5 text-[14.5px] font-medium transition-colors"
-              >
-                კოლექციის ნახვა <ArrowRight size={16} />
-              </Link>
-            </div>
+            <h1 className="max-w-[11ch] text-[clamp(42px,7.4vw,104px)] leading-[0.94] font-extrabold tracking-[-0.035em]">
+              ყოველი მარყუჟი ხელითაა
+            </h1>
+
+            <p className="text-bark-70 mt-6 max-w-[42ch] text-[16.5px] leading-relaxed">
+              ნაქსოვი ბალაკლავები, ქუდები და ხელთათმნები — დამზადებულია თბილისში, შეკვეთით,
+              თქვენს ფერში.
+            </p>
+
+            <Link
+              href="/shop"
+              className="bg-bark text-sand hover:bg-moss-deep mt-8 inline-flex items-center gap-2 px-8 py-4 text-[14.5px] font-medium transition-colors"
+            >
+              კოლექციის ნახვა <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="relative pb-[72px]">
+            <PastedPhoto
+              src="/products/sunflower-set/1.jpg"
+              alt="მოდელი ჩერიას მზესუმზირის ნაკრებში — ქუდი, შარფი და ხელთათმნები"
+              sizes="(max-width: 1024px) 92vw, 46vw"
+              priority
+              className="ml-auto w-[74%]"
+              frameClassName="aspect-[4/5]"
+            />
+
+            {/* The pasted-on layer. Narrow enough at every width that its
+                tilted corner stays inside the gutter, and dropped far enough
+                that its caption clears the photograph it overlaps — the
+                column reserves that band with `pb`. */}
+            <PastedPhoto
+              src="/products/star-balaclava/2.jpg"
+              alt="ნავთისფერი ბალაკლავა დიდი წითელ-ყვითელი ვარსკვლავით"
+              sizes="(max-width: 1024px) 42vw, 21vw"
+              tilt
+              index="01"
+              caption="ვარსკვლავიანი ბალაკლავა"
+              className="absolute bottom-0 left-0 w-[42%]"
+              frameClassName="aspect-square"
+            />
+
+            <Motif
+              id="star"
+              size={72}
+              className="text-marigold absolute top-[4%] left-[2%] -rotate-12 lg:left-[6%]"
+            />
           </div>
         </div>
       </section>
 
-      {/* ── trust strip ─────────────────────────────────────────────── */}
+      {/* ── facts ─────────────────────────────────────────────────────
+          The old sentence list, rebuilt as display numerals. */}
       <div className="border-rule bg-paper border-b">
-        <ul className="page-shell text-bark-70 grid gap-y-3 py-5 text-[13.5px] sm:grid-cols-3">
-          <li>
-            <b className="text-bark font-medium">100% ხელნაკეთი</b> · ერთ ნივთზე 8–14 საათი
-          </li>
-          <li>
-            <b className="text-bark font-medium">თქვენს ფერში</b> · 12 ძაფის ფერი
-          </li>
-          <li>
-            <b className="text-bark font-medium">ვაგზავნით მსოფლიოში</b> · ევროპა და აშშ
-          </li>
-        </ul>
+        <dl className="page-shell grid grid-cols-3 divide-rule-soft divide-x">
+          {facts.map((f, i) => (
+            <div key={f.label} className={i === 0 ? "py-7 pr-6" : "py-7 pr-6 pl-6"}>
+              <dt className="sr-only">{f.label}</dt>
+              <dd>
+                <span className="block text-[clamp(26px,4.4vw,52px)] leading-none font-extrabold tracking-[-0.03em] tabular-nums">
+                  {f.value}
+                </span>
+                <span className="text-bark-45 mt-2 block text-[12.5px]">{f.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <div className="page-shell">
-        <section className="py-[clamp(48px,7vw,96px)]">
-          <div className="mb-8 flex items-end justify-between gap-6">
-            <h2 className="text-[clamp(26px,3.4vw,42px)] leading-tight font-extrabold tracking-[-0.015em]">
+      {/* ── index ─────────────────────────────────────────────────────
+          A magazine contents page. It is also the first real answer to
+          "what else do you make?", which is the question a reel leaves
+          people with. */}
+      <section className="page-shell py-[clamp(44px,6.5vw,88px)]">
+        <div className="mb-6 flex items-baseline justify-between gap-6">
+          <h2 className="font-display text-[clamp(13px,1.6vw,15px)] tracking-[0.15em] [font-stretch:62.5%]">
+            ᲡᲐᲠᲩᲔᲕᲘ
+          </h2>
+          <Link
+            href="/collections"
+            className="text-bark-45 hover:text-bark text-[13px] transition-colors"
+          >
+            კოლექციები →
+          </Link>
+        </div>
+
+        <ul className="divide-rule-soft border-rule-soft divide-y border-t border-b">
+          {categories.map((c, i) => (
+            <IndexRow
+              key={c.slug}
+              href={`/shop/${c.slug}`}
+              index={n(i)}
+              name={c.nameCaps}
+              count={counts[c.id]}
+            />
+          ))}
+        </ul>
+      </section>
+
+      {/* ── featured ──────────────────────────────────────────────────
+          The grid stays a grid: a collage of product cards would fight
+          the comparison people come here to make. The editorial framing
+          lives in the heading block instead. */}
+      <section className="page-shell pb-[clamp(44px,6.5vw,88px)]">
+        <div className="border-rule mb-8 flex items-end justify-between gap-6 border-t pt-7">
+          <div>
+            <p className="font-display text-bark-45 mb-2.5 text-[11.5px] tracking-[0.15em] [font-stretch:62.5%]">
+              ᲐᲮᲚᲐ
+            </p>
+            <h2 className="text-[clamp(28px,4.2vw,56px)] leading-[0.98] font-extrabold tracking-[-0.03em]">
               ყველაზე მოთხოვნადი
             </h2>
-            <Link href="/shop" className="text-[14px] underline underline-offset-4">
-              ყველას ნახვა
-            </Link>
           </div>
-
-          <ProductGrid products={getProducts()} />
-        </section>
-      </div>
-
-      {/* ── one knit band: the texture system earning its keep as a
-             section ground rather than as a stand-in for photography ── */}
-      <KnitSurface yarn="moss" gauge="chunky" quiet as="section" className="py-[clamp(48px,7vw,88px)]">
-        <div className="page-shell">
-          <p className="text-paper/70 font-display mb-3 text-[11.5px] tracking-[0.15em]">
-            ᲩᲕᲔᲜ ᲨᲔᲡᲐᲮᲔᲑ
-          </p>
-          <h2 className="text-paper max-w-[18ch] text-[clamp(24px,3.2vw,40px)] leading-[1.1] font-extrabold tracking-[-0.015em]">
-            ყველაფერი ხელით იქსოვება. ორი ზუსტად ერთნაირი არ არსებობს.
-          </h2>
-          <p className="text-paper/80 mt-4 max-w-[50ch] text-[15.5px] leading-relaxed">
-            ჩვენ არ გვაქვს საწყობი. ყოველი შეკვეთა ცალკე იქსოვება თქვენთვის არჩეულ ფერში —
-            ამიტომაც გვჭირდება რამდენიმე დღე.
-          </p>
+          <Link
+            href="/shop"
+            className="shrink-0 text-[14px] underline underline-offset-4 hover:no-underline"
+          >
+            ყველას ნახვა
+          </Link>
         </div>
-      </KnitSurface>
+
+        <ProductGrid products={products} />
+      </section>
+
+      {/* ── statement ─────────────────────────────────────────────────
+          The knit band, with the grain laid over it on a wrapper —
+          `paper-grain` and `knit-surface` both own ::after and cannot
+          share an element. */}
+      <div className="paper-grain grain-light grain-soft">
+        <KnitSurface
+          yarn="moss"
+          gauge="chunky"
+          quiet
+          as="section"
+          className="py-[clamp(52px,8vw,104px)]"
+        >
+          <div className="page-shell grid items-center gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)]">
+            <div>
+              <p className="font-display text-paper/70 mb-4 flex items-center gap-3 text-[11.5px] tracking-[0.15em] [font-stretch:62.5%]">
+                ᲩᲕᲔᲜ ᲨᲔᲡᲐᲮᲔᲑ
+                <Motif id="daisy" size={18} className="text-marigold" />
+              </p>
+              <h2 className="text-paper max-w-[16ch] text-[clamp(28px,4.6vw,64px)] leading-[0.98] font-extrabold tracking-[-0.03em]">
+                ორი ზუსტად ერთნაირი არ არსებობს
+              </h2>
+              <p className="text-paper/80 mt-6 max-w-[48ch] text-[15.5px] leading-relaxed">
+                ჩვენ არ გვაქვს საწყობი. ყოველი შეკვეთა ცალკე იქსოვება თქვენთვის არჩეულ ფერში —
+                ამიტომაც გვჭირდება რამდენიმე დღე.
+              </p>
+            </div>
+
+            {/* Pasted straight onto the knit, tilted the other way from the
+                hero's so the two do not read as a repeated device. The
+                offset rule behind it reads as light on the dark ground.
+
+                A moving clip rather than a still because the claim above —
+                that no two pieces are alike — is about the stitches, and the
+                stitches only read as handmade when they move. One of the
+                three is chosen in the browser, and nothing at all is fetched
+                unless the visitor scrolls this far. */}
+            <PastedLoop
+              clips={BAND_CLIPS}
+              tilt
+              className="mx-auto w-[78%] [--paste-color:var(--color-paper)] [--tilt:2deg] lg:w-[74%]"
+            />
+          </div>
+        </KnitSurface>
+      </div>
     </main>
   );
 }

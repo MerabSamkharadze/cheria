@@ -106,7 +106,13 @@ export type Product = {
    * photographed in more than one yarn — that is deliberate, not a bug.
    */
   colorShots?: number[];
-  sizes: { id: string; label: Text; note: Text }[];
+  /**
+   * Unset for the same reason `price` is: the brand has never published a
+   * measurement, so every centimetre here would be our estimate presented as
+   * theirs. The shape stays so real sizes need no redesign — `note` is where
+   * the measurement goes. A dev assertion in source.ts fails if one appears.
+   */
+  sizes?: { id: string; label: Text; note?: Text }[];
   images: ProductImage[];
   availability: Availability;
   leadTime?: Text;
@@ -114,5 +120,5 @@ export type Product = {
   /** ISO date the piece entered the catalogue — the basis for `sort=new`. */
   addedAt: string;
   rating?: { score: number; count: number };
-  details: { materials: Text; care: Text[]; sizing: Text; shipping: Text };
+  details: { materials: Text; care: Text[]; sizing?: Text; shipping: Text };
 };

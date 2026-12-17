@@ -41,10 +41,11 @@ Seven things that bite newcomers:
    lets one tile serve twelve yarn colours. Don't convert them to coloured SVGs.
 4. **After replacing any file in `public/products/`, `rm -rf .next`.** The image
    optimizer caches for 31 days and a browser hard reload will not clear it.
-5. **There are no prices, on purpose.** The brand has never published one, so
-   the `price` field is optional and unset and `Price.tsx` renders nothing.
-   Don't invent numbers to fill the gap — a dev assertion will flag it. Size
-   charts are still placeholder estimates.
+5. **There are no prices and no sizes, on purpose.** The brand has never
+   published either, so `price`, `sizes` and `details.sizing` are optional and
+   unset: `Price.tsx` renders nothing and the size picker does not render at
+   all. Don't invent numbers to fill either gap — a dev assertion flags both.
+   See PROJECT.md open questions #1 and #2.
 6. **Ask `src/content/source.ts` for data.** Components never import
    `src/content/data/` directly; that seam is what lets Phase 3 swap in a CMS
    without touching a component. `src/lib/yarn.ts` is the one documented

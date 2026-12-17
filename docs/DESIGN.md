@@ -210,6 +210,45 @@ what stockinette actually looks like. If you edit the tile, check it at
 - The texture is a **section ground**, not a stand-in for photography. One knit
   band on the home page is the right dose. Product imagery stays photographic.
 
+## The editorial / collage layer
+
+The knit system makes the site feel like cloth. This one makes the page feel
+like a printed sheet that cloth was pasted onto. Both are CSS only; together
+they add about 1 KB to the stylesheet and nothing to the JavaScript.
+
+The style has a name, which is worth writing down because the brief for it
+arrived as "modern, fashionable, with elements of art": it is **editorial
+art-direction** (magazine logic on a page — oversized type, asymmetric
+columns, a numbered index, generous negative space) with **collage** for the
+art (things visibly laid on top of other things).
+
+Four devices, and deliberately no more:
+
+- **`paper-grain`** — one rasterised `feTurbulence` tile, repeated, used as a
+  **mask** so the grain takes its colour from `--grain-color`. Same trick and
+  same payoff as the knit tiles: it works over sand, over linen and over a
+  photograph without a second request. `grain-soft` / `grain-strong` set the
+  strength, `grain-light` flips it for dark grounds. **It cannot share an
+  element with `knit-surface`** — both own `::after`. Put it on a wrapper.
+- **`pasted`** — an offset hairline behind a frame. It does the job a drop
+  shadow would do in a system that bans shadows, and costs a pseudo-element
+  instead of a paint. `--paste-color` so it can go light on a dark ground.
+- **`tilt`** — rotation behind a capped custom property, flattened to 1° under
+  640px and to 0° under `prefers-reduced-motion`. Rotated boxes are the usual
+  cause of a stray horizontal scrollbar, so the cap lives in one place rather
+  than at each call site.
+- **The motifs as stickers.** `Motif.tsx` already holds ten crochet shapes as
+  vectors. Rotated and placed loose on the page they are the "art elements"
+  with no new asset at all — the brand's own geometry, not borrowed ornament.
+
+What it does **not** do: no torn-paper edges, no halftone or duotone treatment
+of the photographs, no collage of the product grid. The first two cheapen real
+photography, and the third fights the side-by-side comparison the grid exists
+for. The editorial framing lives in the heading blocks instead.
+
+Measured on the home page after the change: LCP 240 ms, zero layout shift,
+10.5 KB of CSS in total.
+
 ## Motion (planned, not built)
 
 Three effects the user singled out on oakame:

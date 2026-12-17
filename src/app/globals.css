@@ -236,3 +236,101 @@
     transform: none;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   EDITORIAL / COLLAGE LAYER
+
+   The knit system above makes the site feel like cloth. This one makes the
+   page feel like a printed sheet that cloth was pasted onto: paper grain,
+   pasted photographs, a magazine index. Same rules as everything else —
+   square corners, no box-shadow, and nothing that paints on scroll.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Paper grain. One rasterised noise tile, repeated, used as a MASK so the
+   grain takes its colour from `--grain-color` — the same trick as the knit
+   tiles, and the same payoff: one tile works on sand, on linen and on a
+   photograph without a second request.
+
+   `feTurbulence` runs once when the browser decodes the data URI, not per
+   frame. 180px is large enough that the repeat is invisible and small
+   enough to decode instantly.
+
+   CANNOT share an element with `knit-surface` — both own ::after. Put it on
+   a wrapper. */
+@utility paper-grain {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background-color: var(--grain-color, var(--color-bark));
+    opacity: var(--grain, 0.07);
+    -webkit-mask-image: var(--grain-tile);
+    mask-image: var(--grain-tile);
+    -webkit-mask-size: 180px 180px;
+    mask-size: 180px 180px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    --grain-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Grain strength. Over a photograph a little reads as film; over flat sand
+   it needs more before it reads as paper at all. */
+@utility grain-soft {
+  --grain: 0.045;
+}
+@utility grain-strong {
+  --grain: 0.11;
+}
+/* Light grain for dark grounds — bark on bark is invisible. */
+@utility grain-light {
+  --grain-color: var(--color-paper);
+}
+
+/* A pasted photograph. The offset rule behind it is the giveaway that
+   something was laid on top of something else — it does the work a drop
+   shadow would do in a design system that allowed shadows, and it costs a
+   pseudo-element instead of a paint. */
+@utility pasted {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    translate: var(--paste-x, 10px) var(--paste-y, 10px);
+    border: 1px solid var(--paste-color, var(--color-bark-45));
+  }
+}
+
+/* Editorial index row: the label, a rule that eats the space between, the
+   count. `flex-1` on a bare <span> with a border is the whole trick. */
+@utility index-rule {
+  flex: 1;
+  height: 0;
+  border-top: 1px solid var(--color-rule);
+  translate: 0 -2px;
+}
+
+/* Collage tilt. Capped by a custom property so the tilt can be flattened at
+   phone width in one place — rotated boxes are the usual cause of a stray
+   horizontal scrollbar. */
+@utility tilt {
+  rotate: var(--tilt, -2.5deg);
+}
+@media (max-width: 640px) {
+  .tilt {
+    --tilt: -1deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    --tilt: 0deg;
+  }
+}

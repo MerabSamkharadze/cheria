@@ -77,6 +77,9 @@ src/
     layout/Footer.tsx           dark band, full taxonomy, oversized wordmark
     layout/Breadcrumb.tsx       shared by PDP, category, collection, help pages
     layout/ProsePage.tsx        the /shipping and /care layout
+    editorial/PastedPhoto.tsx   photo + offset rule + tilt + index caption
+    editorial/PastedLoop.tsx    client: silent clip, starts only when visible
+    editorial/IndexRow.tsx      one line of the magazine contents index
     collection/CollectionHero.tsx + CategoryTile + EmptyCategory
     collection/FilteredResults.tsx  server: reads searchParams, builds facets
     collection/FilterControls.tsx   client: WRITES the URL only — never reads it
@@ -263,6 +266,29 @@ generic e-commerce model:
     `-bottom-[9px]`, both on `pb-[9px]` items), which drew two rules at two
     heights and left the lower one 8px off the header's bottom hairline,
     reading as a doubled border.
+
+15. **`paper-grain` and `knit-surface` cannot share an element.** Both define
+    `::after`, so the second one silently wins. Put the grain on a wrapper
+    around the knit surface — `src/app/page.tsx`'s statement band is the
+    worked example.
+
+16. **A `<video>` cannot be stopped by `prefers-reduced-motion`, and
+    `preload="none"` loses to `autoplay`.** CSS can hide a video but not pause
+    it, and a browser that sees `autoplay` ignores `preload="none"` and
+    fetches the file during the initial load. `PastedLoop` therefore checks
+    `matchMedia` and starts playback from an IntersectionObserver instead of
+    using `autoplay` at all — which is what keeps the clip out of the home
+    page's initial load. Measured: 0 video requests before the band scrolls
+    into view, LCP 100 ms, CLS 0, +63 KB on first load for the poster.
+
+17. **Anything random must be picked in an effect, never during render.**
+    Under `cacheComponents` the home page is prerendered, so a `Math.random()`
+    read during render is resolved once at build time and every visitor then
+    gets the same "random" result forever — and on a Client Component it also
+    breaks hydration, because the server and the browser draw different
+    numbers. `PastedLoop` picks inside the IntersectionObserver callback,
+    which is both late enough to be per-visit and late enough to defer the
+    fetch.
 
 ## Commands
 
