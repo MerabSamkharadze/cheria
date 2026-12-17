@@ -41,7 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const catalogueUpdated = newest(products.map((p) => p.slug));
 
   const entries: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: catalogueUpdated },
+    // The root is the one entry whose path is a slash of its own.
+    { url: `${SITE_URL}/`, lastModified: catalogueUpdated },
     { url: `${SITE_URL}/shop`, lastModified: catalogueUpdated },
     { url: `${SITE_URL}/collections`, lastModified: catalogueUpdated },
     { url: `${SITE_URL}/about` },

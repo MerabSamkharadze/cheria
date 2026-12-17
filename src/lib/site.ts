@@ -15,5 +15,16 @@
  * `window.location` on purpose: the order message is written in the
  * visitor's browser, where the address bar is the one host that is never a
  * guess.
+ *
+ * **The trailing slash is stripped, and that is not cosmetic.** The variable
+ * was first set as `https://…vercel.app/`, and because every consumer here
+ * appends its own path, the first production deploy shipped a `robots.txt`
+ * pointing at `//sitemap.xml` and a sitemap of 27 URLs like `//shop` — each
+ * one a 308 redirect, i.e. a sitemap that asks a crawler to go somewhere
+ * else 27 times. `metadataBase` hid it, because `new URL()` normalises.
+ * Normalise here instead of relying on how the value was typed into a
+ * dashboard.
  */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+).replace(/\/+$/, "");
