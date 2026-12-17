@@ -122,7 +122,8 @@ label       12px / 1.4 / +0.08em
   the code had always said 48px, and the code won.)
 - Full-bleed sections (hero, story bands) escape the grid container.
 - **`border-radius: 0`** on buttons and cards. The only round things are colour
-  swatches and pill filters.
+  swatches, pill filters and the header's count badge — a count is a dot with
+  a number in it, and a square one reads as a rendering fault (`CartButton`).
 - **No `box-shadow`.** Separation comes from background tone (`--color-linen`
   panels) and hairlines (`--color-rule`).
 - Product images are `--aspect-product: 4 / 5`.
@@ -139,15 +140,21 @@ label       12px / 1.4 / +0.08em
   rule all land on its bottom edge, like a tab. The order CTA is solid moss
   at every width: labelled from `md`, a square Instagram glyph below it. The
   wordmark is `ᲩᲔᲠᲘᲐ` in the display face at 75% width (`Wordmark` in
-  `BrandMark.tsx`), shared with the drawer title.
+  `BrandMark.tsx`), shared with the drawer title. The cart sits to the CTA's
+  left at every width, as a plain icon button with a marigold count and never
+  as a second solid field — the DM is still the control that completes an
+  order, and two solid buttons in one corner would say otherwise.
 - **Two solid button colours, and each means one thing.** Moss is the order
   channel and nothing else: the header CTA, the drawer CTA, the footer CTA
   and the PDP's „მოგვწერეთ პირად შეტყობინებაში" — every solid moss control on
   the site opens Instagram. Bark is an action inside the site: „ნახეთ ყველა"
-  on the hero, the filter sheet's apply. The PDP's add-to-cart row is an
-  outline button beneath the moss one until the cart exists; it must not be
-  promoted to a solid colour before then, because a visitor should be able to
-  tell at a glance which control actually buys something today.
+  on the hero, the filter sheet's apply. „სიის კოპირება და მოგვწერეთ" — the
+  cart drawer's and `/cart`'s one real action — is moss by the same rule: it
+  opens the same DM, now carrying the list. The PDP's add-to-cart row stays
+  an outline button beneath the moss one, and must not be promoted to a solid
+  colour until an order can leave the site without the DM (PROJECT.md phase
+  2), because a visitor should be able to tell at a glance which control
+  actually buys something today.
 - **Product grids are 2 / 3 / 4 columns** (default / `md` / `xl`), never five:
   with a catalogue this size five columns left an orphan row of three.
 - **Empty categories and collections stay out of navigation** — mega-menu,

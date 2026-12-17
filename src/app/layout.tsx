@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { firago, notoGeorgian } from "./fonts";
+import { CartProvider } from "@/components/commerce/cart/CartProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { getCartIndex } from "@/content/source";
 import "./globals.css";
 
 /**
@@ -51,9 +53,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ka" className={`${firago.variable} ${notoGeorgian.variable}`}>
       <body>
-        <Header />
-        {children}
-        <Footer />
+        {/* The provider is a Client Component wrapping Server Components:
+            everything below still renders on the server and arrives here as
+            an RSC payload. It sits at the root because the header badge, the
+            drawer and `/cart` all have to read one store — and it is handed
+            the catalogue index from the seam, because the browser cannot
+            reach `src/content/data/`. */}
+        <CartProvider index={getCartIndex()}>
+          <Header />
+          {children}
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );

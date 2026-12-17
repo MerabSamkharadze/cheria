@@ -4,6 +4,7 @@ import { CATEGORIES } from "./data/categories";
 import { COLLECTIONS } from "./data/collections";
 import { PRODUCTS } from "./data/products";
 import type {
+  CartIndex,
   Category,
   CategoryId,
   Collection,
@@ -95,6 +96,26 @@ export function getRelatedProducts(slug: string, limit = 4): Product[] {
     (p) => !sameCategory.includes(p) && !sharedMotif.includes(p),
   );
   return [...sameCategory, ...sharedMotif, ...rest].slice(0, limit);
+}
+
+/**
+ * Every product, keyed by slug, in the shape the order list needs — see
+ * `CartIndexEntry`. Built from the same `PRODUCTS` the pages read, so a cart
+ * line and a product card can never disagree about a name; Phase 3's CMS
+ * swaps this body with everything else in here.
+ */
+export function getCartIndex(): CartIndex {
+  const index: CartIndex = {};
+  for (const product of PRODUCTS) {
+    index[product.slug] = {
+      slug: product.slug,
+      name: product.name,
+      image: product.images[0],
+      availability: product.availability,
+      leadTime: product.leadTime,
+    };
+  }
+  return index;
 }
 
 export function countByCategory(): Record<CategoryId, number> {

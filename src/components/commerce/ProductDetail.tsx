@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, Check, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { InstagramGlyph } from "@/components/ui/InstagramGlyph";
+import { useCart } from "./cart/CartProvider";
 import { AVAILABILITY_COPY, AvailabilityDot } from "./AvailabilityDot";
 import { Badge } from "./Badge";
 import { Price } from "./Price";
@@ -12,6 +13,7 @@ import { YARNS } from "@/lib/yarn";
 import type { Product } from "@/content/types";
 
 export function ProductDetail({ product }: { product: Product }) {
+  const { add } = useCart();
   const [shot, setShot] = useState(0);
   const [color, setColor] = useState(0);
   // The brand has published no measurements, so `sizes` is empty and the
@@ -155,12 +157,12 @@ export function ProductDetail({ product }: { product: Product }) {
             className="mb-4"
           />
 
-          {/* The real order channel comes first and takes the colour. There
-              is no cart yet (PROJECT.md, phase 1), so the row under this is a
-              preview of one; this link is the only control on the page that
-              can complete a purchase today, and DESIGN.md's button rule —
-              moss means „მოგვწერეთ", bark means an action inside the site —
-              is what lets a visitor tell the two apart. */}
+          {/* The real order channel comes first and takes the colour. The
+              cart under it is real now, but it still ends in this same DM —
+              so the outline treatment stays until an order can leave the site
+              on its own (PROJECT.md, phase 2). DESIGN.md's button rule — moss
+              means „მოგვწერეთ", bark means an action inside the site — is
+              what lets a visitor tell the two apart. */}
           <a
             href="https://www.instagram.com/cheria_fotine/"
             target="_blank"
@@ -173,21 +175,26 @@ export function ProductDetail({ product }: { product: Product }) {
           </a>
 
           <div className="mt-2.5 flex items-stretch gap-2.5">
-            <div className="border-bark flex items-center border">
+            {/* `items-stretch`, not `items-center`: the box takes its height
+                from the add-to-cart button beside it, and a centred child is
+                only as tall as its icon — so the hover fill painted a band
+                across the middle instead of the whole key. The number keeps
+                its own centring. */}
+            <div className="border-bark flex items-stretch border">
               <button
                 type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 aria-label="შემცირება"
-                className="hover-ink grid w-11 place-items-center [--ink-color:var(--color-linen)]"
+                className="hover-ink grid w-11 cursor-pointer place-items-center [--ink-color:var(--color-linen)]"
               >
                 <Minus size={15} />
               </button>
-              <span className="w-8 text-center text-[15px] tabular-nums">{qty}</span>
+              <span className="grid w-8 place-items-center text-[15px] tabular-nums">{qty}</span>
               <button
                 type="button"
                 onClick={() => setQty((q) => Math.min(9, q + 1))}
                 aria-label="გაზრდა"
-                className="hover-ink grid w-11 place-items-center [--ink-color:var(--color-linen)]"
+                className="hover-ink grid w-11 cursor-pointer place-items-center [--ink-color:var(--color-linen)]"
               >
                 <Plus size={15} />
               </button>
@@ -198,6 +205,9 @@ export function ProductDetail({ product }: { product: Product }) {
               disabled={soldOut}
               onClick={() => {
                 if (!sizeChosen) return;
+                // The chosen colourway is half the line: it is what has to be
+                // knitted, so it travels with the slug into the cart.
+                add(product.slug, product.colorways[color], qty);
                 setAdded(true);
                 setTimeout(() => setAdded(false), 1400);
               }}

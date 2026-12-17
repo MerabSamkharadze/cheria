@@ -149,7 +149,7 @@ pattern. Check every new `{...}` inside a Georgian string.
 | motif as adjective | „ვარსკვლავიანი", „მზესუმზირიანი" | product names: ვარსკვლავიანი ბალაკლავა, ვარსკვლავიანი ხელთათმნები |
 | her own product names | „ლილიის ჩანთა" | the product is named that, not „ყვავილის ჩანთა" |
 | invitation | „გადმოდი … და ნახეთ" | 404, `/shop` intro |
-| the order line | „შესაძენად მოგვწერეთ პირად შეტყობინებაში" | **the only** wording for the order channel, site-wide |
+| the order line | „შესაძენად მოგვწერეთ პირად შეტყობინებაში" | **the only** wording for the order channel, site-wide. The cart's button is „სიის კოპირება და მოგვწერეთ" — the same verb, with what the control does first, because it does two things |
 
 **Not carried over**
 
@@ -203,6 +203,40 @@ utility strip — it used to be three different sentences, one of which promised
 the whole world. The strip says nothing of its own: that sentence, and the
 hero's „ყველაფერს ხელით ვქსოვთ, აქვე თბილისში", verbatim. No offer, no
 countdown, no „მხოლოდ დღეს!" — until there is one.
+
+## The one place the site does not speak
+
+**The order message is the visitor's, not the brand's.** `composeOrderMessage`
+in `src/lib/order.ts` drafts what a person pastes into the DM, so it reads
+like a person writing: „გამარჯობა! საიტიდან გწერთ." Not „მოგვწერეთ" — that
+line is ours, and they are already writing. No emoji, for the same reason it
+is absent everywhere else.
+
+Everything the draft says about a piece is a **list row**, never a sentence:
+
+```
+• ვარსკვლავიანი ბალაკლავა — ზეთისხილისფერი — 1 ცალი
+  https://<site>/product/star-balaclava
+```
+
+The link under each row is for Cheria, not for the visitor: it opens the exact
+piece instead of leaving her to match a name against the grid. The host comes
+from `window.location.origin` — the visitor is already on the site, so their
+own address bar is the one value that is never a guess.
+
+That is the concatenation rule, obeyed. A name in a row stands in the
+nominative it is stored in, and `ცალი` after a numeral does not inflect. The
+only thing that varies with the data is a choice between two whole sentences
+— „ეს ნივთი მაინტერესებს:" and „ეს ნივთები მაინტერესებს:" — which is picking
+a string, not building one.
+
+The cart's own copy follows the homely column of the table above: „კალათაში
+ჯერ არაფერია. რასაც აირჩევთ, აქ მოგროვდება." — active, short, no noun
+dropped into a template. And `/cart` says exactly what the button does and
+nothing more: „შეკვეთას პირად შეტყობინებაში ვიღებთ. ღილაკს დააჭერთ, სია
+დაგიკოპირდებათ და მიმოწერა გაიხსნება — ჩასვით და გამოგვიგზავნეთ." There is no
+promise about price, lead time or a reply, because none of those is ours
+to make.
 
 ## Practical notes
 

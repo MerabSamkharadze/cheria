@@ -35,6 +35,7 @@ That framing drives several decisions you should not quietly reverse:
 | Content source | **Files in the repo** (TypeScript), behind a content-source seam so a CMS can slot in later without touching components. |
 | Languages | Georgian (default) + English. Not yet implemented — see Roadmap. |
 | Typography | Noto Sans Georgian Variable (display) + FiraGO (body). Both self-hosted. See [DESIGN.md](./DESIGN.md). |
+| Order handoff | Until phase 2 the cart ends in **Instagram DM only** — the list goes to the clipboard and `ig.me/m/cheria_fotine` opens the thread. `wa.me/?text=` *can* prefill a message and was considered; it is set aside because Instagram is the only channel the brand has ever published. Revisit if open question #4 is answered. |
 | Backend | **Shopify was considered and declined** by the user, deliberately, for design control and cost. This means phases 2–4 are real work, not configuration. Do not re-propose it as a default. |
 
 ## Design references the user chose
@@ -58,8 +59,7 @@ The user supplied these and they are the standard to measure against:
   wired to the gallery, quantity stepper and three accordions. The size picker
   and the ratings line are gone with the data behind them; the trust row is one
   line, because one shipping claim is all the catalogue can back.
-- 5 products with 4–5 real Instagram photos each (see [CONTENT.md](./CONTENT.md))
-- `pnpm build` passes; 9 pages prerender; `tsc --noEmit` clean
+- 8 products with 4–5 real Instagram photos each (see [CONTENT.md](./CONTENT.md))
 
 - Two-axis classification: 8 categories at `/shop/[category]` and 13 motif /
   season collections at `/collections/[slug]`, both prerendered
@@ -76,10 +76,22 @@ The user supplied these and they are the standard to measure against:
 - Three silent 4 s loops from the brand's own Instagram, one picked per visit
   in the statement band. Nothing — not even the poster — is fetched unless the
   visitor scrolls that far, and reduced motion gets a still.
-- 42 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
+- **The order path.** A cart in `localStorage` (references, not copies — see
+  ARCHITECTURE.md), a header count, a Radix drawer, `/cart`, and the one
+  control that can complete an order today: it copies the list — piece,
+  colourway, quantity and a link to each piece, plus an optional note — and
+  opens the DM, because Instagram has no way to prefill a message. The PDP's „კალათაში დამატება"
+  used to say „დაემატა ✓" and add nothing; the heart on a card used to forget
+  on every navigation. Both are real now, and saved pieces are listed on
+  `/cart`.
+- 44 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
 
-**Not built yet:** cart, order form, `/contact`, `/sets/[slug]`,
-i18n routing, the scroll-motion system, `/api/orders`.
+**Not built yet:** the order form, `/contact`, `/sets/[slug]`, i18n routing,
+two of the three scroll-motion effects, `/api/orders`.
+
+The order form is deliberately absent rather than merely unfinished: with no
+endpoint behind it, a form that says „გაიგზავნა" would be the one thing
+VOICE.md forbids. It ships with phase 2.
 
 **Prices and sizes are deliberately absent from the UI.** Open question #1 below was
 never answered, so rather than keep invented numbers on the cards the `price`
@@ -89,8 +101,9 @@ one-file path back.
 
 ## Roadmap
 
-- **Phase 1 (current)** — design system and fully dressed pages, cart in
-  `localStorage`, bilingual. Out of scope: database, notifications, CMS, payment, auth.
+- **Phase 1 (current)** — design system and fully dressed pages ✓, cart in
+  `localStorage` ✓, bilingual — still to do. Out of scope: database,
+  notifications, CMS, payment, auth.
 - **Phase 2** — order plumbing. `POST /api/orders` with real storage and a
   notification to Cheria, a minimal admin view, an email confirmation to the buyer.
   Pick the storage/messaging provider at the start of this phase.
@@ -111,6 +124,10 @@ These are blocking a real launch, and no agent should invent answers for them:
    `details.sizing` are optional and unset, and the picker does not render.
    Supplying real ones is a data-only change.
 3. **A proper photoshoot.** See the photography constraint in [CONTENT.md](./CONTENT.md).
+4. **Is there a WhatsApp or Viber number, or an email?** Not blocking, but it
+   is the one answer that would let an order leave the site complete without
+   a backend: `wa.me/?text=` carries the drafted list into the thread, where
+   Instagram cannot. Today the clipboard stands in for that.
 
 ## Related documents
 

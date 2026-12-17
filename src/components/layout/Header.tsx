@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getFullTaxonomy, getMenuColumns, PRIMARY_NAV } from "@/content/navigation";
 import { getProduct } from "@/content/source";
+import { CartButton } from "@/components/commerce/cart/CartButton";
 import { InstagramGlyph } from "@/components/ui/InstagramGlyph";
 import { ActiveMark } from "./ActiveMark";
 import { BrandMark, Wordmark } from "./BrandMark";
@@ -35,7 +36,9 @@ const FOCUS = "focus-visible:outline-marigold focus-visible:outline-2 focus-visi
  * the bar at every width — as a labelled button from `md`, as a square
  * Instagram glyph under it — because that link is the whole reason the site
  * exists and a visitor from a reel should never have to open a menu to find
- * it. Search and cart are still deliberately absent until they exist.
+ * it. The cart sits to its left — an icon with a count, never a second
+ * solid colour, because the DM is still the control that completes an order
+ * (DESIGN.md, "Two solid button colours"). Search is still absent.
  *
  * Stays a SERVER component. The three client leaves (MegaMenu, MobileNav,
  * ActiveMark) receive plain serialisable data, never components — which is
@@ -123,6 +126,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2 lg:justify-self-end">
+            <CartButton />
             <a
               href={INSTAGRAM}
               target="_blank"

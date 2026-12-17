@@ -130,3 +130,23 @@ export type Product = {
   rating?: { score: number; count: number };
   details: { materials: Text; care: Text[]; sizing?: Text; shipping: Text };
 };
+
+/**
+ * The slim projection of a product that the order list needs in the browser.
+ *
+ * `src/lib/cart.ts` stores slugs, not copies, so something has to turn a slug
+ * back into a name, a thumbnail and an availability on the client. The whole
+ * index — one entry per product — is handed to `CartProvider` from the root
+ * layout, which is why it is slim: it rides in the RSC payload of every page.
+ * At eight products that is noise; past roughly a hundred it stops being free
+ * and the drawer should fetch the lines it actually has instead.
+ */
+export type CartIndexEntry = {
+  slug: string;
+  name: Text;
+  image: ProductImage;
+  availability: Availability;
+  leadTime?: Text;
+};
+
+export type CartIndex = Record<string, CartIndexEntry>;

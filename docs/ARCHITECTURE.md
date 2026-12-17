@@ -64,6 +64,7 @@ src/
     collections/page.tsx    motif + season directory
     collections/[slug]/     same shape as a category + loading.tsx
     shipping/, care/        thin help pages the footer links to
+    cart/page.tsx           the order list — static half only; the list is browser-only
     product/[slug]/page.tsx generateStaticParams + breadcrumb + ProductDetail + related
   content/                  THE CONTENT LAYER — see "The seam" below
     types.ts                Category, Collection, Product + the id unions
@@ -88,11 +89,22 @@ src/
     commerce/Price.tsx          the single place prices render — see CONTENT.md
     commerce/{Badge,AvailabilityDot}.tsx
     commerce/ProductDetail.tsx  the PDP buy column + sticky gallery
+    commerce/cart/CartProvider.tsx  the store + the catalogue index, mounted in the root layout
+    commerce/cart/CartButton.tsx    header trigger + count badge
+    commerce/cart/CartDrawer.tsx    Radix sheet, MobileNav's geometry
+    commerce/cart/CartLines.tsx     the rows, shared by the drawer and /cart; EmptyCart
+    commerce/cart/CartPageBody.tsx  everything on /cart that needs localStorage
+    commerce/cart/OrderHandoff.tsx  the one control that can complete an order today
+    commerce/cart/SavedList.tsx     the hearts, where they finally lead somewhere
     texture/KnitSurface.tsx     polymorphic knit surface; takes yarn | stitch | gauge | quiet | as
     texture/Motif.tsx           inline SVG, 10 motifs — these ARE the collection axis
     ui/Disclosure.tsx           shared trigger+panel primitive (mega-menu, filter, sort)
     ui/InstagramGlyph.tsx       inline brand glyph — lucide 1.x ships none; header + footer
   lib/
+    persist.ts              localStorage store factory for useSyncExternalStore
+    cart.ts                 the order list: slug + yarn + qty, never a copy of a product
+    saved.ts                the hearts
+    order.ts                composeOrderMessage() + submitOrder() — the phase-2 seam
     yarn.ts                 the 12 yarn colours — authoritative
     georgian.ts             toMtavruli(), for dev assertions only — never to render
     cn.ts                   clsx + tailwind-merge
@@ -109,6 +121,12 @@ scripts/
 directly.** Phase 3 swaps that module's body for CMS calls without touching a
 single component. This is now built; `src/lib/products.ts` is gone.
 
+`getCartIndex()` is the seam's one projection: the browser cannot read
+`src/content/data/`, and the cart stores slugs rather than copies, so the slim
+index (slug, name, hero image, availability) is handed to `CartProvider` from
+the root layout. A piece renamed in Phase 3 therefore cannot sit in somebody's
+cart under its old name.
+
 The one documented exception is `src/lib/yarn.ts`, which stays put because
 `globals.css` mirrors it as `--color-yarn-*` and DESIGN.md references it by
 path. `source.ts` re-exports it so new code still imports only from the seam.
@@ -123,9 +141,13 @@ typos. **Zod is still deliberately absent** — `tsc` proves what it would, and
 
 ### Still not built
 
-`/sets/[slug]` (needs `setPrice`; prices are unknown), `/cart`, `/order`,
-`/order/confirmed/[id]`, `/about`, `/contact`, i18n routing under `[locale]`
-(`ka` | `en`), the scroll-motion system, `/api/orders`.
+`/sets/[slug]` (needs `setPrice`; prices are unknown), `/order`,
+`/order/confirmed/[id]`, `/contact`, i18n routing under `[locale]`
+(`ka` | `en`), the two unbuilt scroll-motion effects, `/api/orders`.
+
+`/order` and `/order/confirmed/[id]` are deliberately **not** built with the
+cart: a form that says „გაიგზავნა" and posts nowhere is the kind of claim
+VOICE.md exists to stop. They arrive with the endpoint, in phase 2.
 
 ## Data model
 
@@ -330,6 +352,37 @@ generic e-commerce model:
     hidden this way and will tell you it is visible when it is not.
 
 
+21. **`useSyncExternalStore` needs a cached snapshot *and* a stable server
+    snapshot.** Parsing `localStorage` inside `getSnapshot` hands React a new
+    array on every call, which it reads as a change — "The result of
+    getSnapshot should be cached", then a re-render loop. And the server
+    snapshot must be one frozen empty value, not a fresh `[]`. Both live in
+    `src/lib/persist.ts`, which is why that factory exists instead of two
+    hand-rolled hooks: the cart and the saved list would each have to get it
+    right. A failed *write* (private mode, full storage) flips the store to
+    memory-only rather than letting the next read snap the cart back to empty.
+
+22. **A `localStorage`-driven *badge* can wait for hydration; a
+    `localStorage`-driven *list* cannot.** The header count simply appears
+    after hydration — additive, no mismatch, because the server snapshot is
+    the empty list. `/cart` is the opposite: the shell would say „კალათაში
+    ჯერ არაფერია" to someone holding three pieces and then correct itself.
+    `CartPageBody` therefore calls `use(browser())` (React 19.3, exported
+    from `react-dom`), which suspends during prerender so the page's Suspense
+    fallback becomes the served HTML. Everything worth indexing stays above
+    that boundary. Verified: the empty-state string is absent from
+    `curl localhost:3000/cart`, and the route still builds `○ (Static)`.
+
+23. **Copy-then-open has to stay one browser navigation.** The order handoff
+    writes the clipboard and opens the DM. `window.open()` after an `await`
+    is exactly what pop-up blockers stop, and awaiting the clipboard before
+    navigating invites `NotAllowedError` once the document loses focus to the
+    new tab. So the control is an `<a target="_blank">` whose `onClick`
+    starts the write synchronously and never calls `preventDefault` — the
+    browser does the navigation itself. Verified in Chrome: the list is on
+    the clipboard after the DM tab opens.
+
+
 ## Commands
 
 ```bash
@@ -340,9 +393,9 @@ pnpm lint
 pnpm icons        # redraw favicon.ico, icon.svg, apple-icon.png
 ```
 
-Build currently emits 39 static pages: `/`, `/_not-found`, `/shop`,
-`/collections`, `/shipping`, `/care`, 8 categories, 13 collections, the 5
-product pages and the three `[param]` shells.
+Build currently emits 44 pages: `/`, `/_not-found`, `/about`, `/cart`,
+`/shop`, `/collections`, `/shipping`, `/care`, the icons, 8 categories,
+13 collections, the 8 product pages and the three `[param]` shells.
 
 ## Verification checklist
 

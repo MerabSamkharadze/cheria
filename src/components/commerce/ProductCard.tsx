@@ -9,11 +9,16 @@ import { AvailabilityDot } from "./AvailabilityDot";
 import { Badge } from "./Badge";
 import { Price } from "./Price";
 import { YARNS } from "@/lib/yarn";
+import { useCart } from "./cart/CartProvider";
 import type { Product } from "@/content/types";
 
 export function ProductCard({ product }: { product: Product }) {
+  const { isSaved, toggleSave } = useCart();
   const [active, setActive] = useState(0);
-  const [saved, setSaved] = useState(false);
+  // Saved pieces persist (`src/lib/saved.ts`) and are listed on /cart. This
+  // was local state until then, so the heart forgot on every navigation —
+  // an affordance the site could not back, which is VOICE.md's one rule.
+  const saved = isSaved(product.slug);
   const shot = product.colorShots?.[active] ?? 0;
   const hero = product.images[Math.min(shot, product.images.length - 1)];
 
@@ -36,7 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <button
           type="button"
-          onClick={() => setSaved((s) => !s)}
+          onClick={() => toggleSave(product.slug)}
           aria-pressed={saved}
           aria-label={saved ? "შენახულიდან ამოღება" : "შენახვა"}
           className={cn(

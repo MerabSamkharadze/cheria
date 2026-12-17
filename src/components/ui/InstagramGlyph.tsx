@@ -11,11 +11,18 @@
  * and have no reason to ship JS on every page for a static shape. Same call as
  * BrandMark.tsx.
  */
-export function InstagramGlyph({ size = 16 }: { size?: number }) {
+export function InstagramGlyph({
+  size = 16,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
     <svg
       width={size}
       height={size}
+      className={className}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
