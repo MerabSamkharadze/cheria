@@ -10,6 +10,69 @@ the form from the cart happen together.** An order sitting unseen in a table
 is worse than a message she will certainly read, which is the whole reason
 the form is currently unreachable.
 
+## Before building — the three things that are not yet known
+
+Nothing else is open. Everything after this section is decided and written
+down; these are the only inputs the work waits on.
+
+1. **A Telegram bot token and a group.** Three minutes in BotFather, below
+   under *Setup*. The token goes into `.env.local`, never into a chat or a
+   commit.
+2. **Does the buyer get a confirmation email?** Yes adds an optional email
+   field to the form, a provider from the marketplace and a sender on
+   `cheria.ge`; no leaves the receipt URL as the buyer's only trace. The
+   domain stopped being the blocker on 2026-12-18.
+3. **Which chats should be pinged** — just the group, or her own chat too.
+   `TELEGRAM_CHAT_IDS` is a comma-separated list, so this one can change
+   later without a deploy.
+
+With those answered the build is: fill `notifyOrder`, link `/order` from the
+cart drawer and `/cart`, make the contact line tappable, add the admin's
+internal note (step 9) and the status on the receipt (step 11), then place
+one real order and delete it.
+
+## The whole flow, end to end
+
+Where each step happens, and whether it exists. „tomorrow" marks what the
+switch-on edit covers.
+
+| # | Step | Where | State |
+|---|---|---|---|
+| 1 | picks pieces and colourways | the site | ✓ |
+| 2 | sends — DM **or** the form | the site | ✓ (the form is unlinked) |
+| 3 | the order is stored | Postgres | ✓ |
+| 4 | Cheria is pinged | the Telegram group | tomorrow |
+| 5 | the buyer gets a receipt URL | `/order/confirmed/<id>` | ✓ |
+| 6 | the buyer gets a confirmation | email | see below |
+| 7 | she opens the buyer's channel | Instagram / WhatsApp / phone | tomorrow (the tap links) |
+| 8 | **they agree** — price, lead time, a colour change, shipping | that same channel | deliberately outside the system |
+| 9 | she records what was agreed | the admin | **missing** |
+| 10 | status → დადასტურებული | the admin | ✓ |
+| 11 | the buyer checks where it stands | the receipt URL | **missing** |
+| 12 | payment | offline, as PROJECT.md locks it | phase 4 |
+| 13 | status → გაგზავნილი | the admin | ✓ |
+
+**Step 8 is not a gap.** The conversation stays in her own voice, in the
+buyer's own channel; pulling it into the site would mean building a chat
+product, and the brand's whole advantage is that she answers like a person.
+What the system owes her is the order in front of her and a place to write
+down what was decided — not the deciding.
+
+**Steps 9 and 11 are gaps, and both are small.**
+
+- *9* — one `note` column on `orders` and a textarea in the admin. Without
+  it „120 ₾, პარასკევს" exists only in a chat thread, and she is the index.
+- *11* — the receipt page already loads the row; rendering `status` turns a
+  link the buyer already holds into a page that answers "where is it?"
+  without anyone being asked. It can only ever say what she last set, which
+  is true by construction.
+
+**Step 6 became possible on 2026-12-18**, when `cheria.ge` replaced the
+`*.vercel.app` host (see SEO.md): a confirmation email needs a verified
+sending domain, and now there is one. It also needs an optional email field
+on the form — asked for only because something will now send to it — and a
+provider from the marketplace. That is phase 2's last unchecked item.
+
 ## Why not Instagram, where she already is
 
 This was the obvious first question and the answer is a hard no, so it is
@@ -91,7 +154,7 @@ Everything she needs to answer without opening anything else:
 • ლილიის ჩანთა — ვარდისფერი — 2 ცალი
 
 ნინო ბერიძე
-+995 599 12 34 56
++995 599 12 34 56   ← tap: call · WhatsApp · Telegram
 ბათუმი, საქართველო
 
 „საჩუქრად მინდა, 20 დეკემბრამდე თუ მოასწრებთ"
@@ -108,6 +171,30 @@ different document. A private Telegram message is not the site.
 which carries only the order id. A log is read by more people and kept
 longer than a private chat, and the point of this message is that she can
 reply without opening a dashboard.
+
+## Replying — the doorbell is not the conversation
+
+**Typing in the Telegram group does not reach the buyer.** The group is
+between Cheria and Merab; the buyer is on whatever channel they chose in the
+form. That distinction has to survive into the message itself, or the first
+order will be answered into an empty room.
+
+So the contact line is not plain text — it is a tap that opens the right app
+on the right person:
+
+| What the buyer left | What the message offers |
+|---|---|
+| a phone number | `tel:` to call, `https://wa.me/995…` for WhatsApp (which needs no contact saved), and `tg://resolve?phone=995…` to open Telegram if that number is on Telegram |
+| an `@handle` | `https://ig.me/m/<handle>` — Instagram opens on that thread |
+
+A handle is read as Instagram because that is what the form's own hint asks
+for („ტელეფონი ან Instagram"); if that wording ever changes to include
+Telegram, this inference changes with it.
+
+The WhatsApp link rides along with every phone number on purpose: replying
+*in* Telegram only works when the buyer is also on Telegram and allows being
+found by number, and neither is knowable from here. `wa.me` opens from a
+number, always.
 
 ## Rules the implementation must keep
 

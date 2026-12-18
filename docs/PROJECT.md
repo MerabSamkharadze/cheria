@@ -128,7 +128,10 @@ one-file path back.
 - **Phase 2 (current)** — order plumbing. Storage ✓ (Neon Postgres, free
   tier), `POST /api/orders` ✓, the form and the receipt ✓. Still to do: the
   notification to Cheria (blocked on open question #4) and a confirmation to
-  the buyer. The admin view is done.
+  the buyer — the latter unblocked on 2026-12-18 by the move to `cheria.ge`,
+  since sending mail needs a verified domain. The admin view is done.
+  NOTIFICATIONS.md walks the whole order flow and marks the two small gaps
+  left in it.
 - **Phase 3** — CMS. Replace the body of the content-source module; Cheria adds
   products, colours, photos and prices herself.
 - **Phase 4** — payment. Georgian acquiring (BOG/TBC) for local, an international
