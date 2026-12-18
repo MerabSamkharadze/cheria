@@ -102,7 +102,7 @@ The user supplied these and they are the standard to measure against:
   colourways and the buyer's details, and one verb — move it to
   დადასტურებული, გაგზავნილი or გაუქმებული. Unlinked and fails closed: no
   `ADMIN_PASSWORD` on a deployment means 503, not an open page.
-- 47 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
+- 48 pages prerender; `tsc --noEmit`, `pnpm lint` and `pnpm build` are clean
 
 **Not built yet:** `/contact`, `/sets/[slug]`, i18n routing, two of the three
 scroll-motion effects.

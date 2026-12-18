@@ -167,7 +167,7 @@ label       12px / 1.4 / +0.08em
 
 ## The app icons
 
-Three files in `src/app`, all drawn from the **daisy in `Motif.tsx`** — sand
+Four files in `src/app`, all drawn from the **daisy in `Motif.tsx`** — sand
 petals, marigold centre, full-bleed moss tile. `scripts/make-icons.mjs` redraws
 all of them (`pnpm icons`); the geometry and the reasoning sit at the top of
 that file. Nothing imports them: Next's file conventions find them and write
@@ -176,6 +176,7 @@ the `<link>` tags.
 | File | Size | Where it shows |
 |---|---|---|
 | `favicon.ico` | 16, 32, 48px frames | tab strip, bookmarks, older clients |
+| `icon.png` | 96×96 | Google's search results — see SEO.md |
 | `icon.svg` | vector | modern browsers, any size |
 | `apple-icon.png` | 180×180 | iOS home screen |
 
@@ -188,7 +189,15 @@ the `<link>` tags.
   `apple-icon.png` uses `Motif.tsx`'s own proportions at 0.88, because a
   home-screen icon is read large and wants air. `favicon.ico` and `icon.svg`
   deliberately share the tight one — a browser may pick either, and a tab
-  should not change shape depending on which it picked.
+  should not change shape depending on which it picked. `icon.png` shares it
+  too: Google rescales the result-row icon to 16px, which is the size the
+  tight geometry was tuned for.
+- **`icon.png` is there for a crawler, not for a browser.** Google Search
+  reads BMP, GIF, ICO, PNG, JPEG, PPM and TIFF favicons and **not SVG**, and
+  it keeps one icon per hostname — so a head offering only a vector beside an
+  `.ico` asks it to choose, with one of the two unreadable. The raster is
+  declared first for that reason. Browsers are unaffected: they still take
+  the SVG's `sizes="any"`. docs/SEO.md has the measurement.
 - **No inset, no corner radius.** iOS applies its own mask, and everything
   else here is square anyway.
 - **A yarn-ball-and-hook mark was tried first and fails at 16px**: the hook

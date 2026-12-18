@@ -212,6 +212,82 @@ pasted somewhere during the build consolidates instead of competing.
   first. `ssl_verify_result=1` with `status=000` from curl is that state, not a
   misconfiguration.
 
+## The favicon Google could not read — 2026-12-18
+
+Searching „ჩერია" returns this site at the top of page one, with the right
+title and the right snippet, and **a generic globe where the icon should be**.
+Two things are stacked here and only one of them is a bug.
+
+**Nothing is broken on the wire.** Checked against the live host with the
+`Google Favicon` user agent: `/favicon.ico` 200 (15 KB,
+`image/vnd.microsoft.icon`), `/icon.svg` 200, `/apple-icon.png` 200,
+`robots.txt` allows all three, the `<link rel="icon">` tags sit at byte 4829
+of a 5210-byte `<head>`, and `http://`, `www.` and the apex all 308 to
+`https://cheria.ge`. The `.ico` carries 16, 32 **and 48px** frames, so
+Google's "square, at least 8×8px, larger than 48×48px recommended" is met.
+
+**Google simply has nothing yet.** Its own favicon store says so:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' \
+  'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://cheria.ge&size=64'
+```
+
+**404** for `cheria.ge`; **200**, with a real icon, for `nisha.ge`. That is
+the entire visible symptom — the file has never been fetched, on a hostname
+that was delegated the same day. Google documents favicon crawling as taking
+"several days to several weeks", and it runs separately from the pipeline
+that indexed the page, which is why the title arrived first and the icon did
+not arrive at all.
+
+**The one real defect: SVG.** Google Search's supported favicon formats are
+**BMP, GIF, ICO, PNG, JPEG, PPM and TIFF** — SVG is not among them — and it
+keeps *one* favicon per hostname. The head declared an `.ico` and an `.svg`
+as equal `rel="icon"` candidates, which hands the choice to a crawler that
+can read only one of them, and the unreadable one carries `sizes="any"`, the
+attribute every browser treats as the best match. **A tab that looks right is
+not evidence that Search can use the file** — this is why the symptom
+survived a design review that looked at the tab strip.
+
+So `scripts/make-icons.mjs` now writes a fourth file, **`src/app/icon.png`,
+96×96** — twice Google's floor, drawn with the tab geometry because the
+result row is rescaled to 16px, which is the size that geometry was tuned
+for. Next emits the head in file order, so it is now:
+
+```html
+<link rel="icon" href="/favicon.ico?…" sizes="48x48" type="image/x-icon"/>
+<link rel="icon" href="/icon.png?…"   sizes="96x96" type="image/png"/>
+<link rel="icon" href="/icon.svg?…"   sizes="any"   type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-icon.png?…" sizes="180x180" type="image/png"/>
+```
+
+The first candidate a crawler meets is now a raster, two of the first three
+are formats it reads, and browsers are untouched — they still prefer the
+vector's `sizes="any"`.
+
+### Three things found while measuring
+
+- **The icon URLs carry a content hash** — `/favicon.ico?favicon.<hash>.ico`.
+  It is deterministic: three clean builds of identical sources produced the
+  same hash, and `touch`ing a file did not change it, so Google's "the
+  favicon URL must be stable" holds across deploys. It is *not* portable —
+  a production build emits a different hash than a local one from the same
+  bytes — so never quote the full URL as a constant or diff it between
+  environments. The bare `/favicon.ico` answers 200 either way.
+- **Adding `icon.png` rewrites the other icons' hashes once.** It cost
+  nothing here only because Google had fetched none of them yet. Doing it
+  later would have retired a URL Google was holding.
+- **`apple-touch-icon` is an accepted `rel`** for this purpose, so the
+  180×180 was always a third candidate. It is not a substitute for a
+  declared `rel="icon"`, and it is drawn with the loose geometry, so it is
+  not the icon this site wants at 16px either.
+
+What is left is not in this repo: **URL Inspection → Request indexing for
+`/`** in Search Console, so the home page is re-fetched with the new head,
+and then waiting. The Instagram bio link in "What the brand still has to
+answer" is the same answer here as everywhere else — Google fetches a
+favicon for a site it has a reason to come back to.
+
 ## The other engines
 
 Google is not the only place this catalogue has to be found, and the second
@@ -263,6 +339,9 @@ Beyond ARCHITECTURE.md's, before calling a search change done:
 4. Search Console → Pages: no "Duplicate without user-selected canonical", no
    "Alternate page with proper canonical tag" on a route that should be
    indexed.
+5. `curl -s <url> | grep -o '<link[^>]*icon[^>]*>'` — the first `rel="icon"`
+   must be a format Google reads. An SVG-only head renders a correct browser
+   tab and a globe in the search result.
 
 ## What the brand still has to answer
 

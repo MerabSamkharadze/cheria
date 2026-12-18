@@ -3,6 +3,7 @@
  * Regenerates the app icons:
  *
  *   src/app/favicon.ico      16/32/48px frames   tab strip, bookmarks, legacy
+ *   src/app/icon.png         96×96               Google's search-result icon
  *   src/app/icon.svg         vector              modern browsers, any size
  *   src/app/apple-icon.png   180×180             iOS home screen
  *
@@ -24,7 +25,7 @@
  * A 16px canvas also needs its own tuning, and tuning is only reviewable if
  * the numbers are written down.
  *
- * Four decisions worth keeping:
+ * Five decisions worth keeping:
  *
  * 1. Moss ground, not sand. A sand tile is invisible against a light browser
  *    tab strip; the dark olive chip holds on both light and dark Chrome. On
@@ -36,7 +37,16 @@
  *    border-radius: 0 on everything but swatches.
  * 3. favicon.ico and icon.svg share TAB on purpose. A browser may pick either
  *    one, and a tab should not change shape depending on which it picked.
- * 4. A hook-and-yarn-ball mark was tried first and does not survive 16px: the
+ * 4. icon.png exists for Google and for nothing else. Google Search reads
+ *    BMP, GIF, ICO, PNG, JPEG, PPM and TIFF favicons — **not SVG** — and it
+ *    keeps one favicon per hostname, so a head that offers a vector next to
+ *    an .ico asks a crawler to pick, and one of the two options is a file it
+ *    cannot read. The raster goes first in the head for that reason. 96px
+ *    because the guidance is "larger than 48x48"; TAB geometry because the
+ *    result row is rescaled to 16px, which is exactly what TAB is tuned for.
+ *    Browsers are untouched: they still take the SVG's sizes="any". See
+ *    docs/SEO.md, "The favicon Google could not read".
+ * 5. A hook-and-yarn-ball mark was tried first and does not survive 16px: the
  *    hook degrades into a 1px tick and the ball reads as a plain disc. Don't
  *    re-litigate it without looking at a 16px render. The header used to carry
  *    that mark; it now shares this daisy via layout/BrandMark.tsx, drawn moss
@@ -244,10 +254,13 @@ ${petals}
 /* ── write ───────────────────────────────────────────────────────────────── */
 
 const ICO_SIZES = [16, 32, 48]; // tab · retina tab and taskbar · bookmark lists
+const ICON = 96; // 2× Google's 48px floor, and what it rescales for the SERP
 const APPLE = 180; // what iOS asks for on current devices
 
+// In head order: Next sorts these lexically, so icon.png precedes icon.svg.
 const written = [
   ["favicon.ico", ico(ICO_SIZES.map((size) => ({ size, px: render(size, TAB) })))],
+  ["icon.png", png(ICON, render(ICON, TAB))],
   ["icon.svg", Buffer.from(svg(TAB), "utf8")],
   ["apple-icon.png", png(APPLE, render(APPLE, APP))],
 ];

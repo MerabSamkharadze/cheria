@@ -66,8 +66,9 @@ src/
     fonts.ts                next/font loaders — read the comments before editing
     globals.css             @theme tokens + the knit utility system — see DESIGN.md
     favicon.ico             16/32/48 tab icon  \
-    icon.svg                vector tab icon     } generated — `pnpm icons`
-    apple-icon.png          180×180 iOS icon   /
+    icon.png                96×96 — Google's     } generated — `pnpm icons`
+    icon.svg                vector tab icon     /
+    apple-icon.png          180×180 iOS icon
     page.tsx                home: photo hero, trust strip, product grid, knit band
     not-found.tsx           branded 404
     shop/page.tsx           category tiles + the whole catalogue, filtered
@@ -139,7 +140,7 @@ public/
   og/og-{caps,text}.ttf               share-card subsets — `pnpm og`, see gotcha 24
   og/card-photo.jpg                   528×630 crop for the card — see CONTENT.md
 scripts/
-  make-icons.mjs                      redraws the three app icons — no deps
+  make-icons.mjs                      redraws the four app icons — no deps
   make-og-fonts.mjs                   recuts the share-card subsets — no deps
   db-setup.mjs                        creates the orders table — idempotent
 ```
@@ -493,12 +494,12 @@ pnpm dev          # http://localhost:3000
 pnpm build        # must pass before you call anything done
 pnpm exec next typegen && pnpm exec tsc --noEmit   # typegen FIRST — gotcha 7
 pnpm lint
-pnpm icons        # redraw favicon.ico, icon.svg, apple-icon.png
+pnpm icons        # redraw favicon.ico, icon.png, icon.svg, apple-icon.png
 pnpm og           # recut the share card's font subsets after editing og-copy.ts
 pnpm db:setup     # create the orders table (needs .env.local — `vercel env pull`)
 ```
 
-Build currently emits 47 pages: `/`, `/_not-found`, `/about`, `/cart`,
+Build currently emits 48 pages: `/`, `/_not-found`, `/about`, `/cart`,
 `/shop`, `/collections`, `/shipping`, `/care`, the icons, `/opengraph-image`,
 `/sitemap.xml`, `/robots.txt`, 8 categories, 13 collections, the 8 product
 pages and the three `[param]` shells.
